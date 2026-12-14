@@ -1,6 +1,6 @@
 # Room-by-room detailing guide
 
-Kerala Home, Phase 1, Guntur, Andhra Pradesh (agricultural land: conversion to be confirmed). Revision C-duplex (option study), 1 Nov 2026.
+Kerala Home, Phase 1, Guntur, Andhra Pradesh (agricultural land: conversion to be confirmed). Revision C-duplex (option study), 14 Dec 2026.
 
 This guide lists the mistakes people most often regret in Indian homes, room by room, and what this design does instead.
 "Shown on" points to the sheet in the drawing set (A-501/3 = detail 3 on sheet A-501).
@@ -17,7 +17,7 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Fill with moorum or gravel compacted in 150 mm layers. Cart the black soil away or use it in the garden.  
    *Shown on: A-501/1*
 3. **Avoid:** Rainwater, garden beds and soak pits right next to the walls.  
-   **Do:** Lay a 3 ft paved apron sloping away, run gutters to the sump, and keep soak pits and septic 6 ft+ away (here the sealed septic tank and lined soak pit sit in the spare rear land, about 15 ft from the house).  
+   **Do:** Lay a 3 ft paved apron sloping away, run gutters to the sump, and keep soak pits and septic 6 ft+ away (here the sealed septic tank sits in the front land behind a hedge and the lined soak pit on the south side, about 23 ft from the house).  
    *Shown on: A-101, P-101*
 4. **Avoid:** Planting neem, mango or coconut trees close to the house for shade: roots dry the soil and the walls crack.  
    **Do:** Keep big trees 8 ft+ away (ideally their mature height). Shade the west wall with a creeper pergola instead.  
@@ -46,7 +46,7 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Use flamed or leather-finish granite and give steps a nosing.  
    *Shown on: A-108*
 12. **Avoid:** Uneven steps (the last one different), which make people trip.  
-   **Do:** Make all risers 6 in and treads 12 in, with 3 equal risers from ground to verandah.  
+   **Do:** Make the 3 risers from ground to verandah equal (7-1/3 in) with 12 in treads, and handrails on both sides.  
    *Shown on: A-202, A-301*
 13. **Avoid:** Verandah floor at the same level as the house: wind-driven rain runs in under the main door.  
    **Do:** Set the poomukham 6 in lower, sloping out 1:100, with a raised weather bar under the main door.  
@@ -92,7 +92,7 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Railings 3'-6" high with vertical members at 4 in gaps, no horizontal rails to climb.  
    *Shown on: A-103*
 26. **Avoid:** West sun on the upper floor.  
-   **Do:** the first floor's west wall has only small high windows; the main roof's 2 ft eave shades the walls; chiks on the terrace's south and east sides.  
+   **Do:** the first floor's west wall has only small high windows; the main roof's 1 ft 6 in eave shades the walls; chiks on the terrace's south and east sides.  
    *Shown on: A-202*
 27. **Avoid:** Covered terrace leaking into the living below.  
    **Do:** Waterproof the whole terrace slab with upturns at the walls and posts, fall 1:80 to the drain in the south-east corner, flood-test 48 h, then tile.  
@@ -101,7 +101,7 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Hot-dip galvanised posts on RCC stubs 6 in above the terrace tiles, base plates grouted and sealed; repaint every few years.  
    *Shown on: A-301*
 29. **Avoid:** Rain blowing onto the terrace in the monsoon.  
-   **Do:** The main roof overhangs 2 ft beyond the railings; add bamboo chiks or roll-down blinds on the south and east if needed.  
+   **Do:** The main roof overhangs 1 ft 6 in beyond the railings; add bamboo chiks or roll-down blinds on the south and east if needed.  
    *Shown on: A-202*
 
 ## Kitchen
@@ -302,7 +302,7 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Run supply lines along the outside walls in clamps or shallow chases, with a valve per room.  
    *Shown on: P-101*
 88. **Avoid:** Water tank too low over a first-floor shower: no pressure.  
-   **Do:** A 1,000 L loft tank in the roof space over the upper bath, filled from the sump, plus a small pressure pump for the showers.  
+   **Do:** A 1,000 L loft tank in the roof space over the upstairs lobby, filled from the sump, plus a small pressure pump for the showers.  
    *Shown on: P-101, A-110*
 89. **Avoid:** All waste going into the septic tank, which overloads it.  
    **Do:** Keep soil and grey water separate: soil to the septic, grey to the soak pit or a road drain, with inspection chambers at every bend.  

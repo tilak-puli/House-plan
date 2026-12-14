@@ -14,7 +14,7 @@ PROJECT = {
     "location": "Guntur, Andhra Pradesh (agricultural land: conversion to be confirmed)",
     "road": "East",
     "rev": "C-duplex (option study)",
-    "date": "1 Nov 2026",
+    "date": "14 Dec 2026",
 }
 SITE = {"w": 27, "l": 75, "strip": 0, "trial": 6}  # frame of the house sheets (the plot runs on to the road); "trial" = the plot's back (west) boundary
 # The whole plot: 170 ft deep (west to the east road), 27 ft wide at the back, 30 ft at the half-way point and 40 ft at the road.
@@ -51,7 +51,7 @@ ROOMS = [  # id, name, x1, x2, y1, y2, zone
     ("R40", "Master bath", 28, 34.5, 3, 11.5, "Master suite"),
     ("R42", "Guest room / den", 12, 28, 15, 25, "Private"),
     ("R08", "Powder room", 34.5, 39.5, 18, 25, "Service"),
-    ("R20", "TV bay", 39.5, 42, 18, 25, "Living"),
+    ("R20", "Reading nook", 39.5, 42, 18, 25, "Living"),
     ("R05", "Hall", 28, 34.5, 11.5, 18, "Circulation"),
     ("R07", "Guest bath", 28, 34.5, 18, 25, "Service"),
     ("R09", "Stair hall", 34.5, 42, 12.33, 18, "Circulation"),
@@ -62,7 +62,7 @@ ROOMS = [  # id, name, x1, x2, y1, y2, zone
     ("R16", "Living", 42, 61, 12.5, 25, "Living"),
     ("R11", "Pooja", 57, 61, 21, 25, "Living"),
     ("R18", "Genkan (shoe-off foyer)", 57, 61, 14, 21, "Entry"),
-    ("R17", "Poomukham (verandah)", 61, 67, 12.5, 25, "Entry"),
+    ("R17", "Poomukham (verandah)", 61, 69, 12.5, 25, "Entry"),
 ]
 
 # Walls: (axis, coordinate, start, end). axis "X" = runs along x at y=c; "Y" = runs along y at x=c.
@@ -88,7 +88,7 @@ WET_WALLS = {("Y", 28, 3, 11.5), ("X", 11.5, 28, 34.5), ("Y", 34.5, 3, 12.33), (
 LEVELS = {
     "FGL": 0.0,
     "FFL": 2.0,          # plinth: ground floor finished level
-    "poomukham": 1.5,    # verandah one step (6 in) below the house
+    "poomukham": 1.8333,  # verandah 2 in below the house: a bevelled 2 in threshold at the main door, no step
     "wash_deck": 1.5,    # wash deck outside the kitchen door: one 6 in step down, falls to a gully
     "wet_area": 1.96,    # wet area 1/2 in below the house, falls to its trap (no step)
     "bath_drop": 0.04,   # bathrooms 1/2 in (12 mm) below adjoining floor, no raised threshold
@@ -99,7 +99,7 @@ LEVELS = {
     "slab": 0.5,         # RCC slab + screed + finish at the first floor
     "false_ceiling": 9.5,
     "bath_ceiling": 8.5,
-    "riser": 0.5,        # entrance steps: 6 in risers, 12 in treads
+    "riser": 0.6111,     # entrance steps: 3 even risers of 7-1/3 in, 12 in treads
 }
 FLOOR_FINISH = {  # room: floor finish key
     "R10": "Red oxide / Kota stone", "R16": "Red oxide / Kota stone", "R11": "Red oxide / Kota stone", "R05": "Red oxide / Kota stone",
@@ -107,30 +107,31 @@ FLOOR_FINISH = {  # room: floor finish key
     "R01": "Matt vitrified 2x2", "R04": "Red oxide / Kota stone", "R31": "Matt vitrified 2x2", "R45": "Matt vitrified 2x2", "R46": "Matt vitrified 2x2",
     "R40": "Anti-skid ceramic, waterproofed", "R42": "Matt vitrified 2x2", "R08": "Anti-skid ceramic, waterproofed", "R20": "Red oxide / Kota stone", "R33": "Anti-skid ceramic, waterproofed",
     "R15": "Anti-skid ceramic, waterproofed", "R48": "Anti-skid ceramic, waterproofed",
-    "R17": "Flamed granite", "R18": "Flamed granite, darker than the living (the doma: shoes-on zone, one 5 in step below the living, edged in teak)", "R36": "Matt vitrified 2x2", "R37": "Terracotta anti-skid tile, waterproofed", "R49": "Terracotta anti-skid tile, waterproofed", "R47": "Terracotta anti-skid tile, waterproofed", "R44": "Red oxide (IPS) or polished Kota stone, like the living below",
+    "R17": "Flamed granite", "R18": "Flamed granite, darker than the living (the doma: the shoes-on zone, level with the living; a flush teak strip marks the shoe-off line, no step)", "R36": "Matt vitrified 2x2", "R37": "Terracotta anti-skid tile, waterproofed", "R49": "Terracotta anti-skid tile, waterproofed", "R47": "Terracotta anti-skid tile, waterproofed", "R44": "Red oxide (IPS) or polished Kota stone, like the living below",
 }
 ROOM_LABEL_AT = {"R01": (21.0, 11.0), "R42": (21.0, 17.6), "R06": (38.25, 4.75), "R11": (59.0, 23.4), "R18": (59.0, 18.0), "R16": (50.0, 16.6), "R17": (64, 19.0), "R10": (48.0, 4.6),
                  "R31": (21, 11.5), "R37": (55.0, 21.0), "R44": (39.6, 16.4), "R36": (47.0, 8.4), "R47": (57.6, 10.6), "R45": (24.3, 21.6), "R46": (31.25, 8.2), "R33": (17.0, 20.4), "R34": (31.25, 15.6), "R41": (40.0, 13.2)}  # label points for rooms whose centre is crowded
-ROOM_FLOOR = {"R08": -0.04, "R07": -0.04, "R40": -0.04, "R39": -0.04, "R33": -0.04, "R47": -0.08, "R11": 0.25, "R18": -0.42, "R17": -0.5, "R37": -0.08, "R49": -0.08}  # offset from the floor level
+ROOM_FLOOR = {"R08": -0.04, "R07": -0.04, "R40": -0.04, "R39": -0.04, "R33": -0.04, "R47": -0.08, "R11": 0.25, "R18": 0.0, "R17": -0.1667, "R37": -0.08, "R49": -0.08}  # offset from the floor level
 # ceiling: ("flat", height above the room's floor level) or ("sloped", note)
 CEILINGS = {
     "R01": ("flat", 9.4), "R04": ("flat", 9.4), "R05": ("flat", 9.4), "R40": ("flat", 8.5), "R42": ("flat", 9.4), "R08": ("flat", 8.5), "R20": ("flat", 9.4),
     "R06": ("sloped", "open to the roof (stair)"), "R09": ("flat", 9.4), "R07": ("flat", 8.5), "R38": ("flat", 9.5), "R39": ("flat", 8.5), "R15": ("flat", 9.4), "R48": ("flat", 9.4),
     "R10": ("flat", 9.4), "R18": ("flat", 9.4), "R16": ("flat", 9.4), "R11": ("flat", 9.0),
-    "R17": ("sloped", "exposed rafters"),
+    "R17": ("sloped", "exposed rafters"), 
     "R31": ("flat", 9.5), "R45": ("flat", 9.5), "R46": ("flat", 9.5), "R33": ("flat", 8.5), "R34": ("sloped", "follows roof"), "R41": ("sloped", "follows roof"),
     "R35": ("flat", 9.5), "R36": ("flat", 9.5), "R37": ("sloped", "steel trusses, tiled roof above"), "R49": ("sloped", "steel trusses, tiled roof above"), "R47": ("sloped", "steel trusses, tiled roof above"), "R44": ("flat", 9.5),
 }
 ROOF = {
     "pitch": 30,          # degrees
-    "overhang": 2.0,      # eaves beyond the outer wall centreline (keeps the north eave inside the 27 ft plot)
-    "hip": (10.0, 63.0, 1.0, 27.0),    # main hipped roof over the two-storey block: eaves outline x1, x2, y1, y2
-    "gable": (61.0, 69.0, 10.5, 27.0),  # front mukhappu gable over the poomukham only, centred on the main door (y 18.75), ridge E-W
+    "front_overhang": 2.0,  # the front gable, kitchen wing and chaipu roofs keep 2 ft eaves (the plot is wider there)
+    "overhang": 1.5,      # main-roof eaves beyond the wall centreline: 1'-6" (1'-1" past the wall face), so on the north side, where the plot is only 27 ft wide, the eave and its gutter stay inside the boundary
+    "hip": (10.5, 62.5, 1.5, 26.5),    # main hipped roof over the two-storey block: eaves outline x1, x2, y1, y2
+    "gable": (61.0, 71.0, 10.5, 27.0),  # front mukhappu gable over the poomukham only, centred on the main door (y 18.75), ridge E-W
     "wing": (61.0, 69.0, 1.0, 10.5),    # low hipped roof over the kitchen front: hips to the east, north and south; eaves level with the gable's, ridge lower, kept plain (no finial or vents)
     "gablet": 3.5,        # Kerala gablet at both hip ends of the main roof: a jali triangle this high under the ridge lets the hot roof air out
     "chaipu": [(10.0, 61.0, 1.0, 3.0, "S"), (10.0, 12.0, 1.0, 25.375, "W")],  # low lean-to roofs on the south and west walls, eaves level with the front roofs
     "gable_lift": 0.24,   # gable eaves sit just above a plain eave line at ground-floor wall top
-    "downpipes": [(10.0, 1.0), (38.0, 1.0), (69.0, 1.0), (69.0, 10.5), (10.0, 26.9), (38.0, 26.9), (69.0, 26.9)],  # (69, 10.5): the valley between gable and wing
+    "downpipes": [(10.0, 1.0), (38.0, 1.0), (69.0, 1.0), (69.0, 10.5), (10.5, 26.4), (38.0, 26.4), (71.0, 26.9)],  # (69, 10.5): where the gable meets the wing
 }
 
 # Site features: id, label, kind ("rect"/"circle"), geometry (x1, x2, y1, y2) or (x, y, r)
@@ -140,10 +141,10 @@ SITE_FEATURES = [
     ("GSTEP", "Two stone steps from the south end of the engawa down to the garden", "rect", (9.0, 11.6, 13.4, 14.5)),
     ("PERGOLA", "Creeper pergola along the west wall (shades the master window; no big trees near walls)", "rect", (9.4, 11.4, 4.5, 24.0)),
     ("PARIJAT", "Parijat (night-flowering jasmine) at the forecourt's north edge: white flowers on the stone at dawn", "circle", (79.0, 24.6, 1.2)),
-    ("JASMINE", "Jasmine (mulla) trained up the poomukham's north-east pillar and along its beam: scent at the swing at dusk", "circle", (67.6, 25.4, 0.4)),
-    ("TULSI", "Tulsi thara on the door axis in the forecourt", "circle", (72.4, 18.75, 0.6)),
-    ("PATH", "Stone-paved forecourt in front of the poomukham, round the tulsi thara; a stone path from its north-east corner to the car porch", "rect", (69.0, 82.0, 11.0, 26.5)),
-    ("CARPORT", "Car porch 18 x 10 ft at the end of the drive on the north side, under a steel pergola grown with vegetable creepers (bottle, ridge and bitter gourd, flat beans) for shade and food (two-wheelers alongside)", "rect", (91.0, 109.0, 19.8, 29.6)),
+    ("JASMINE", "Jasmine (mulla) trained up the poomukham's north-east pillar and along its beam: scent at the swing at dusk", "circle", (69.6, 25.4, 0.4)),
+    ("TULSI", "Tulsi thara on the door axis in the forecourt", "circle", (74.4, 18.75, 0.6)),
+    ("PATH", "Stone-paved forecourt in front of the poomukham, round the tulsi thara; a stone path from its north-east corner to the car porch", "rect", (71.0, 82.0, 16.8, 26.5)),
+    ("CARPORT", "Car porch 18 x 10 ft at the end of the drive on the north side, under a steel pergola grown with vegetable creepers (bottle, ridge and bitter gourd, flat beans) for shade and food; its south 4 ft (where you get out of the car) has a solid clay-tile roof (two-wheelers alongside)", "rect", (91.0, 109.0, 19.8, 29.6)),
     ("PATH2", "Stone path from the forecourt to the car porch, under the neem", "rect", (82.0, 91.0, 17.5, 20.5)),
     ("DRIVE", "Drive 10 ft wide along the slanted north boundary, from the road gate in the north-east to the car porch (vastu: the way in on the right as you face the house), gravel with paver wheel strips", "poly", (109.0, 176.0)),
     ("GATE", "Sliding gate 12 ft at the north-east of the road front with a 3 ft wicket for people", "rect", (176.0, 176.5, 27.6, 39.6)),
@@ -151,7 +152,7 @@ SITE_FEATURES = [
     ("SOAK", "Lined soak pit for septic effluent and bath grey water (the kitchen's grey water goes to the banana circle), on the south side about 23 ft from the house and 60 ft from the borewell", "circle", (90.0, 6.0, 1.6)),
     ("HEDGE1", "Hedge screening the septic tank from the forecourt", "rect", (82.6, 83.2, 20.5, 29.0)),
     ("RECHARGE", "Rainwater recharge pit (roof run-off), between the workshop verandah and the drive", "rect", (147.5, 152.5, 18.5, 23.5)),
-    ("HERBS", "Kitchen garden (permaculture zone 1) south of the forecourt, a few steps from the kitchen: daily greens (gongura, thotakura, palak, methi) in a mulched bed under the two coconut palms, round a herb spiral", "rect", (69.5, 81.5, 1.0, 10.0)),
+    ("HERBS", "Kitchen garden (permaculture zone 1) south of the forecourt, a few steps from the kitchen: daily greens (gongura, thotakura, palak, methi) in a mulched bed beside the two coconut palms, round a herb spiral", "rect", (69.5, 81.5, 1.0, 10.0)),
     ("SPIRAL", "Herb spiral, 5 ft across and 3 ft high, laterite rubble and soil: curry leaf, mint, coriander, tulsi, lemongrass, chilli (dry-loving herbs at the top, mint at the wet foot)", "circle", (72.0, 5.8, 2.2)),
     ("BANANA", "Banana circle on the kitchen's grey water (a grease trap, then a pipe to a 3 ft mulch pit filled with straw and leaves): banana, papaya and colocasia round it; no septic effluent", "circle", (86.0, 8.6, 2.8)),
     ("GUILD", "Fruit guilds (permaculture zone 2) south of the car porch: guava, sapota, lemon, pomegranate, custard apple and a drumstick tree, each ringed with pigeon pea, chilli and brinjal, sweet potato or pumpkin as ground cover and turmeric and ginger in the shade; mulched and on drip; the plot centre (about x 97, y 16) is left as an open clearing (vastu); no big-rooted trees (mango, jamun) near the house or the septic tank", "rect", (91.5, 109.0, 1.0, 19.0)),
@@ -167,8 +168,9 @@ SITE_FEATURES = [
     ("SHOP1", "Rental shop 1, 12 x 14'-6\", a rolling shutter bolted to the steel frame under a 1'-6\" sheet canopy, a rear door to the work yard", "rect", (160.0, 174.5, 1.0, 13.0)),
     ("SHOP2", "Rental shop 2, 12 x 14'-6\", a rolling shutter bolted to the steel frame under a 1'-6\" sheet canopy, a rear door to the work yard", "rect", (160.0, 174.5, 13.0, 25.0)),
     ("SITEWC", "Shared toilet for the workshop and the shops: a ready-made FRP cabin (WC and basin) in the yard between them, door to the north (the drive side); a sealed pipe to the main septic tank; it lifts out for reuse", "rect", (153.0, 157.5, 6.0, 11.0)),
-    ("STEPS", "Entrance steps (3 risers), between the pillars, SS handrail one side", "rect", (67.375, 69.0, 16.95, 20.55)),
-    ("FEET", "Foot-wash tap + drain", "circle", (69.6, 13.6, 0.35)),
+    ("STEPS", "Entrance steps (3 even risers of 7-1/3 in), between the pillars, SS handrails both sides", "rect", (69.375, 71.0, 16.95, 20.55)),
+    ("PROOF", "Solid clay-tile roof over the car porch's south 4 ft, where you get out of the car", "rect", (91.0, 109.0, 19.8, 23.8)),
+    ("FEET", "Foot-wash tap + drain, north of the steps", "circle", (71.6, 21.6, 0.35)),
     ("WSTEP", "Wash deck outside the kitchen door, filling the south walkway under the chaipu: flamed granite 6 in below the kitchen floor, falling to a gully; a low teak stool, a tap with a hand shower 1'-6\" above the deck, a 3 ft stone dado on the house wall and a grab bar, where the vessels are washed sitting down; the compound wall screens it; 2 steps with a handrail down to the walkway at each end; its water goes through the grease trap to the banana circle", "rect", (53.0, 59.6, 0.2, 2.6)),
     ("LAUNDRY", "Laundry platform at the north end of the engawa, at its level (1'-6\" above the garden), under the west chaipu: the washer, a tap with a washing stone to scrub sitting down, a floor gully; 3 steps with a handrail down to the clothes line", "rect", (9.0, 11.6, 22.0, 25.0)),
     ("LSTEP", "Three stone steps with a handrail from the laundry platform down to the clothes line", "rect", (8.0, 9.0, 22.4, 24.4)),
@@ -178,21 +180,21 @@ SITE_FEATURES = [
 FOOD_TREES = [(93.5, 11.5, 2.0, "guava"), (103.5, 16.3, 2.4, "sapota"), (107.5, 14.0, 1.5, "lemon"), (95.0, 6.0, 1.5, "pomegranate"),
               (98.5, 10.5, 1.6, "custard apple"), (107.5, 10.0, 1.3, "drumstick")] + [(round(86.0 + 2.8 * c, 2), round(8.6 + 2.8 * s, 2), 1.1, k) for c, s, k in
               ((1, 0, "banana"), (0, 1, "banana"), (-1, 0, "papaya"), (0.6, -0.8, "banana"), (-0.6, 0.8, "banana"))]
-TREES = [(float(x), round(plot_north(x) - 12.8, 2), 2.2) for x in (113, 120, 127, 134)] + [(86.5, 16.0, 3.2), (77.0, 3.2, 1.8), (83.0, 3.2, 1.8)]  # a fruit-tree row along the drive (it shades the drive, not the beds); a neem by the forecourt; two coconut palms south of the forecourt, 9 ft+ from the house  # fruit trees on the north boundary, far from the house
+TREES = [(float(x), round(plot_north(x) - 12.8, 2), 2.2) for x in (113, 120, 127, 134)] + [(86.5, 16.0, 3.2), (84.5, 2.4, 1.8), (110.4, 1.9, 1.8)]  # coconut palms 15 ft or more from the tiled roofs (falling nuts and fronds in a cyclone); a fruit-tree row along the drive (it shades the drive, not the beds); a neem by the forecourt; two coconut palms south of the forecourt, 9 ft+ from the house  # fruit trees on the north boundary, far from the house
 JALI_SCREENS = [("X", 24.9, 61.4, 66.0)]  # free-standing timber jali screens: the poomukham's open north side (the neighbour is 2 ft away)
 FUTURE_WALLS = []
 
 # Doors: id, axis, c, s, e, swing (+1 toward +y/+x, -1 toward -y/-x, 0 = sliding), name, type
 DOORS = [
-    ("D01", "Y", 61, 16.75, 20.75, -1, "Main entrance, 4 ft (on the entry axis y 18.75: gable, door, steps, path, tulsi and gate on one line)", "Teak panelled, double leaf, jali panel above: the widest and tallest threshold in the house"),
-    ("D02", "Y", 28, 15.3, 17.6, -1, "Guest room / den (from the hall)", "Flush, teak veneer"),
-    ("D04", "Y", 28, 11.75, 14.75, -1, "Master bedroom (from the hall), 3 ft for a walker or wheelchair later", "Flush, teak veneer"),
+    ("D01", "Y", 61, 16.75, 20.75, -1, "Main entrance, 4 ft (on the entry axis y 18.75: gable, door, steps, path, tulsi and gate on one line); a 2 in bevelled teak threshold, the only level change from the verandah into the house", "Teak panelled, double leaf, jali panel above: the widest and tallest threshold in the house"),
     ("D57", "X", 3, 53.45, 55.95, -1, "Kitchen garden door to the wash deck in the south walkway (opens outward and folds flat against the outside wall to the west, so nothing swings inside the kitchen); one 6 in step down to the deck, a grab bar on the outside jamb", "Steel, lockable, security hinges with hinge bolts (cannot be lifted off from outside), glazed upper half behind a grille, louvred lower panel"),
+    ("D02", "Y", 28, 15.2, 17.9, -1, "Guest room / den (from the hall), 2'-8\" for a walker and furniture", "Flush, teak veneer"),
+    ("D04", "Y", 28, 11.75, 14.75, -1, "Master bedroom (from the hall), 3 ft for a walker or wheelchair later", "Flush, teak veneer"),
     ("D45", "Y", 12, 18.25, 20.75, 1, "Garden door from the den onto the engawa deck (opens inward)", "Teak frame, glazed upper half, steel grille shutter outside"),
     ("D42", "Y", 28, 8.4, 11.2, -1, "Master bath (from the bedroom, 2'-9\", opens outward into the bedroom so a fall behind it never blocks it)", "Flush, waterproof (WPC/FRP), lift-off hinges, emergency-release lock"),
-    ("D08", "X", 18, 35.2, 37.6, 1, "Powder room (from the stair hall, opens inward; the first view is the basin and mirror, the WC behind the open leaf)", "Flush, waterproof (WPC/FRP), door closer"),
-    ("D07", "Y", 28, 18.6, 20.85, 1, "Guest bath (from the den, opens inward on lift-off hinges)", "Flush, waterproof (WPC/FRP)"),
-    ("D11", "Y", 57, 21.55, 24.35, 1, "Pooja (north-east corner of the living)", "Carved teak, double leaf (opens inward, clear of the living; faces west, family faces east)"),
+    ("D08", "X", 18, 35.1, 37.6, 1, "Powder room (from the stair hall, opens inward; the first view is the basin and mirror, the WC behind the open leaf)", "Flush, waterproof (WPC/FRP), door closer"),
+    ("D07", "Y", 28, 18.5, 21.0, 1, "Guest bath (from the den, 2'-6\", opens inward on lift-off hinges)", "Flush, waterproof (WPC/FRP)"),
+    ("D11", "Y", 57, 21.55, 24.35, 1, "Pooja (north-east corner of the living); the carved shutters fold flat against the side walls, so the altar keeps about 2 ft clear in front for the lamp", "Carved teak, bi-fold double leaf (opens inward and folds back in two; faces west, family faces east)"),
     ("D55", "Y", 34.5, 12.4, 15.15, -1, "Bedroom-wing door, south leaf (from the stair hall into the hall to the master and the den; the powder room and the stair stay outside)", "Teak frame, jali upper panel, solid lower, lockable: closes the bedrooms off from guests and at night, and keeps TV sound out"),
     ("D56", "Y", 34.5, 15.15, 17.9, -1, "Bedroom-wing door, north leaf (pairs with D55)", "Teak frame, jali upper panel, solid lower"),
     ("D17", "X", 14, 53.6, 56.1, 0, "Kitchen entry from the living (sliding)", "Teak frame, reeded-glass sliding door, 2'-6\", sliding on the living face (closes off cooking smoke; guests see no kitchen mess)"),
@@ -217,11 +219,12 @@ WINDOWS = [
     ("W05", "X", 3, 36.25, 40.25, 6.5, 9.0, "Stair", "Teak jali window over the half landing (sill 1'-6\" above it) with glazed shutters behind the jali and a deep teak sill for a plant and a lamp: the jali screens the neighbour and the sun, lets the air through and is the guard (openings 100 mm or less), so nobody can climb out; no seat here, the landing stays its full 3'-6\" clear; centred on the stair; the clerestory W33 stacks above"),
     ("W10", "Y", 42, 8.0, 11.6, 1, 9.3, "Stair", "Timber jali screen between the stair and the dining, up to the slab (borrowed light, air into the stair chimney); openings 100 mm or less and built to guard strength beside the flight"),
     ("W11", "X", 3, 42.7, 45.3, 3, 7, "Dining wash alcove", "Timber jali + glazed shutters (2'-7\" room window) centred on the alcove: daylight for the dining"),
-    ("W48", "X", 3, 14.9, 17.0, 3, 7, "Master bedroom", "Timber jali + glazed shutters, west of the bed head, frosted lower 2 ft (the service walkway and neighbour are close); inner jamb clear of the bedside shelf"),
-    ("W49", "X", 3, 25.0, 27.1, 3, 7, "Master bedroom", "Timber jali + glazed shutters, east of the bed head, frosted lower 2 ft; inner jamb clear of the bedside shelf"),
+    ("W48", "X", 3, 14.5, 17.5, 3, 7, "Master bedroom", "Timber jali + glazed shutters, 3 ft, west of the bed head, frosted lower 2 ft (the service walkway and neighbour are close)"),
+    ("W49", "X", 3, 24.4, 27.4, 3, 7, "Master bedroom", "Timber jali + glazed shutters, 3 ft, east of the bed head, frosted lower 2 ft"),
+    ("W59", "Y", 12, 7.0, 11.0, 7.5, 9.0, "Master bedroom", "High louvred teak jali vent, 4 ft, over the wardrobe under the shaded west chaipu: hot air out, and with the south windows open the room cross-ventilates; insect mesh, a closable glazed shutter for the monsoon"),
     ("W12", "X", 3, 46.6, 50.6, 3, 7, "Dining", "Timber jali + glazed shutters (4 ft): the dining's own south light, over the passage along the south wall"),
     ("W07", "X", 3, 56.4, 60.6, 3.5, 7, "Kitchen", "Timber jali + glazed shutters (4'-2\", clear of the kitchen door and of the terrace post over x 61; the sink centred under it); (its planter grille dropped: it pinched the service walkway) kitchen herbs (curry leaf, coriander, mint, chilli), kept shallow for the side passage"),
-    ("W08", "Y", 67, 10.4, 12.0, 6, 8, "Kitchen", "High ventilator, jali + louvres above the counter (smoke and hot air out; the hob wall below stays solid)"),
+    ("W08", "Y", 67, 10.1, 12.0, 3.5, 7, "Kitchen", "Window over the counter looking east over the forecourt to the path from the car porch, so whoever is in the kitchen sees who arrives; teak casement, glazed, jali shutters; the exhaust fan in a louvred transom above it"),
     ("W09", "X", 25, 50.5, 56.5, 3, 7, "Living", "Teak casement, glazed (6 ft), fixed jali on the lower 2 ft (privacy from the neighbour), hood above"),
     ("W43", "X", 25, 32.0, 34.0, 5, 7, "Guest bath", "Frosted casement, top-hung vent"),
     ("W51", "X", 25, 37.5, 39.1, 5, 7, "Powder room", "Frosted casement, top-hung vent, beside the mirror (side light on the face)"),
@@ -234,7 +237,7 @@ WINDOWS = [
 OTHER_OPENINGS = [
     ("GV1", "Teak-boarded gable face with a 4 ft timber jali panel centred over the main door: vents the roof space over the verandah"),
 ]
-PILLARS = [(66.4, 13.1), (66.4, 16.05), (66.4, 21.45), (66.4, 24.4)]  # on the entry axis y 18.75; the north edge spans to the wall on a teak beam (room for the swing)
+PILLARS = [(68.4, 12.95), (68.4, 16.5), (68.4, 21.0), (68.4, 24.4)]  # on the entry axis y 18.75; the north edge spans to the wall on a teak beam (room for the swing)
 
 # Furniture: id, room, item, x1, x2, y1, y2, qty, material / spec, shape ("rect"|"circle"|"wc"|"glass")
 FURNITURE = [
@@ -244,7 +247,7 @@ FURNITURE = [
     ("F14", "Master bath", "Wash basin on the east wall, straight opposite the door (the first thing you see), mirror cabinet recessed 4 in into the wet wall above with a light over it", 33.8, 34.5, 9.05, 10.55, 1, "Wall-hung", "rect"),
     ("F19", "Master bedroom", "Dressing table with a mirror and drawers on the east wall, beside the dressing bay", 27.1, 27.75, 4.5, 7.0, 1, "Teak", "rect"),
     ("F11", "Master bedroom", "Floating bedside shelf with a drawer, reading light and charging point above (against the south wall)", 17.0, 18.0, 3.4, 4.4, 2, "Teak, wall-hung", "rect"),
-    ("F06", "Master bedroom", "Built-in wardrobe 10 ft along the west wall, full height with lofts, sliding shutters (the house grew 2 ft west for it; no west window, so no afternoon sun on the room)", 12.4, 14.4, 4.1, 14.1, 1, "Ply + laminate, sliding shutters, lofts above", "rect"),
+    ("F06", "Master bedroom", "Built-in wardrobe 10 ft along the west wall, 7'-4\" high with sliding shutters (no lofts, so the high west vent W59 above it stays open to the room)", 12.4, 14.4, 4.1, 14.1, 1, "Ply + laminate, sliding shutters", "rect"),
     ("F16", "Powder room", "WC (EWC) on the west wet wall just past the door leaf's swing (screened from the stair hall by the open leaf), 2 ft clear of the basin, back to back with the guest bath", 34.8, 36.4, 20.6, 21.8, 1, "Wall-hung on the wet wall, concealed cistern", "wc"),
     ("F17", "Powder room", "Wash basin on the north wall straight opposite the door, a mirror and a feature tile panel above it, the window beside it lighting your face", 35.65, 37.15, 23.95, 24.6, 1, "Wall-hung", "rect"),
     ("F20", "Guest room / den", "Sofa-cum-bed 6'-6\" x 3' under the north window W04 (guest bed), facing the TV, drawers below", 17.75, 24.25, 21.6, 24.6, 1, "Teak, cotton mattress and bolsters", "rect"),
@@ -275,9 +278,9 @@ FURNITURE = [
     ("F124", "Dining", "Pocket garden (tsuboniwa) in the south walkway outside the alcove window W11: an 8 in bed of ferns and moss stones against the lime-washed compound wall, a small stone lantern and a water bowl, an uplight; it stops short of the wet-area steps so the walkway keeps about 1'-9\" clear", 40.4, 46.0, 0.1, 0.8, 1, "Laterite edging, ferns, stone lantern", "rect"),
     ("F123", "Kitchen", "Garden rinse shower on the kitchen's east wall, north of the LPG cage: a stone platform with a slatted teak duckboard, a hand shower and tap, hooks for towels and garden hats, a bamboo screen on its open side; wash off garden or workshop dirt before going in; its water goes to the banana circle", 67.4, 69.2, 7.75, 9.55, 1, "Granite platform, teak duckboard, bamboo screen", "rect"),
     ("F34", "Kitchen", "L-counter, south run: prep sink centred under the window W07, a 5 ft clear prep run from the sink to the corner unit, deep drawers for vessels (stops clear of the garden door D57)", 56.1, 64.6, 3.4, 5.4, 1, "Granite top, ply carcass", "rect"),
-    ("F68", "Kitchen", "Full-height corner unit in the south-east corner (pull-out larder; no blind corner)", 64.6, 66.6, 3.4, 5.4, 1, "Ply + laminate, full height", "rect"),
     ("F60", "Kitchen", "Utensil rail with hooks beside the hob (ladles, tongs, strainers)", 66.45, 66.6, 5.6, 6.9, 1, "SS rail and S-hooks", "glass"),
     ("F35", "Kitchen", "L-counter, east run (hob centred at y 8.6 on solid wall, about 2 ft of landing each side; pull-out masala drawer beside the hob)", 64.6, 66.6, 5.4, 11.9, 1, "Granite top, cook faces east", "rect"),
+    ("F68", "Kitchen", "Full-height corner unit in the south-east corner (pull-out larder; no blind corner)", 64.6, 66.6, 3.4, 5.4, 1, "Ply + laminate, full height", "rect"),
     ("F65", "Kitchen", "Prep sink, one deep 24 x 18 in bowl, drainboard on its east side, centred under the window", 57.6, 59.4, 3.6, 5.2, 1, "SS 304, under-mount", "rect"),
     ("F37", "Kitchen", "Tall pantry unit 1'-11\" on the north wall east of the fridge, microwave inside, pull-outs (tall storage away from the hob)", 58.7, 60.6, 11.6, 13.6, 1, "Ply + laminate, full height, pull-outs", "rect"),
     ("F115", "Kitchen", "Counter return on the north wall east of the pantry, 4 ft: the landing north of the hob and a place for the mixer and wet grinder", 60.65, 64.6, 10.1, 12.1, 1, "Granite top on a ply base", "rect"),
@@ -287,9 +290,9 @@ FURNITURE = [
     ("F39", "Living", "Coffee table 2'-5\" x 1'-6\", 1 ft in front of the sofa", 44.2, 46.6, 20.0, 21.5, 1, "Teak", "rect"),
     ("F45", "Living", "Armchair beside the sofa's east end, turned a little toward the TV, the entrance in view", 48.5, 50.3, 16.8, 18.6, 1, "Teak, cane", "rect"),
     ("F114", "Living", "Built-in teak diwan 4'-10\" with storage under the north window, facing the room and the entrance (bolsters, floor mats for festival overflow seating); 1'-6\" clear of the pooja wall", 50.6, 55.4, 23.1, 24.6, 1, "Teak, cushions, storage below", "rect"),
-    ("F141", "TV bay", "Reading and music nook: a floor-to-ceiling teak bookshelf 1'-4\" deep on the bay's back wall (the old TV wall), radio and speakers at seat height, beside the diwan", 39.75, 41.05, 19.6, 24.6, 1, "Teak, open shelves", "rect"),
-    ("F59", "TV bay", "Vilakku madam: slim carved teak lamp niche with a light inside on the bay's back wall, at the end of the entry axis (facing the main door)", 39.71, 40.05, 18.3, 19.2, 1, "Carved teak, brass lamp", "glass"),
-    ("F138", "Genkan (shoe-off foyer)", "Agari-kamachi: a solid teak edge beam along the whole step up from the stone genkan to the living (kitchen wall to pooja wall), 5 in high with a rounded nosing, deep enough to sit on facing the door to take shoes off; an LED strip under its lip lights the stone floor and marks the step", 56.85, 57.35, 14.2, 20.9, 1, "Solid teak, oiled", "rect"),
+    ("F141", "Reading nook", "Reading and music nook: a floor-to-ceiling teak bookshelf 1'-4\" deep on the bay's back wall (the old TV wall), radio and speakers at seat height, beside the diwan", 39.75, 41.05, 19.6, 24.6, 1, "Teak, open shelves", "rect"),
+    ("F59", "Reading nook", "Vilakku madam: slim carved teak lamp niche with a light inside on the bay's back wall, at the end of the entry axis (facing the main door)", 39.71, 40.05, 18.3, 19.2, 1, "Carved teak, brass lamp", "glass"),
+    ("F138", "Genkan (shoe-off foyer)", "Agari-kamachi line: a 4 in teak strip set flush in the floor along the genkan's west edge (kitchen wall to pooja wall) where the darker stone meets the living floor; it marks where shoes come off, with no step to trip on", 56.85, 57.35, 14.2, 20.9, 1, "Solid teak, oiled, flush", "rect"),
     ("F139", "Genkan (shoe-off foyer)", "Low shoe cabinet (getabako) 2'-6\" high along the kitchen wall, louvred doors; its granite top holds keys and a small vase, so the wall on your left stays open above waist height", 57.4, 60.6, 14.2, 15.4, 1, "Teak, louvred, granite top", "rect"),
     ("F140", "Genkan (shoe-off foyer)", "Grab post at the north end of the step, by the pooja corner: a slim teak post with a brass hand ring, to steady yourself stepping up or sitting down on the edge", 56.95, 57.25, 20.45, 20.75, 1, "Teak, brass ring", "rect"),
     ("F120", "Genkan (shoe-off foyer)", "Display niche (tokonoma) against the pooja's south wall, the first thing beside you as you step in: a low teak plinth 9 in high with a brass uruli of water and floating flowers, one seasonal object, a hidden picture light above; NE of the house, so water here suits vastu", 57.4, 58.9, 20.0, 21.0, 1, "Teak plinth, brass uruli", "rect"),
@@ -298,10 +301,16 @@ FURNITURE = [
     ("F118", "Poomukham (verandah)", "Louvred guest-shoe cabinet 3 ft high on the verandah side of the genkan wall, under W46", 61.4, 62.6, 12.9, 16.3, 1, "Teak, louvred", "rect"),
     ("F121", "Poomukham (verandah)", "Kolam stone at the main door: a smooth flamed-granite slab set flush in the verandah floor in front of the door, for the morning kolam", 61.4, 63.2, 17.25, 20.25, 1, "Black granite, honed, flush", "rect"),
     ("F122", "Poomukham (verandah)", "Stone lamp pedestal 2'-6\" high beside the door's north jamb for the nilavilakku, lit at dusk (sandhya deepam), facing east to the road", 61.4, 62.0, 20.95, 21.55, 1, "Granite, brass nilavilakku", "rect"),
-    ("F125", "Poomukham (verandah)", "Rain-chain basin: a copper rain chain from the gutter outlet into a granite basin of pebbles at the north-east corner (you see and hear the rain); the basin overflows into the rain line to the sump", 68.5, 69.5, 26.0, 27.0, 1, "Copper chain, granite basin", "rect"),
-    ("F126", "Poomukham (verandah)", "Rain-chain basin at the valley outlet south of the poomukham, in view from the charupadi; overflows into the rain line", 68.5, 69.5, 10.0, 11.0, 1, "Copper chain, granite basin", "rect"),
-    ("F42", "Poomukham (verandah)", "Charupadi: built-in teak seat with a sloping backrest between the pillars, south of the steps", 65.6, 66.9, 13.5, 15.7, 1, "Laterite base, teak seat and backrest", "rect"),
-    ("F69", "Poomukham (verandah)", "Charupadi: built-in teak seat with a sloping backrest between the pillars, north of the steps", 65.6, 66.9, 21.85, 24.0, 1, "Laterite base, teak seat and backrest", "rect"),
+    ("F125", "Poomukham (verandah)", "Rain-chain basin: a copper rain chain from the gutter outlet into a granite basin of pebbles at the north-east corner (you see and hear the rain); the basin overflows into the rain line to the sump", 70.5, 71.5, 26.0, 27.0, 1, "Copper chain, granite basin", "rect"),
+    ("F126", "Poomukham (verandah)", "Rain-chain basin at the valley outlet south of the poomukham, in view from the chairs; overflows into the rain line", 70.5, 71.5, 10.0, 11.0, 1, "Copper chain, granite basin", "rect"),
+    ("F149", "Poomukham (verandah)", "Cane easy chair with a high back and arms (easy to get up from), facing the other across a side table: the parents' daily sit-out, in the shade, looking out to the forecourt and the gate", 62.8, 64.4, 12.9, 14.6, 1, "Cane on a teak frame, cushion", "rect"),
+    ("F150", "Poomukham (verandah)", "Small teak side table for tea and the newspaper", 64.5, 65.3, 13.2, 14.2, 1, "Teak", "rect"),
+    ("F151", "Poomukham (verandah)", "Second cane easy chair, facing the first", 65.4, 67.0, 12.9, 14.6, 1, "Cane on a teak frame, cushion", "rect"),
+    ("F152", "Master bath", "Grab bars, SS 304 knurled 32 mm, screwed into hardwood blocking set in the AAC before plaster: an L-bar beside the WC, a vertical bar at the shower entry and a horizontal bar along the shower wall at 2'-9\"", 34.35, 34.5, 6.5, 8.6, 1, "SS 304", "glass"),
+    ("F153", "Master bath", "Fold-down teak-slat shower seat 1'-6\" high with a hand shower on a slide bar beside it (wash sitting down)", 28.4, 29.6, 3.5, 5.0, 1, "Teak slats, SS frame", "rect"),
+    ("F154", "Guest bath", "Grab bars (as the master bath): an L-bar beside the WC and a bar in the shower; a fold-down shower seat and a hand shower on a slide bar", 28.4, 28.55, 22.4, 24.6, 1, "SS 304", "glass"),
+    ("F155", "Powder room", "Grab bar beside the WC, on blocking", 34.9, 35.05, 22.0, 24.0, 1, "SS 304", "glass"),
+    ("F69", "Poomukham (verandah)", "Charupadi: built-in teak seat with a sloping backrest between the pillars, north of the steps", 67.6, 68.9, 21.45, 23.95, 1, "Laterite base, teak seat and backrest", "rect"),
 ]
 # extra placements (same item, additional copies drawn on plan)
 EXTRA_DRAW = [("F11", 24.0, 25.0, 3.4, 4.4)]
@@ -376,7 +385,7 @@ WINDOWS_F1 = [
     ("W36", "Y", 12, 7.2, 9.8, 5, 7, "Bedroom 2", "High window on the west wall, glazed shutters + grille (on the y 8.5 axis), with an external fixed teak louvre and side fins against the afternoon sun"),
     ("W35", "X", 3, 31.25, 33.25, 5, 7, "Store room", "High casement vent with a grille (over the master bath window W02): air for the store"),
     ("W58", "X", 12.33, 38.1, 41.9, 0.5, 8.5, "Stair head", "Full-height teak jali with closable glazed shutters behind it, over the stair well beside the stair door: closes the AC'd upstairs off the stair (cool air stays up, warm air stays down) and opens for the stair-chimney breeze when the AC is off; toughened laminated glass, it is also the guard over the well"),
-    ("W33", "X", 3, 36.25, 40.25, 6, 9, "Stair", "Glazed clerestory over the stair well, top-hung, under the main roof's 2 ft eave: the hot-air outlet of the stair chimney"),
+    ("W33", "X", 3, 36.25, 40.25, 6, 9, "Stair", "Glazed clerestory over the stair well, top-hung, under the main roof's 1'-6\" eave: the hot-air outlet of the stair chimney"),
     ("W41", "X", 25, 16.2, 19.2, 5, 7, "Bedroom 2 bath", "Frosted casement, top-hung, over the shower (north light, steam out)"),
     ("W45", "X", 25, 22.0, 26.6, 6, 7.5, "Walk-in wardrobe", "High jali strip 4'-7\" over the drawers, top-hung glazed shutters worked by a rod from the floor: light and air without sun on the clothes"),
     ("W42", "X", 25, 28.8, 30.8, 5, 7, "Upper toilet", "Frosted casement, top-hung vent, over the shower (steam out)"),
@@ -444,14 +453,15 @@ OPEN_ISSUES = [
     ("Site", "Workshop and shops as a demountable kit (bolted steel frame, precast post-and-panel walls, insulated sheet roof, a shared toilet cabin): confirm the panel supplier (the same as the compound wall), the anchor-bolt footings and the wind bracing for cyclone gusts; rough cost Rs 1.5-2 L for the workshop and Rs 3.5-5 L for both shops", "Engineer / owner", "Open"),
     ("Site", "Future rental shops on the road front: commercial setback and permission, separate meters, a shared toilet; decide whether to cast their plinth and service sleeves with the compound wall", "Architect / panchayat", "Open"),
     ("Site", "Septic tank in the plot's north-west quadrant between the forecourt and the car porch (tanker access from the porch), the soak pit on the south side 60 ft from the borewell; the plot centre (about x 97, y 16) stays open in the vegetable garden; the vastu consultant to confirm the septic position for the whole plot", "Vastu consultant / engineer", "Open"),
-    ("Vastu", "Kitchen garden door D57 on the south wall near the south-east corner: confirm with the vastu consultant (it serves the wash deck)", "Owner / vastu consultant", "Open"),
     ("Structure", "Two-storey RCC frame: columns, footings and the first-floor slab sized for two floors; the stair well; RCC column stubs at the terrace edge for the steel posts that carry the roof over the terrace", "Structural engineer", "Open"),
     ("Layout", "TV at the west end of the living's north wall under a clerestory on a floating console, sofa facing north about 7 ft away (door to its right): confirm screen size (55 in suggested; 65 in is the most at this distance), a concealed HDMI/data conduit, and blinds on the dining windows behind the sofa if they glare on the screen", "Owner", "Open"),
     ("Land", "Agricultural land: confirm conversion to non-agricultural use with the gram panchayat / collector (AP repealed the NALA Act in 2025; new process to be confirmed)", "Owner / surveyor", "Open"),
     ("Land", "Building permission route (panchayat vs DTCP / APCRDA via APDPMS) and setbacks under AP Building Rules 2017, including any height rule for two storeys", "Architect", "Open"),
     ("Soil", "Soil test (bore holes to 3 m min): black cotton soil is common in Guntur. Foundation type (isolated footings below active zone, under-reamed piles, or soil replacement) depends on it; two storeys raise the column loads", "Structural engineer", "Open"),
     ("Services", "Groundwater: test TDS, hardness, fluoride. Plan RO for drinking and a softener for bathrooms if hardness is high", "Plumber / owner", "Open"),
-    ("Services", "Septic tank and soak pit in the spare rear land (percolation test for the soak pit size); if the back 11 ft is ever sold, move them or switch to a bio-digester with treated outflow", "Engineer", "Open"),
+    ("Services", "Septic tank in the front land between the forecourt and the car porch, soak pit on the south side (percolation test for the soak pit size); the vastu consultant to confirm the tank position", "Engineer", "Open"),
+    ("Vastu", "Pooja shutters D11 are now bi-fold, opening inward and folding flat against the side walls: confirm with the vastu consultant (outward opening is the other choice)", "Owner / vastu consultant", "Open"),
+    ("Vastu", "Kitchen garden door D57 on the south wall near the south-east corner: confirm with the vastu consultant (it serves the wash deck)", "Owner / vastu consultant", "Open"),
     ("Services", "Water tank: 1,000 L loft tank in the roof space over the lobby, near the ridge, on a steel frame bearing on the ring beam, with a hatch, filled from the sump by pump, with a pressure pump for showers; confirm the truss carries it or put it on a steel platform off the slab", "Plumber / engineer", "Open"),
     ("Services", "Electrical load (with ACs), service connection size, earthing, inverter / solar PV", "Electrical engineer", "Open"),
     ("Vastu", "Master bedroom on the ground floor in the true south-west, bed head south, its bath just east of it in the south band (x 28-34.5; ask the consultant), and a guest room / den in the north-west with the guest bath; Bedroom 2 above it (bed head south) and a study in the north-west (north light); kitchen in the south-east, stove on the east wall; pooja in the north-east corner of the living, opening west (family faces east); stair in the middle of the south side, rising clockwise; baths in the south band (master bath and Bath 2 stacked) and the guest bath north-west, the powder room north of the stair hall; main door on the east. Plot centre: on the 64 ft trial plot it falls in the living (kept free of walls and columns). Confirm which boundary the consultant uses", "Vastu consultant", "To confirm"),
@@ -461,6 +471,8 @@ OPEN_ISSUES = [
 ]
 
 DUPLEX_DECISIONS = [
+    "Outside review fixes (14 Dec 2026, owner, after a second outside review of the sheets): (1) the main roof's eaves cut to 1'-6\" from the wall centreline, so on the north side, where the plot is only 27 ft wide, the eave and its gutter stay inside the boundary (the front roofs keep 2 ft); (2) the pooja's carved shutters become bi-fold, opening inward and folding flat against the side walls, so about 2 ft stays clear in front of the altar and the lamp; (3) the den door widened to 2'-8\", the guest bath to 2'-6\" and the powder room to 2'-6\", for a walker and furniture; (4) the kitchen chimney duct goes up through the kitchen wing roof, not out of the road-facing east wall; (5) the terrace's steel posts and edge beam cased in teak, the posts on stone bases with stepped teak capitals; (6) roof notes: a sealed bulkhead between the attic and the open terrace roof against cyclone uplift, rain baffles behind the gablet jalis, an 18 in stainless-steel valley gutter with an overflow; (7) the two coconut palms moved 15 ft or more from the tiled roofs; (8) the TV bay renamed the reading nook, and the apron note matched to the 2 ft side passages. Not taken: raising the first floor (the rooms already have 9'-4\" under the slab), a longer stair, moving the septic tank; the cramped wash deck, a car turning space and the budget stay open.",
+    "Parents first (14 Dec 2026, owner, after a designer review of the sheets): (1) a kitchen window looking east to the forecourt and the car-porch path; (2) an easier entry: the verandah raised to 2 in below the house (3 even risers), a 2 in bevelled threshold at the main door, the genkan level with the living (a flush teak strip marks the shoe-off line), and handrails on both sides of the three front steps; (3) grab bars, a fold-down shower seat and hand showers in the master and guest baths, a grab bar in the powder room, hardwood blocking in every bathroom wall; (4) the master's south windows 3 ft wide and a high jali vent on the west wall over a lower wardrobe (no lofts); (5) the verandah 8 ft deep (pillars, steps and the front gable 2 ft east) with two cane easy chairs; (6) the car porch's south 4 ft gets a solid roof, where you get out of the car. Tried and dropped the same day: a ramp (not how a home is entered) and a utility with a drying bay east of the kitchen (it crowded the entrance and the vastu consultant would likely object to building out in the east); the south wash deck and the back laundry stay. The side setbacks stay an open issue for the architect.",
     "Landing nook dropped (14 Dec 2026, owner): the teak bay seat at the half landing goes; the stair window is a teak jali window again (glazed shutters behind, a deep sill for a plant and a lamp), the jali its own guard, and the landing stays its full 3'-6\" clear.",
     "House 2 ft longer to the west (14 Dec 2026, owner): the west wall moves from x 14 to x 12 on both floors (one wall, one roof line; no low roof over a ground-floor bump). The master grows to 16 x 12 ft and its wardrobe moves from the north side to a 10 ft full-height run along the west wall, freeing a 2 ft strip of floor; the west window W01 goes (two south windows remain, and no afternoon sun on the room). The den grows to 16 x 10 ft with the guests' wardrobe on its west wall; upstairs, Bedroom 2, its bath and the walk-in gain 2 ft. The house is 55 x 22 ft, about 90 sq ft more built-up area. The back garden shrinks from 8 to 6 ft: the engawa deck, pergola, laundry platform and steps move with the wall, and the rotary airer becomes a pulley line along the pergola worked from the laundry platform. Rear setback 6 ft to be confirmed under the AP rules.",
     "TV to the north wall (14 Dec 2026, owner): with the TV on the west wall the sofa sat with its back to the genkan and the main door, so the parents could not see who came in and guests met the back of the sofa. The TV hangs at the west end of the north wall under a clerestory, and the 6 ft north window moves east toward the pooja (the two swap places), with the diwan under it facing the room. The sofa sits in the west half facing north, its back to the dining and the door to its right, with one armchair beside its east end; the east half of the living, between the genkan step and the sofa group, stays open floor so the entrance is not blocked (a first try with the TV in the middle of the north wall put the sofa in the way of the entrance). The old TV bay becomes a reading and music nook with a floor-to-ceiling bookshelf; the lamp niche stays.",
@@ -468,7 +480,6 @@ DUPLEX_DECISIONS = [
     "Kitchen grows north (14 Dec 2026, owner): west of x 61 the kitchen's north wall moves 1'-6\" north to y 14, under the upstairs east balcony's edge, so the kitchen is 11 ft deep at its west end (about 12 sq ft more); east of x 61 it stays at y 12.5 (the poomukham and its pillars stay centred on the main door). The fridge and the tall pantry move into the deeper part, the counter return grows to 4 ft; the kitchen side of the dining opening stays clear as the way between the two kitchen doors (a prep table and chair tried there blocked it). The genkan shortens to 4 x 7 ft (shoe bench 2'-5\", window W46 moved north with it); the living loses a 4 x 1'-6\" corner by the kitchen door.",
     "Kitchen opened up (14 Dec 2026, owner): the kitchen felt smaller after the garden door took part of its south wall and the window narrowed to 4'-2\" (the terrace post at x 61 stops it growing east). The serving hatch to the dining widens from 4'-2\" to 6'-6\" at counter height with glazed sliding shutters to the lintel, so the kitchen takes light from the dining's south windows and sees through to the living (shutters closed while frying), with a full-width granite ledge on the dining side; the garden door D57 opens outward on security hinges and folds flat against the outside wall, so no leaf swings inside the kitchen.",
     "Wet area out, dining in (14 Dec 2026, owner; the house is mainly for the elderly parents): mother washes heavy vessels sitting down, and the stair is hard for laundry. The wet area between the kitchen and the dining goes. Vessels are washed sitting on a granite wash deck in the south walkway, through a new kitchen garden door (D57) and one 6 in step down, under the chaipu, with a low tap, a stool, a grab bar and a gully to the grease trap; the kitchen counter, window and sink shift east to make room for the door. Laundry moves to a raised platform at the north end of the den's engawa (the washer in a teak-louvred cabinet, a tap and washing stone, under the west chaipu), on one level from the den's garden door, with the clothes line 3 steps down beside it in the afternoon sun. The dining takes the old wet area: 11 x 9'-6\" with the alcove, a 6 x 3 ft table and six chairs with backs (the backless stools and bench go: easier for the elders), the hand-wash basin on the south wall and a new 4 ft south window. The inverter moves to a ventilated cabinet in the dining's west wall.",
-    "Landing nook (24 Nov 2026, owner): a seat by the stair window. A bench on the landing would narrow it below the 3'-6\" flight width and invite children to climb at an open window, so the seat goes outward instead: a teak bay window (jharokha) 4 ft wide, 1'-3\" out from the south wall under the chaipu eave, with a 2 ft deep seat 1 ft above the landing, fixed glass in front, restricted side casements and a low jali band; the landing stays fully clear. The bay projects into the 2'-7\" side walkway at 7'-4\" above it: confirm the allowed projection into the side setback.",
     "Soul of the house (23 Nov 2026, owner, after a look at Japanese, Nordic and Kerala ideas): a window seat (hyggekrog) under the upstairs north window; a tokonoma niche with a brass uruli of flowers where you step in from the genkan; a kolam stone at the main door and a stone pedestal for the nilavilakku lit at dusk; layered warm light (switched lamp sockets on the door switch, dimmable ceiling lights, low stair lights); a teak engawa deck replaces the stone sit-out outside the den; copper rain chains into pebble basins at the poomukham corners; a few clear glass Mangalore tiles in the roof over the stair well (moving patches of sun, as a nadumuttam gives, without its heat); a deep teak sill at the landing window to frame the garden (a seat there was dropped: the landing must stay 3'-6\" clear and a seat invites climbing); a pocket garden (tsuboniwa) seen from the dining alcove; a garden rinse shower on the kitchen's east wall; jasmine on the poomukham and terrace and a parijat in the forecourt; a low daybed facing east on the terrace for sunrise and moonrise.",
     "Bathrooms re-planned round the door (23 Nov 2026, owner, after a look at bathroom sightline guidance: the vanity faces the door, the WC never in line with it, a mirror never reflecting the WC; vastu: mirrors on north or east walls, WC seats facing north or south): every basin and mirror now sits straight opposite its door. Master bath: basin to the east wall, the WC stays beside it on the same wall, the geyser to the north wall. Guest bath: basin to the east wall, WC to the north-west corner facing south. Powder room: basin to the north wall, the window moved beside it, the WC behind the door leaf. Bath 2: the basin counter to the west wall, the WC stays on that wall a little north (the 4 in sunk slab keeps the soil pipe on the outer wall). Upper toilet: basin on the north wall, shower to the north-west corner under the moved window behind an east glass screen, WC on the south wall facing north behind the door leaf, its soil pipe down inside the wall; no plumbing now on the bookshelf wall. Bath 2's mirror is on the west wall (its door is on the east); some vastu sources also dislike a mirror facing the door, to confirm with the vastu consultant.",
     "Dining stools (23 Nov 2026, owner, instead of a table folding to the wall: that saves floor only while folded, is folded three times a day, is weaker under hot vessels and loses the festival extension): the two north chairs become backless teak stools that slide fully under the table, so between meals the bench, table and stools stay inside the dining and nothing stands in the living.",
@@ -610,7 +621,7 @@ SPEC = [
     ("Substructure", "Plinth protection", "3 ft PCC apron with slope away, joint sealed to wall", "Keeps rain off expansive soil next to foundations"),
     ("Frame", "Columns, beams, bands", "RCC frame; lintel band at door head, ring beam at wall top; seismic zone III detailing (IS 13920 as engineer decides)", "AAC infill is not load-bearing for truss + cyclone loads"),
     ("Frame", "First-floor slab and stair", "RCC slab over the whole two-storey block (about 5 in, by engineer) with drop beams at the stair well and an edge beam round the terrace; dog-leg RCC stair, 16 risers of 7.5 in, 10 in treads, waist slab by engineer; columns run full height for two floors", "Two storeys: the slab carries the upper master, bath, lounge and terrace"),
-    ("Frame", "Covered terrace roof frame", "Hot-dip galvanised steel posts (about 100 x 100 mm SHS) on RCC column stubs at the slab edge, bolted base plates with grout; steel trusses and purlins carry the same clay-tile roof as the rest of the house; all steel primed and painted, bolted connections", "A light frame instead of walls keeps the terrace open; galvanising resists the humid, salty coastal air"),
+    ("Frame", "Covered terrace roof frame", "Hot-dip galvanised steel posts (about 100 x 100 mm SHS) on RCC column stubs at the slab edge, bolted base plates with grout, each cased in teak (8 in square) on a stone base with a stepped teak capital, and the steel edge beam cased in a teak fascia, so the upper floor speaks the same language as the verandah pillars below; steel trusses and purlins carry the same clay-tile roof as the rest of the house; all steel primed and painted, bolted connections", "A light frame instead of walls keeps the terrace open; galvanising resists the humid, salty coastal air"),
     ("Walls", "AAC blocks", "IS 2185-3, 200 mm outer / 150 mm wet walls / 100 mm inner; thin-bed polymer mortar", "Better insulation than brick; lighter frame"),
     ("Walls", "AAC to RCC joints", "Galvanised mesh strip 150 mm wide over every block-concrete joint before plaster", "The most common AAC crack; cheap to prevent"),
     ("Walls", "Chasing", "Cut chases with a groover, never hammer; fill with polymer mortar + mesh", "Hammering cracks AAC blocks"),
@@ -677,8 +688,8 @@ ELECTRICAL = [
     ("L", 49.0, 4.6, "R10", "over the south passage and the basin"), ("WL", 56.6, 2.7, "R15", "outside light over the wash deck, switch inside the kitchen door"),
     ("L", 48.0, 8.5, "R10", "pendant over the table, centred on it"), ("S", 52.7, 4.8, "R10", "dining lights and fan, on the kitchen wall south of the opening"), ("F", 48.0, 5.2, "R10", "dining fan, between the table and the south passage"), ("AC", 48.85, 24.6, "R16", "living, north wall between the TV and the window, 1.5 ton; its outdoor unit piped up to the terrace, not in the 2 ft north gap"),
     # Kitchen
-    ("L", 60.0, 8.0, "R15", ""), ("F", 57.5, 8.0, "R15", "ceiling fan point, well clear of the hob"), ("EF", 66.6, 11.7, "R15", "exhaust fan in the high vent W08, ducted straight out"), ("WL", 62.5, 3.5, "R15", "under-cabinet, on solid wall beside the window"), ("WL", 66.5, 9.9, "R15", "under-cabinet"),
-    ("CH", 66.6, 8.6, "R15", "3 ft chimney on solid wall, duct out through the east wall"), ("PC", 63.0, 12.1, "R15", "wet grinder / mixer on the north return"), ("PC", 64.2, 12.1, "R15", "back-up induction plate"),
+    ("L", 60.0, 8.0, "R15", ""), ("F", 57.5, 8.0, "R15", "ceiling fan point, well clear of the hob"), ("EF", 66.6, 11.7, "R15", "exhaust fan in the louvred transom above the window W08"), ("WL", 62.5, 3.5, "R15", "under-cabinet, on solid wall beside the window"), ("WL", 66.5, 9.9, "R15", "under-cabinet"),
+    ("CH", 66.6, 8.6, "R15", "3 ft chimney on solid wall, its duct up through the kitchen wing roof to a cowl above the tiles (not out through the road-facing east wall, which would streak with oil)"), ("PC", 63.0, 12.1, "R15", "wet grinder / mixer on the north return"), ("PC", 64.2, 12.1, "R15", "back-up induction plate"),
     ("PC", 61.0, 3.5, "R15", "OTG"), ("PC", 63.8, 3.5, "R15", "mixer"), ("PC", 66.6, 5.8, "R15", ""), ("PC", 66.6, 10.5, "R15", ""),
     ("P", 59.2, 3.6, "R15", "RO purifier, inside the sink base"), ("P16", 57.45, 13.6, "R15", "refrigerator"), ("P", 63.5, 12.1, "R15", "microwave inside the pantry unit"), ("S", 56.15, 13.5, "R15", "beside the sliding entry"),
     # Pooja
@@ -690,9 +701,9 @@ ELECTRICAL = [
     ("WL", 39.9, 18.75, "R20", "inside the lamp niche"), ("TV", 44.9, 24.85, "R16", "TV on the north wall: 2 sockets + data + HDMI conduit at TV height, hidden behind the screen"),
     ("P", 43.6, 24.85, "R16", "inside the console (set-top box, router)"), ("L", 44.9, 24.7, "R16", "dim warm bias light behind the TV (easier on the eyes in the evening)"), ("P", 40.2, 22.1, "R20", "music system and reading lamp at the bookshelf"), ("P", 48.2, 16.5, "R16", "floor socket, sofa end"), ("LS", 50.5, 18.9, "R16", "lamp by the armchair"), ("LS", 55.6, 23.6, "R16", "lamp at the diwan"),
     # Poomukham
-    ("WL", 38.5, 9.4, "R06", "low stair light in the wall between the flights, 1 ft above the treads"), ("WL", 34.8, 9.4, "R06", "low stair light"), ("WL", 35.2, 3.2, "R06", "low light on the half landing"), ("L", 64, 15.0, "R17", ""), ("WL", 57.3, 17.5, "R18", "LED strip under the teak step edge (agari-kamachi): lights the stone floor and marks the step; on the entry switch and a night motion sensor"), ("WL", 58.15, 20.9, "R18", "hidden warm picture light over the uruli niche"), ("L", 64, 21.0, "R17", ""), ("BELL", 61.4, 21.2, "R17", ""), ("CAM", 66.5, 24.6, "R17", "covers gate and door"),
+    ("WL", 38.5, 9.4, "R06", "low stair light in the wall between the flights, 1 ft above the treads"), ("WL", 34.8, 9.4, "R06", "low stair light"), ("WL", 35.2, 3.2, "R06", "low light on the half landing"), ("L", 64, 15.0, "R17", ""), ("WL", 57.3, 17.5, "R18", "LED strip under the teak step edge (agari-kamachi): lights the stone floor and marks the step; on the entry switch and a night motion sensor"), ("WL", 58.15, 20.9, "R18", "hidden warm picture light over the uruli niche"), ("L", 64, 21.0, "R17", ""), ("BELL", 61.4, 21.2, "R17", ""), ("CAM", 68.2, 24.6, "R17", "covers gate and door"),
     ("P", 61.4, 24.0, "R17", "outdoor, weatherproof"), ("S", 61.4, 21.5, "R17", ""),
-    ("GL", 66.4, 16.05, "R17", "uplight at the pillar base"), ("GL", 66.4, 21.45, "R17", "uplight at the pillar base"), ("WL", 61.4, 16.3, "R17", "warm lantern beside the main door"),
+    ("GL", 68.4, 16.5, "R17", "uplight at the pillar base"), ("GL", 68.4, 21.0, "R17", "uplight at the pillar base"), ("WL", 61.4, 16.3, "R17", "warm lantern beside the main door"),
     # Site
     ("MTR", 175.6, 27.2, "SITE", "house meter in the gate pillar"), ("MTR", 175.0, 7.0, "SITE", "shop 1 meter"), ("MTR", 175.0, 19.0, "SITE", "shop 2 meter"), ("GL", 175.8, 27.4, "SITE", "gate post light"), ("GL", 175.8, 39.6, "SITE", "gate post light"), ("GL", 100.0, 19.6, "SITE", "car porch light"), ("GL", 144.0, 17.0, "SITE", "workshop verandah light"), ("DB", 137.0, 7.0, "SITE", "workshop sub-board, 3-phase"),
     ("EP", 68.2, 1.5, "SITE", "earth pit 1"), ("EP", 73.5, 1.5, "SITE", "earth pit 2"), ("GL", 8.5, 8.0, "SITE", "back garden"), ("GL", 43.9, 0.5, "SITE", "uplight on the pocket garden (seen from the dining)"), ("GL", 10.0, 24.4, "SITE", "low light under the engawa edge"),
@@ -719,7 +730,7 @@ ELECTRICAL_F1 = [
     ("F", 41.0, 19.0, "R44", ""), ("L", 37.5, 16.0, "R44", ""), ("L", 46.0, 15.6, "R44", ""), ("S", 41.8, 13.6, "R41", "living lights, 2-way with the terrace door"),
     ("P", 34.8, 19.2, "R44", "inside the base cupboard (shelf LED driver, a charging point)"),
     ("LS", 43.8, 24.6, "R44", "lamp by the sofa"), ("WL", 40.3, 24.7, "R44", "warm reading light over the window seat, its own switch at the seat"), ("LS", 37.0, 24.6, "R44", "lamp at the window seat"),
-    ("AC", 46.5, 24.6, "R44", "north wall, east of the window, 1.5 ton"), ("ODU", 46.5, 25.4, "R44", "north wall, on a bracket under the eave"),
+    ("AC", 46.5, 24.6, "R44", "north wall, east of the window, 1.5 ton"), ("ODU", 46.5, 25.4, "R44", "north wall, on a bracket under the eave"), ("ODU", 49.6, 24.3, "R37", "the living AC's outdoor unit, on a bracket 7 ft up in the terrace's north-west corner above the tap, clear of the swing; its pipes come up in a sleeve from the living below"),
     ("S", 48.6, 14.3, "R44", "terrace switches beside the sliding door"),
     # Theatre + work room
     ("F", 48.5, 7.8, "R36", ""), ("L", 45.5, 10.2, "R36", "dimmable"), ("L", 46.6, 6.0, "R36", "over the desks"), ("S", 46.6, 12.1, "R36", "at the door, dimmer for the theatre"),
@@ -747,7 +758,7 @@ PLUMBING = [
     ("SH", 34.2, 23.4, "R07", "east wall"), ("FT", 32.8, 24.4, "R07", "shower drain"), ("FT", 30.6, 19.6, "R07", "dry zone trap"),
     ("BS", 51.95, 3.55, "R10", "hand-wash basin, drains straight out to the south grey line"), ("RO", 45.0, 3.5, "R10", ""),
     ("SK", 58.5, 3.5, "R15", "single bowl + drainboard, centred under the window"), ("RO", 59.0, 3.5, "R15", ""), ("FT", 63.0, 12.0, "R15", "cleaning trap"),
-    ("TAP", 57.4, 2.6, "SITE", "wash deck: mixer tap with a hand shower 1'-6\" above the deck, on the house wall"), ("FT", 58.9, 0.6, "SITE", "wash-deck gully, into the kitchen line before the grease trap"), ("WM", 11.3, 24.6, "SITE", "back laundry washer inlet + drain"), ("TAP", 9.4, 24.7, "SITE", "laundry tap over the washing stone, low"), ("FT", 9.4, 23.2, "SITE", "laundry platform gully"), ("TAP", 69.6, 13.6, "SITE", "foot-wash tap at steps"), ("TAP", 67.5, 8.65, "SITE", "garden rinse shower: tap + hand shower on the kitchen's east wall"), ("FT", 68.6, 9.2, "SITE", "rinse platform drain, to the banana circle after the grease trap"), ("TAP", 8.0, 10.0, "SITE", "herb beds tap (back garden)"), ("TAP", 117.0, 1.0, "SITE", "vegetable garden tap"), ("TAP", 129.0, 1.0, "SITE", "vegetable garden tap"), ("TAP", 139.0, 13.4, "SITE", "workshop verandah tap"), ("TAP", 74.0, 21.6, "SITE", "tulsi / garden tap"),
+    ("TAP", 57.4, 2.6, "SITE", "wash deck: mixer tap with a hand shower 1'-6\" above the deck, on the house wall"), ("FT", 58.9, 0.6, "SITE", "wash-deck gully, into the kitchen line before the grease trap"), ("WM", 11.3, 24.6, "SITE", "back laundry washer inlet + drain"), ("TAP", 9.4, 24.7, "SITE", "laundry tap over the washing stone, low"), ("FT", 9.4, 23.2, "SITE", "laundry platform gully"), ("TAP", 71.6, 21.6, "SITE", "foot-wash tap north of the steps"), ("TAP", 67.5, 8.65, "SITE", "garden rinse shower: tap + hand shower on the kitchen's east wall"), ("FT", 68.6, 9.2, "SITE", "rinse platform drain, to the banana circle after the grease trap"), ("TAP", 8.0, 10.0, "SITE", "herb beds tap (back garden)"), ("TAP", 117.0, 1.0, "SITE", "vegetable garden tap"), ("TAP", 129.0, 1.0, "SITE", "vegetable garden tap"), ("TAP", 139.0, 13.4, "SITE", "workshop verandah tap"), ("TAP", 74.0, 21.6, "SITE", "tulsi / garden tap"),
     ("IC", 33.7, 1.8, "SITE", "IC-1 soil, the master bath and Bath 2 stack"), ("IC", 10.6, 1.8, "SITE", "IC-3 soil bend at the 64 ft line"),
     ("GT", 62.2, 1.0, "SITE", "grease trap, east of the wash deck (lid clear of the steps)"), ("IC", 48.5, 1.0, "SITE", "IC-4 grey"), ("IC", 39.0, 1.0, "SITE", "IC-5 grey"), ("IC", 10.6, 26.0, "SITE", "IC-7 soil bend to the north side"), ("IC", 83.8, 26.0, "SITE", "IC-8 at the septic tank inlet"), ("IC", 10.0, 1.0, "SITE", "IC-6 grey, to the soak pit"), ("IC", 10.6, 22.2, "SITE", "IC-9 at the upstairs Bath 2 drop"),
 ]
@@ -762,7 +773,7 @@ PLUMBING_F1 = [
 ]
 # Pipe runs (schematic): kind, list of points. South walkway: grey y=1.0, soil y=1.8, supply y=2.3 (on plinth face).
 PIPES = [
-    ("supply", [(157.0, 19.5), (157.0, 17.6), (84.0, 17.6), (68.2, 13.6), (68.2, 2.3), (42.3, 2.3), (42.3, 3.0)]),
+    ("supply", [(157.0, 19.5), (157.0, 17.6), (84.0, 17.6), (70.0, 12.0), (70.0, 2.3), (42.3, 2.3), (42.3, 3.0)]),
     ("supply", [(68.2, 13.6), (69.6, 13.6)]), ("supply", [(58.5, 2.3), (58.5, 3.0)]), ("supply", [(51.95, 2.3), (51.95, 3.0)]), ("supply", [(30.0, 2.3), (11.0, 2.3), (11.0, 24.6)]),
     ("supply", [(42.3, 2.3), (30.0, 2.3), (30.0, 3.0)]), ("supply", [(33.5, 2.3), (33.5, 3.0)]), ("supply", [(157.0, 17.6), (155.2, 11.0)]),
     ("soil", [(33.7, 7.8), (33.7, 1.8), (10.6, 1.8), (10.6, 26.0), (83.8, 26.0)]), ("soil", [(35.6, 21.2), (35.6, 26.0)]),

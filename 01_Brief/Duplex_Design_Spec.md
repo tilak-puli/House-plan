@@ -83,6 +83,17 @@ Current version, 2 Nov 2026: a clean redesign on the same wall grid, master down
 
 ## Ground floor
 
+**Outside review fixes (14 Dec 2026).** The main roof's eaves are cut to 1'-6" so the north gutter stays inside the 27 ft plot; the pooja's carved shutters are bi-fold so 2 ft stays clear in front of the altar; the den door is 2'-8" and the guest bath and powder room doors 2'-6"; the kitchen chimney goes up through the wing roof, not out of the road-facing wall; the terrace's steel posts and edge beam are cased in teak with stone bases and stepped capitals; the roof notes add a sealed bulkhead against cyclone uplift, rain baffles behind the gablet jalis and an 18 in stainless-steel valley gutter; the coconut palms stand 15 ft or more from the tiled roofs; the TV bay is now the reading nook.
+
+**Parents first (14 Dec 2026).** After a designer review of the sheets, these changes make daily life easier for the parents. A ramp and a utility east of the kitchen were tried and dropped: a home is not entered by a ramp, and the utility crowded the entrance and would likely fail vastu. The south wash deck and the back laundry stay as they were.
+
+- **Kitchen window W08** on the east wall now looks out over the forecourt to the car-porch path.
+- **Easier entry:** the verandah at +1'-10" (3 even risers of 7-1/3 in), a 2 in bevelled threshold at the main door, the genkan level with the living (a flush teak strip marks the shoe-off line), and handrails on both sides of the three front steps. No ramp: the owner prefers a normal house entry.
+- **Bathroom safety:** grab bars, a fold-down shower seat and a hand shower in the master and guest baths, a grab bar in the powder room, and hardwood blocking in every bathroom wall.
+- **Master bedroom:** both south windows are now 3 ft wide, and a high jali vent W59 on the west wall sits over a 7'-4" wardrobe (no lofts).
+- **Verandah 8 ft deep** (61–69): the pillars, steps and front gable move 2 ft east, with two cane easy chairs and a side table on the south side.
+- **Car porch:** its south 4 ft gets a solid clay-tile roof, where you get out of the car.
+
 Plan sketch, not to scale. West is on the left, the road (east) on the right, north at the top.
 
 ```

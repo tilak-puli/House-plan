@@ -19,7 +19,7 @@ def sheet_cover(c, index):
             carpet += sum(clear_dims(r)[0] * clear_dims(r)[1] for r in ROOMS)
     data = [("Site", "Guntur, Andhra Pradesh; agricultural land (conversion to confirm)"),
             ("Plot", f"{PLOT_X2 - PLOT_X1:.0f}' deep (west to the east road), 27' wide at the back, 30' half-way, 40' at the road: about {plot_area():,.0f} sq ft; 8' kept behind the house, 109' of front land (forecourt, car porch, drive, vegetable garden, carpentry workshop)"),
-            ("Built footprint", "53' x 22' = 1,166 sq ft ground floor; about 615 sq ft enclosed + 420 sq ft covered terrace on the first floor"),
+            ("Built footprint", "55' x 22' = 1,210 sq ft ground floor; about 615 sq ft enclosed + 420 sq ft covered terrace on the first floor"),
             ("Carpet area", f"{carpet:,.0f} sq ft clear, both floors, incl. poomukham and terrace"),
             ("Construction", "Two-storey RCC frame, AAC walls, first-floor slab over the back half, steel-truss roofs with clay tiles"),
             ("Plinth", f"FFL {fmt_lvl(LEVELS['FFL'])} above finished ground")]
@@ -69,7 +69,7 @@ def sheet_basis(c):
         "Wet rooms: waterproofing on floors, 12 in up the walls and 7 ft in showers; 48 h flood test before tiling.",
         "Skirting is flush with the plaster (no dust ledge). Grout in wet areas is epoxy.",
         "Pipes and conduits are laid before plaster and photographed with a tape measure in view, for future drilling.",
-        "Keep 3 ft paved apron around the house, sloped away. No gardens, soak pits or big trees within 6-8 ft of walls.",
+        "Pave a 3 ft apron sloped away on the east and west; on the north and south the side passages (about 2 ft) are paved wall to boundary, sloped away from the house. No gardens, soak pits or big trees within 6-8 ft of walls.",
         "Two storeys: columns, footings, the first-floor slab and the stair are designed by the engineer for two floors; RCC column stubs at the terrace edge take the steel roof posts.",
     ]
     s.bullets(gen, x3, top, w, title="General notes")
@@ -124,7 +124,8 @@ def sheet_site(c):
     site_context(pl, x_end=PLOT_X2)
     x1, x2, y1, y2 = ROOF["hip"]
     pl.rect(12, 61, 3, 25, stroke=INK, fill=colors.HexColor("#BDBDBD"), lw=0.8)
-    pl.rect(61, 67, 3, 25, stroke=INK, fill=colors.HexColor("#DADADA"), lw=0.6)
+    pl.rect(61, 67, 3, 12.5, stroke=INK, fill=colors.HexColor("#DADADA"), lw=0.6)  # kitchen
+    pl.rect(61, 69, 12.5, 25, stroke=INK, fill=colors.HexColor("#DADADA"), lw=0.6)  # poomukham
     pl.rect(x1, ROOF["gable"][1], y1, y2, stroke=INK, lw=0.3, dash=(3, 2))
     site_features(pl, size=4.4, x_end=PLOT_X2)
     pl.text("HOUSE", 40.5, 15.5, 7, "Helvetica-Bold")
@@ -199,17 +200,24 @@ def sheet_furniture(c, num="A-103", title="Furniture layout, ground floor"):
     for fid, x1, x2, y1, y2 in EXTRA_DRAW:
         draw(fid, x1, x2, y1, y2, False)
     pl.room_names(5, GREY, corner=True)
-    st = ParagraphStyle("l", fontName="Helvetica", fontSize=5.6, leading=6.6)
     short = lambda t: re.split(r" \(|: |; ", t)[0]  # key shows the item only; full specs are in the schedules
-    rows = [[Paragraph(f"<b>{f[0]}</b>", st), Paragraph(short(f[2]) + (f" (x{f[7]})" if f[7] > 1 else ""), st)] for f in FURNITURE]
-    n = 3; per = (len(rows) + n - 1) // n
-    for i in range(n):
-        t = Table(rows[i * per:(i + 1) * per], colWidths=[9.5 * mm, 56.5 * mm])
-        t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5), ("TOPPADDING", (0, 0), (-1, -1), 0.5)]))
-        w, h = t.wrap(0, 0); t.drawOn(c, (118 + i * 70) * mm, 66 * mm - h)
+    n = 3
+    for fs in (5.6, 5.3, 5.0, 4.8, 4.6, 4.4, 4.2):  # shrink the key until all three columns fit above the sheet border
+        st = ParagraphStyle("l", fontName="Helvetica", fontSize=fs, leading=fs + 0.9)
+        rows = [[Paragraph(f"<b>{f[0]}</b>", st), Paragraph(short(f[2]) + (f" (x{f[7]})" if f[7] > 1 else ""), st)] for f in FURNITURE]
+        per = (len(rows) + n - 1) // n
+        tables = []
+        for i in range(n):
+            t = Table(rows[i * per:(i + 1) * per], colWidths=[9.5 * mm, 56.5 * mm])
+            t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.4), ("TOPPADDING", (0, 0), (-1, -1), 0.4)]))
+            tables.append((t, t.wrap(0, 0)[1]))
+        if max(h for _, h in tables) <= 52 * mm:
+            break
+    for i, (t, h) in enumerate(tables):
+        t.drawOn(c, (118 + i * 70) * mm, 66 * mm - h)
     s.note("Furniture key (full specs in schedules)", 118 * mm, 68 * mm, 7, INK, "Helvetica-Bold")
     pl.north(PW - 105 * mm, PH - 40 * mm)
-    pl.scalebar(32 * mm, 30 * mm)
+    pl.scalebar(20 * mm, 30 * mm)
     c.showPage()
 
 
@@ -342,16 +350,16 @@ def sheet_roof(c):
     pl.rect(31, 52, 1.6, 8.6, stroke=ACC, lw=0.4, dash=(2, 2))
     pl.text(f"RIDGE {fmt_lvl(ridge_z())}", 40, yc - 1.0, 5.5, "Helvetica-Bold")
     pl.text(f"EAVES {fmt_lvl(eave_z())}", 26, y1 + 1.5, 5)
-    pl.text("LOFT TANK BELOW (OVER THE UPPER BATH)", 38.5, 8.8, 4.4, color=GREY)
-    pl.hdim(x1, x2, -1.5, size=5); pl.hdim(gx1, gx2, -1.5, size=5); pl.vdim(y1, y2, 71.8, size=5)
-    pl.hdim(x1, 12, 28.5, "2'-0\"", 4.6)
+    pl.text("LOFT TANK BELOW (OVER THE LOBBY)", 31.25, 15.6, 4.4, color=GREY)
+    pl.hdim(x1, x2, -1.5, f"{fmt_ft(x2 - x1)} main roof incl. eaves", size=5); pl.hdim(gx1, gx2, -1.5, size=5); pl.vdim(y1, y2, 71.8, size=5)
+    pl.hdim(x1, 12, 28.5, "1'-6\"", 4.6)
     tips = [
         "Every tile along eaves, verges, hips and ridges clipped or screwed; every third row elsewhere. Cyclone winds lift loose tiles first at the edges, and the main roof is now 20 ft up.",
         "Main roof trusses bolted to the first-floor ring beam; front gable and kitchen wing trusses to the ground-floor ring beam; purlins cleated, not just welded tacks.",
-        "Where the front gable meets the east wall of the two-storey block: GI / aluminium apron flashing chased into the wall, with a counter-flashing; the main roof's east eave overhangs it by 2 ft. The valley between the gable and the kitchen wing gets a 12 in valley gutter draining east to its own downpipe.",
-        "Eaves 2'-0\" beyond the wall line (kept inside the 27 ft plot on the north) with drip edges and gutters on both roofs; downpipes at 6 points into the sump filter, overflow to the road drain.",
-        "Over the covered terrace the main roof sits on galvanised steel posts and steel trusses instead of walls; same tiles and fixings. No ridge ventilator: hot air under the roof escapes at the terrace's open sides.",
-        "Attic over the first-floor rooms vented at the ridge and soffits with insect mesh; 50 mm insulation on the deck. Loft water tank on a steel platform over the upper bath.",
+        "Where the front gable meets the east wall of the two-storey block: GI / aluminium apron flashing chased into the wall, with a counter-flashing; the main roof's east eave overhangs it by 1'-6\". The valley between the gable and the kitchen wing gets an 18 in stainless-steel valley gutter (heavy gauge) with an overflow spout at its low end, draining east to its own downpipe; check and clear it from the east balcony before each monsoon (neem and jasmine leaves).",
+        "Main roof eaves 1'-6\" beyond the wall centreline, so on the north side, where the plot is only 27 ft wide, the eave and its gutter stay inside the boundary; the front gable, kitchen wing and chaipu keep 2'-0\". Drip edges and gutters on every roof; downpipes into the sump filter, overflow to the road drain.",
+        "Over the covered terrace the main roof sits on galvanised steel posts and steel trusses instead of walls; same tiles and fixings. No ridge ventilator: hot air under the roof escapes at the terrace's open sides. A sealed bulkhead (AAC or cement board, full height to the roof deck) separates the attic over the rooms from the open roof over the terrace, so cyclone wind blowing in at the terrace cannot pressurise the attic and lift the roof; hold-down straps at every truss over the terrace.",
+        "Attic over the first-floor rooms vented at the ridge and soffits with insect mesh; the jali gablets backed by angled rain baffles so driving rain cannot soak the insulation; 50 mm insulation on the deck. Loft water tank on a steel platform over the upstairs lobby, near the ridge.",
         "Leave a 25 mm conduit from roof to DB now for future solar PV on the south slope.",
     ]
     s.bullets(tips, 24 * mm, 66 * mm, 285 * mm, 6.8, title="Roof detailing (Guntur: heat, cyclone wind, short heavy rain)")

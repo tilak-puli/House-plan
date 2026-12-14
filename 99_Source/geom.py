@@ -132,7 +132,7 @@ def eave_z():
 
 def gable_eave_z():
     """Front gable eaves, over the single-storey front."""
-    return LEVELS["FFL"] + LEVELS["wall_top"] - ROOF["overhang"] * TAN + ROOF["gable_lift"]
+    return LEVELS["FFL"] + LEVELS["wall_top"] - ROOF["front_overhang"] * TAN + ROOF["gable_lift"]
 
 
 def gablet_d():

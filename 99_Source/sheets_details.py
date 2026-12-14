@@ -89,7 +89,7 @@ def det_plinth(d):
     d.call(40, 22, "PCC bed 100 mm with polythene sheet, then screed and tile.")
     d.call(23.3, 27, "Skirting 4 in, flush with plaster face (plaster stops in a groove): no dust ledge.")
     d.call(14.5, 7, "Stone cladding on the plinth face to 2 ft: rain splash zone stays clean.")
-    d.call(3, 1.2, "3 ft PCC apron sloping 1:30 away; polysulphide joint at the wall so water never reaches the foundation.")
+    d.call(3, 1.2, "PCC apron sloping 1:30 away (3 ft on the east and west, the full side passage on the north and south); polysulphide joint at the wall so water never reaches the foundation.")
 
 
 def det_skirting(d):

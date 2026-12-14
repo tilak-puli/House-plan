@@ -84,10 +84,13 @@ def _rail_band(e, a, b, base, top, jali=False):
 
 
 def _posts(e, uf, posts):
-    """Galvanised steel posts of the terrace frame."""
+    """The terrace frame's steel posts, cased in teak on a stone base, with a stepped teak capital."""
     for x, y in posts:
         uu = uf(x, y)
-        e.rect(uu - 0.17, uu + 0.17, U, UT - 0.75, lw=0.4, fill=colors.HexColor("#8C9196"))
+        e.rect(uu - 0.4, uu + 0.4, U, U + 0.5, lw=0.4, fill=PLINTH)
+        e.rect(uu - 0.33, uu + 0.33, U + 0.5, UT - 1.65, lw=0.4, fill=TEAK)
+        e.rect(uu - 0.38, uu + 0.38, UT - 1.65, UT - 1.5, lw=0.3, fill=TEAK)
+        e.rect(uu - 0.5, uu + 0.5, UT - 1.5, UT - 0.75, lw=0.4, fill=TEAK)
 
 
 def _roof_long(e, u, face="N"):
@@ -228,7 +231,7 @@ def elevation(e, face):
         _openings_on(face, u, True)
         _roof_long(e, u, face)
         _levels(e, min(u(10, 0), u(71, 0)) - 1.0)
-        e.hdim(lo, hi, -2.4, "53'-9\" incl. walls", 5)
+        e.hdim(lo, hi, -2.4, f"{fmt_ft(67 - 12 + 0.75)} incl. walls", 5)
     else:
         east = face == "E"
         _ground(e, u(0, -1) if east else u(0, 28), u(0, 28) if east else u(0, -1))
@@ -256,7 +259,7 @@ def elevation(e, face):
             for w in WINDOWS:
                 if w[0] in ("W08", "W17", "W46"):
                     _window(e, *sorted((u(0, w[3]), u(0, w[4]))), w, F, shade=w[0] == "W08")
-            for fid in ("F42", "F69"):
+            for fid in ("F69",):
                 ar = next(x for x in FURNITURE if x[0] == fid)
                 e.rect(u(0, ar[5]), u(0, ar[6]), LEVELS["poomukham"], LEVELS["poomukham"] + 1.5, lw=0.4, fill=PLINTH)
             for px, py in PILLARS:
@@ -307,7 +310,7 @@ def sheet_elev_short(c):
     tips = ["Front gable (mukhappu) over the verandah only, centred on the main door; a lower hipped wing over the kitchen front. Upstairs, 6 ft back behind them: the theatre + work room (south, walled), a 6 ft east balcony along the road side and the covered terrace (north-east), with the upstairs living behind it, open to the road behind a railing with a jali parapet on the north side.",
             "Plinth face clad 2 ft in rough stone: the splash zone stays clean and does not erode.",
             "West wall: the first floor has only small high windows on the west (afternoon sun). The creeper pergola shades the ground floor.",
-            "Entrance: 3 risers of 6 in, 12 in treads, flamed granite with a nosing; foot-wash tap beside the steps."]
+            "Entrance: 3 even risers of 7-1/3 in, 12 in treads, flamed granite with a nosing, handrails both sides; foot-wash tap beside the steps."]
     s.bullets(tips, 40 * mm, 80 * mm, 285 * mm, 7)
     c.showPage()
 
@@ -407,7 +410,7 @@ def section(e, name):
         stp = next(x[3] for x in SITE_FEATURES if x[0] == "STEPS")
         if stp[2] <= c0 <= stp[3]:
             for i in range(3):
-                e.rect(67.375 + i * 0.8, 69.8, i * LEVELS["riser"], (i + 1) * LEVELS["riser"], lw=0.3, fill=colors.HexColor("#CFC8BC"))
+                e.rect(stp[0] + i * 0.8, stp[0] + 2.4, i * LEVELS["riser"], (i + 1) * LEVELS["riser"], lw=0.3, fill=colors.HexColor("#CFC8BC"))
     # roof profile and trusses
     n = 160
     us = [eaves[0] + (eaves[1] - eaves[0]) * i / n for i in range(n + 1)]

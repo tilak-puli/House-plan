@@ -190,6 +190,15 @@ class Plan:
                         if tags: self.text(did, cc - 1.1, (s0 + e0) / 2, 5.5, color=ACC)
                     continue
                 c.setStrokeColor(INK); c.setLineWidth(0.25)
+                if "bi-fold" in str(rec[7]).lower():  # bi-fold leaves: each half folds flat in a short stack at its jamb
+                    q = w / 4
+                    for h, sg in ((s0, 1), (e0, -1)):
+                        if axis == "X":
+                            self.line(h, cc, h + sg * 0.12, cc + sw * q, lw=0.5); self.line(h + sg * 0.12, cc + sw * q, h + sg * 0.24, cc, lw=0.5)
+                        else:
+                            self.line(cc, h, cc + sw * q, h + sg * 0.12, lw=0.5); self.line(cc + sw * q, h + sg * 0.12, cc, h + sg * 0.24, lw=0.5)
+                    if tags: self.text(did, *(((s0 + e0) / 2, cc - sw * 0.9) if axis == "X" else (cc - sw * 1.1, (s0 + e0) / 2)), 5.5, color=ACC)
+                    continue
                 h = e0 if did in HINGE_AT_END else s0
                 if axis == "X":
                     hx, hy = self.p(h, cc)
@@ -302,6 +311,8 @@ class Plan:
         """Dimension chains from the wall grid: below the plan (x) and to its right (y)."""
         xs = sorted({round(w[1], 3) for w in WALLS if w[0] == "Y"})
         ys = sorted({round(w[1], 3) for w in WALLS if w[0] == "X"})
+        if FLOOR[0] == "F1":  # the open terrace and balcony end at their railing, not a wall: carry the chain to it
+            xs = sorted(set(xs) | {round(r[1], 3) for r in RAILS if r[0] == "Y"})
         lo_x, hi_x, lo_y, hi_y = xs[0], xs[-1], ys[0], ys[-1]
         for a, b in zip(xs, xs[1:]): self.hdim(a, b, lo_y - 1.5, size=size)
         self.hdim(lo_x, hi_x, lo_y - 4.3, f"{fmt_ft(hi_x - lo_x)} OVERALL")
@@ -432,7 +443,7 @@ def site_features(pl, labels=True, size=5, x_end=None):
             x2 = min(x2, x_end)
             if fid == "SPARE":
                 pl.rect(x1, x2, y1, y2, stroke=None, fill=colors.HexColor("#EEF3E8"))
-                if labels: pl.text("BACK GARDEN (8 FT)", (x1 + x2) / 2 + 1.0, y2 - 2.2, size + 0.5, "Helvetica-Bold", GREY)
+                if labels: pl.text(f"BACK GARDEN ({round(x2 - x1 + 0.7)} FT)", (x1 + x2) / 2 + 1.0, y2 - 2.2, size + 0.5, "Helvetica-Bold", GREY)
                 continue
             if fid == "VEG":
                 for b in GARDEN_BEDS:
@@ -447,9 +458,9 @@ def site_features(pl, labels=True, size=5, x_end=None):
                     pl.line(a, b, c_, d, lw=1.4)  # short road wall north of the shops
                 if labels: pl.text("2 RENTAL SHOPS (BUILD WHEN WANTED)", (x1 + x2) / 2, y1 - 1.2, size, "Helvetica-Bold", ACC)
                 continue
-            pl.rect(x1, x2, y1, y2, lw=0.4, dash=(2, 1) if fid in ("PERGOLA", "CARPORT", "WVERANDAH", "SHOPBACK", "RAINTANK") else None, fill=fill, stroke=INK)
+            pl.rect(x1, x2, y1, y2, lw=0.4, dash=(2, 1) if fid in ("PERGOLA", "CARPORT", "WVERANDAH", "SHOPBACK", "RAINTANK", "PROOF", "CWALK") else None, fill=fill, stroke=INK)
             if labels and fid not in ("GATE", "STEPS", "HEDGE1", "APRON") and x2 - x1 > 2.5:
-                pl.text({"WVERANDAH": "VERANDAH", "CARPORT": "CAR PORCH", "PATH": "FORECOURT", "PATH2": "", "SHOP1": "SHOP 1", "SHOP2": "SHOP 2", "SITEWC": "WC", "HERBS": "", "GUILD": "", "FENCE": "", "WORM": ""}.get(fid, fid), (x1 + x2) / 2, y2 + 0.8 if fid == "COMPOST" else (y1 + y2) / 2, size)
+                pl.text({"RAMP": "RAMP 1:12 (COVERED)", "CWALK": "", "PROOF": "", "WVERANDAH": "VERANDAH", "CARPORT": "CAR PORCH", "PATH": "FORECOURT", "PATH2": "", "SHOP1": "SHOP 1", "SHOP2": "SHOP 2", "SITEWC": "WC", "HERBS": "", "GUILD": "", "FENCE": "", "WORM": ""}.get(fid, fid), (x1 + x2) / 2, y2 + 0.8 if fid == "COMPOST" else (y1 + y2) / 2, size)
             if labels and fid == "HERBS":
                 pl.text("KITCHEN GARDEN", (x1 + x2) / 2 + 1.5, y2 - 1.0, size, "Helvetica-Bold", colors.HexColor("#4F6E34"))
             if labels and fid == "GUILD":
