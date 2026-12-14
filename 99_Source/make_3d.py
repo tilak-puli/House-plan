@@ -69,7 +69,7 @@ def model_data():
     return {**g, "f1": f1, "jali": [list(j) for j in JALI_SCREENS], "pillars": [list(p) for p in PILLARS],
             "F": LEVELS["FFL"], "PF": LEVELS["poomukham"], "H": LEVELS["wall_top"], "H1": LEVELS["upper_wall_top"], "riser": LEVELS["riser"],
             "slabT": LEVELS["slab"], "slab": [list(s) for s in SLAB_F1], "stair": STAIR, "posts": [list(p) for p in TERRACE_POSTS],
-            "house": {"x1": 14, "x2": 67, "y1": 3, "y2": 25, "porch": [61, 67, 12.5, 25], "block": [14, 61]},
+            "house": {"x1": 12, "x2": 67, "y1": 3, "y2": 25, "porch": [61, 67, 12.5, 25], "block": [12, 61]},
             "site": {"w": SITE["w"], "strip": SITE["strip"], "trial": SITE["trial"], "plot": [list(p) for p in PLOT], "x1": PLOT_X1, "x2": PLOT_X2, "shopWall": [list(p) for p in SHOP_WALL], "drive": {"x1": DRIVE["x1"], "x2": DRIVE["x2"], "off": list(DRIVE["off"])}}, "beds": [list(b) for b in GARDEN_BEDS], "gate": list(feat["GATE"][2:]),
             "roof": {"hip": list(ROOF["hip"]), "gable": list(ROOF["gable"]), "wing": list(ROOF["wing"]), "eave": round(eave_z(), 3), "geave": round(gable_eave_z(), 3), "weave": round(wing_eave_z(), 3), "gabletD": round(gablet_d(), 3), "gabletH": ROOF["gablet"], "chaipu": [list(c[:4]) + [c[4]] for c in ROOF["chaipu"]]},
             "pergola": list(feat["PERGOLA"]),

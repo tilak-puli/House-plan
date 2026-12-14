@@ -123,7 +123,7 @@ def sheet_site(c):
     pl = Plan(s, 200, 30 * mm - PLOT_X1 * 304.8 / 200 * mm, 150 * mm)
     site_context(pl, x_end=PLOT_X2)
     x1, x2, y1, y2 = ROOF["hip"]
-    pl.rect(14, 61, 3, 25, stroke=INK, fill=colors.HexColor("#BDBDBD"), lw=0.8)
+    pl.rect(12, 61, 3, 25, stroke=INK, fill=colors.HexColor("#BDBDBD"), lw=0.8)
     pl.rect(61, 67, 3, 25, stroke=INK, fill=colors.HexColor("#DADADA"), lw=0.6)
     pl.rect(x1, ROOF["gable"][1], y1, y2, stroke=INK, lw=0.3, dash=(3, 2))
     site_features(pl, size=4.4, x_end=PLOT_X2)
@@ -135,7 +135,7 @@ def sheet_site(c):
         if k not in ("banana", "papaya"):
             pl.text(k, x, y - rr - 0.9, 3.8, color=colors.HexColor("#4F6E34"))
     yN = lambda x: plot_north(x)
-    pl.hdim(PLOT_X1, 14, -3, "8'", 5); pl.hdim(14, 67, -3, "53' HOUSE", 5); pl.hdim(67, PLOT_X2, -3, f"{PLOT_X2 - 67:.0f}' FRONT LAND", 5)
+    pl.hdim(PLOT_X1, 12, -3, "6'", 5); pl.hdim(12, 67, -3, "55' HOUSE", 5); pl.hdim(67, PLOT_X2, -3, f"{PLOT_X2 - 67:.0f}' FRONT LAND", 5)
     pl.hdim(PLOT_X1, PLOT_X2, -7, f"{PLOT_X2 - PLOT_X1:.0f}'-0\" PLOT (WEST BOUNDARY TO THE EAST ROAD)", 5.5)
     pl.vdim(0, yN(PLOT_X1), PLOT_X1 - 3, "27'", 5); pl.vdim(0, yN(91), 91, "30' (half-way)", 5); pl.vdim(0, yN(PLOT_X2), PLOT_X2 + 6, "40'", 5)
     pl.north(PW - 105 * mm, PH - 40 * mm)
@@ -297,7 +297,7 @@ def sheet_roof(c):
     s = Sheet(c, "A-110", "Roof plan", "1:75")
     pl = Plan(s, 75, 16 * mm, 104 * mm)
     plot_outline(pl, SITE["l"] + 3, color=LIGHT, lw=0.5)
-    pl.rect(14, 67, 3, 25, stroke=GREY, lw=0.4, dash=(2, 2))
+    pl.rect(12, 67, 3, 25, stroke=GREY, lw=0.4, dash=(2, 2))
     x1, x2, y1, y2 = ROOF["hip"]
     w = (y2 - y1) / 2; yc = (y1 + y2) / 2
     gx1, gx2, ya, yb = ROOF["gable"]
@@ -344,7 +344,7 @@ def sheet_roof(c):
     pl.text(f"EAVES {fmt_lvl(eave_z())}", 26, y1 + 1.5, 5)
     pl.text("LOFT TANK BELOW (OVER THE UPPER BATH)", 38.5, 8.8, 4.4, color=GREY)
     pl.hdim(x1, x2, -1.5, size=5); pl.hdim(gx1, gx2, -1.5, size=5); pl.vdim(y1, y2, 71.8, size=5)
-    pl.hdim(x1, 14, 28.5, "2'-0\"", 4.6)
+    pl.hdim(x1, 12, 28.5, "2'-0\"", 4.6)
     tips = [
         "Every tile along eaves, verges, hips and ridges clipped or screwed; every third row elsewhere. Cyclone winds lift loose tiles first at the edges, and the main roof is now 20 ft up.",
         "Main roof trusses bolted to the first-floor ring beam; front gable and kitchen wing trusses to the ground-floor ring beam; purlins cleated, not just welded tacks.",
@@ -375,7 +375,7 @@ def sheet_schedules(c):
     dd = [["ID", "Location", "Width", "Type", "Vent above"]] + [[d[0], d[6], fmt_ft(d[4] - d[3]), d[7], TRANSOM_LABELS.get(TRANSOMS.get(d[0]), "-")] for d in both("DOORS")]
     s.table(dd, [9, 30, 12, 42, 14], 18 * mm, top - h - 12 * mm, "Door schedule (heights 7'-0\"; vents 7'-6\" to 9'-0\")")
     wd = [["ID", "Room", "Wall", "Width", "Sill", "Head", "Type"]]
-    face = lambda w: {("X", 3): "S", ("X", 25): "N", ("Y", 14): "W", ("Y", 67): "E", ("Y", 61): "E"}.get((w[1], w[2]), "In")
+    face = lambda w: {("X", 3): "S", ("X", 25): "N", ("Y", 12): "W", ("Y", 67): "E", ("Y", 61): "E"}.get((w[1], w[2]), "In")
     upper = {w[0] for w in WINDOWS_F1}
     wd += [[w[0], w[7] + (" (1st)" if w[0] in upper else ""), face(w), fmt_ft(w[4] - w[3]), fmt_ft(w[5]), fmt_ft(w[6]), w[8]] for w in both("WINDOWS")]
     wd += [[o[0], "Roof", "-", "-", "-", "-", o[1]] for o in OTHER_OPENINGS]

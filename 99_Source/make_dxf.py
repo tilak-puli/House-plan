@@ -179,8 +179,8 @@ def _floor(msp, rect, text, fl):
     for a, b in zip(xs, xs[1:]):
         hdim(a, b, ys[0], ys[0] - 2)
     if fl == "G":
-        vdim(0, 3, 14, 10.5); vdim(25, plot_north(14), 14, 10.5)
-        hdim(PLOT_X1, 14, 3, -5); hdim(67, PLOT_X2, 3, -5)
+        vdim(0, 3, 12, 10.5); vdim(25, plot_north(12), 12, 10.5)
+        hdim(PLOT_X1, 12, 3, -5); hdim(67, PLOT_X2, 3, -5)
 
 
 if __name__ == "__main__":

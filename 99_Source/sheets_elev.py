@@ -24,7 +24,7 @@ FACES = {
     "S": dict(line=("X", 3), u=lambda x, y: x, title="South elevation"),
     "N": dict(line=("X", 25), u=lambda x, y: SITE["l"] - x, title="North elevation"),
     "E": dict(line=("Y", 67), u=lambda x, y: y, title="East elevation (road side)"),
-    "W": dict(line=("Y", 14), u=lambda x, y: SITE["w"] - y, title="West elevation"),
+    "W": dict(line=("Y", 12), u=lambda x, y: SITE["w"] - y, title="West elevation"),
 }
 
 
@@ -197,7 +197,7 @@ def elevation(e, face):
     axis, c0 = f["line"]
     if face in ("S", "N"):
         _ground(e, u(8, 0) if face == "S" else u(77, 0), u(77, 0) if face == "S" else u(8, 0))
-        lo, hi = sorted((u(14 - 0.375, 0), u(67 + 0.375, 0)))
+        lo, hi = sorted((u(12 - 0.375, 0), u(67 + 0.375, 0)))
         e.rect(lo, hi, 0, F, lw=0.6, fill=PLINTH)
         g = _wall_span("G", axis, c0); up = _wall_span("F1", axis, c0)
         ga, gb = sorted((u(g[0] - 0.375, 0), u(g[1] + 0.375, 0)))
@@ -268,12 +268,12 @@ def elevation(e, face):
             _front_gable(e, u)
         else:
             e.rect(lo, hi, F, F + H, lw=0.6, fill=WALLC)
-            up = _wall_span("F1", "Y", 14)
+            up = _wall_span("F1", "Y", 12)
             a, b = sorted((u(0, up[0] - 0.375), u(0, up[1] + 0.375)))
             e.rect(a, b, U, UT, lw=0.6, fill=WALLC)
             with on_floor("F1"):
                 for ax, cc, s_, e_ in RAILS:
-                    if (ax, cc) == ("Y", 14):
+                    if (ax, cc) == ("Y", 12):
                         a, b = sorted((u(0, s_), u(0, e_ + 0.375)))
                         _rail_band(e, a, b, U, UT - 0.75)
             _openings_on(face, u, False)
@@ -346,7 +346,7 @@ def section(e, name):
         span = lambda r: (r[2], r[3])
         inside = lambda r: r[4] <= c0 <= r[5]
         eaves = (ROOF["hip"][0], ROOF["gable"][1])
-        hu1, hu2 = 14, 67
+        hu1, hu2 = 12, 67
     _ground(e, *rng)
     e.rect(hu1, hu2, 0, F - 0.33, stroke=None, fill=colors.HexColor("#E6DDC8"))
     e.text("compacted moorum / gravel fill (no black soil)", (hu1 + hu2) / 2, F / 2 - 0.2, 4.4, color=GREY)
@@ -413,7 +413,7 @@ def section(e, name):
     us = [eaves[0] + (eaves[1] - eaves[0]) * i / n for i in range(n + 1)]
     pts = [(u_, zfun(u_)) for u_ in us if zfun(u_) is not None]
     e.poly(pts + [(p, z - 0.45) for p, z in reversed(pts)], lw=0.6, close=True, fill=TILE)
-    blocks = [((3, 25) if axis == "X" else (14, 61), UT)]
+    blocks = [((3, 25) if axis == "X" else (12, 61), UT)]
     if axis == "Y":
         blocks.append(((61, 67), F + H))
     for (wa, wb), zc in blocks:
