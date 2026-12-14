@@ -83,6 +83,8 @@ Current version, 2 Nov 2026: a clean redesign on the same wall grid, master down
 
 ## Ground floor
 
+**Appearance review (14 Dec 2026).** The upstairs posts, beam and railing take the same dark teak as the verandah pillars; a full-height teak jali screens the balcony laundry from the road; the gas cage and rinse shower move off the front kitchen wall to the south boundary; clay-tile hoods on teak brackets replace the concrete sunshades; the entrance steps flare to a 6 ft bottom step, and the pillar bases get stone tops.
+
 **Outside review fixes (14 Dec 2026).** The main roof's eaves are cut to 1'-6" so the north gutter stays inside the 27 ft plot; the pooja's carved shutters are bi-fold so 2 ft stays clear in front of the altar; the den door is 2'-8" and the guest bath and powder room doors 2'-6"; the kitchen chimney goes up through the wing roof, not out of the road-facing wall; the terrace's steel posts and edge beam are cased in teak with stone bases and stepped capitals; the roof notes add a sealed bulkhead against cyclone uplift, rain baffles behind the gablet jalis and an 18 in stainless-steel valley gutter; the coconut palms stand 15 ft or more from the tiled roofs; the TV bay is now the reading nook.
 
 **Parents first (14 Dec 2026).** After a designer review of the sheets, these changes make daily life easier for the parents. A ramp and a utility east of the kitchen were tried and dropped: a home is not entered by a ramp, and the utility crowded the entrance and would likely fail vastu. The south wash deck and the back laundry stay as they were.

@@ -125,7 +125,7 @@ def det_sill(d):
     d.call(4.5, 52, "Frame on a bed of sealant; gap to wall filled with PU foam and sealed both sides.")
     d.call(2.4, 62, "Insect mesh on a separate openable frame.")
     d.call(4.5, 73, "RCC lintel band continuous around the house at door-head level.")
-    d.call(-12, 77, "Sunshade 1'-6\" to 2'-0\", top sloped out, drip groove under the front edge (no black streaks on walls).")
+    d.call(-12, 77, "Clay-tile hood 1'-6\" to 2'-6\" on teak brackets (no concrete chajja), tiles lapped over a flashing chased into the wall, so water drips clear of the wall.")
 
 
 def det_eaves(d):

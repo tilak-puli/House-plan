@@ -57,7 +57,7 @@ def floor_data():
     furniture += [{"id": e[0], "x1": e[1], "x2": e[2], "y1": e[3], "y2": e[4]} for e in EXTRA_DRAW]
     return {"walls": [list(w) + [wall_t(w)] for w in WALLS], "doors": doors, "windows": windows, "furniture": furniture, "rooms": rooms,
             "roomRects": room_rects, "exterior": [[a, c] for a, c in sorted(EXTERIOR)], "fixtures": fixtures, "elec": elec,
-            "rails": [list(r) + ([1] if (r[0], r[1]) in JALI_RAILS else []) for r in RAILS], "z": floor_base() }
+            "rails": [list(r) + ([2 if tuple(r[:3]) in FULL_JALI_RAILS else 1] if is_jali_rail(r[0], r[1], r[2]) else []) for r in RAILS], "z": floor_base() }
 
 
 def model_data():

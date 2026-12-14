@@ -67,7 +67,8 @@ def _window(pl, x, w_rec):
         for i in range(1, leaves): pl.line(x + i * w / leaves, sill, x + i * w / leaves, head, lw=0.4)
         if "louvre" in t:
             for j in range(1, 6): pl.line(x, sill + j * (head - sill) / 6, x + w, sill + j * (head - sill) / 6, lw=0.3)
-    pl.rect(x - 0.5, x + w + 0.5, head + 0.2, head + 0.45, lw=0.4, fill=LIGHT)  # sunshade
+    pl.rect(x - 0.5, x + w + 0.5, head + 0.35, head + 0.95, lw=0.4, fill=colors.HexColor("#C98B6B"))  # clay-tile hood
+    pl.rect(x - 0.5, x + w + 0.5, head + 0.05, head + 0.35, lw=0.4, fill=colors.HexColor("#6B4A2E"))  # teak edge
     pl.rect(x - 0.15, x + w + 0.15, sill - 0.15, sill, lw=0.4, fill=LIGHT)      # sill
     return w
 
@@ -110,7 +111,7 @@ def sheet_windows_f1(c):
     notes = [
         "From the top of the stair the living is open ahead; the fixed glazing (W56) behind its sofa shows the terrace and the trees.",
         "The terrace and balcony doors (D49 from the living, D53 from the theatre) are teak-framed glazed sliders with mesh shutters and a weather bar."
-        "Upper windows sit under the main roof's 1'-6\" eave; sunshades only on the south windows.",
+        "Upper windows sit under the main roof's 1'-6\" eave; tile hoods only on the south windows.",
     ]
     s.bullets(notes, 18 * mm, 70 * mm, 300 * mm, 6.4)
     c.showPage()
@@ -139,7 +140,7 @@ def sheet_doors_windows(c):
         "Teak is costly and must be seasoned; good alternatives in Guntur: sal or hard pinkado for frames, UPVC for wet-side windows.",
         "Door frames 5 x 2.5 in; frames in bathrooms and wet areas stand on granite or WPC blocks, never touching the wet floor.",
         "Hardware: SS 304 hinges and screws (hard water and humidity rust MS); magnetic door stoppers on every door.",
-        "Sunshade (chajja) over every window projects 1'-6\" to 2'-0\" with a drip groove under the front edge.",
+        "Over every shaded window a small clay-tile hood (not a concrete chajja): Mangalore tiles on a teak frame and two teak brackets, projecting 1'-6\" to 2'-6\", sloped to drip clear of the wall; it matches the roofs.",
     ]
     s.bullets(notes, 18 * mm, 26 * mm, 300 * mm, 5.6)
     c.showPage()

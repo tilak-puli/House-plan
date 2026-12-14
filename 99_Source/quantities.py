@@ -34,8 +34,8 @@ def take_off():
     q.append(("Frame", "First-floor RCC slab (about 5 in)", round(slab * 0.0929, 1), "sq m", "Over the back half, less the stair well"))
     q.append(("Frame", "RCC dog-leg stair", STAIR["risers"], "risers", "3'-6\" flights, half landing 7'-6\" x 3'-6\", 16 risers of 7.5 in"))
     q.append(("Frame", "Galvanised steel posts for the terrace roof (about 100 mm SHS, 9 ft)", len(TERRACE_POSTS), "no.", "On RCC column stubs; trusses over the terrace in steel"))
-    q.append(("Frame", "Railings, teak or MS with teak cap, 3'-6\" high", round(sum(e - s for a, c, s, e in RAILS_F1 if (a, c) not in JALI_RAILS) * 0.3048, 1), "m", "Terrace road side and stair well"))
-    q.append(("Frame", "Teak jali parapet panels, 3'-6\" high, on a low RCC upstand", round(sum(e - s for a, c, s, e in RAILS_F1 if (a, c) in JALI_RAILS) * 0.3048, 1), "m", "Terrace north and south sides (neighbours close by)"))
+    q.append(("Frame", "Railings, teak or MS with teak cap, 3'-6\" high", round(sum(e - s for a, c, s, e in RAILS_F1 if not is_jali_rail(a, c, s)) * 0.3048, 1), "m", "Terrace road side and stair well"))
+    q.append(("Frame", "Teak jali parapet panels, 3'-6\" high, on a low RCC upstand", round(sum(e - s for a, c, s, e in RAILS_F1 if is_jali_rail(a, c, s)) * 0.3048, 1), "m", "Terrace north and south sides (neighbours close by)"))
     q.append(("Walls", "Internal plaster", round(plaster_in * 0.0929, 1), "sq m", "Both faces of inner walls, inner face of outer walls"))
     q.append(("Walls", "External plaster (waterproof)", round((plaster_out + (53.75 + 22.75) * 2 * LEVELS["FFL"]) * 0.0929, 1), "sq m", "Outer walls (both floors) + plinth face; add scaffolding for the 20 ft walls"))
     finishes = {}

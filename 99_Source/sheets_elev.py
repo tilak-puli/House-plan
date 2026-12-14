@@ -42,7 +42,8 @@ def _window(e, u1, u2, w, base, shade=True):
     else:
         e.line((u1 + u2) / 2, sill, (u1 + u2) / 2, head, lw=0.3)
     if shade:
-        e.rect(u1 - 0.5, u2 + 0.5, head + 0.2, head + 0.45, lw=0.4, fill=WALLC)
+        e.rect(u1 - 0.5, u2 + 0.5, head + 0.35, head + 0.95, lw=0.4, fill=TILE)  # clay-tile hood
+        e.rect(u1 - 0.5, u2 + 0.5, head + 0.05, head + 0.35, lw=0.4, fill=TEAK)  # its teak edge on brackets
     e.text(w[0], (u1 + u2) / 2, sill - 0.9, 4.2, color=ACC)
 
 
@@ -224,7 +225,7 @@ def elevation(e, face):
             for ax, cc, s_, e_ in RAILS:
                 if (ax, cc) == (axis, c0):
                     a, b = sorted((u(s_ - (0.375 if s_ < 40 else 0), 0), u(e_ + (0.4 if e_ > 60 else 0), 0)))
-                    _rail_band(e, a, b, U, UT - 0.75, (ax, cc) in JALI_RAILS)
+                    _rail_band(e, a, b, U, UT - 0.75, is_jali_rail(ax, cc, s_))
         _posts(e, lambda x, y: u(x, 0), [p for p in TERRACE_POSTS if abs(p[1] - c0) < 0.5])
         if terrace_open:
             e.rect(*sorted((u(up[1] + 0.375, 0), u(61.4, 0))), UT - 0.75, UT, lw=0.5, fill=colors.HexColor("#7A7A7A"))  # steel edge beam
@@ -242,7 +243,10 @@ def elevation(e, face):
             ta, tb = sorted((u(0, ly), u(0, 25.375)))
             e.rect(ta, tb, U, UT, lw=0.4, fill=DARK)  # covered terrace, open to the east behind its railing
             _rail_band(e, *sorted((u(0, ly), u(0, 25.4))), U, UT - 0.75)
-            e.rect(ta, tb, UT - 0.75, UT, lw=0.5, fill=colors.HexColor("#7A7A7A"))
+            for ax, cc, s_, e_ in RAILS_F1:
+                if (ax, cc, s_) in FULL_JALI_RAILS:  # full-height teak jali in front of the balcony laundry
+                    e.rect(*sorted((u(0, max(s_, ly)), u(0, e_))), U, UT - 0.75, lw=0.5, fill=JALI)
+            e.rect(ta, tb, UT - 0.75, UT, lw=0.5, fill=TEAK)  # edge beam cased in a teak fascia
             if ly > 3:  # the theatre's east wall and window
                 e.rect(*sorted((u(0, 3 - 0.375), u(0, ly))), U, UT, lw=0.6, fill=WALLC)
                 for w in WINDOWS_F1:
@@ -266,8 +270,9 @@ def elevation(e, face):
                 if px > 66:
                     e.rect(u(0, py) - 0.33, u(0, py) + 0.33, LEVELS["poomukham"], PILLAR_TOP, lw=0.5, fill=TEAK)
             stp = next(x[3] for x in SITE_FEATURES if x[0] == "STEPS")
-            for i in range(3):
-                e.rect(u(0, stp[2]), u(0, stp[3]), i * LEVELS["riser"], (i + 1) * LEVELS["riser"], lw=0.4, fill=colors.HexColor("#CFC8BC"))
+            sy = (stp[2] + stp[3]) / 2
+            for i, hw in enumerate((3.0, 2.5, (stp[3] - stp[2]) / 2)):  # the steps flare: 6 ft at the bottom, 5 ft, then 3'-7" between the pillars
+                e.rect(*sorted((u(0, sy - hw), u(0, sy + hw))), i * LEVELS["riser"], (i + 1) * LEVELS["riser"], lw=0.4, fill=colors.HexColor("#CFC8BC"))
             _front_gable(e, u)
         else:
             e.rect(lo, hi, F, F + H, lw=0.6, fill=WALLC)
