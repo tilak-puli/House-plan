@@ -459,7 +459,7 @@ def site_features(pl, labels=True, size=5, x_end=None):
                 if labels: pl.text("2 RENTAL SHOPS (BUILD WHEN WANTED)", (x1 + x2) / 2, y1 - 1.2, size, "Helvetica-Bold", ACC)
                 continue
             pl.rect(x1, x2, y1, y2, lw=0.4, dash=(2, 1) if fid in ("PERGOLA", "CARPORT", "WVERANDAH", "SHOPBACK", "RAINTANK", "PROOF", "CWALK") else None, fill=fill, stroke=INK)
-            if labels and fid not in ("GATE", "STEPS", "STEPB", "HEDGE1", "APRON") and x2 - x1 > 2.5:
+            if labels and fid not in ("GATE", "STEPS", "STEPB", "CHEEK1", "CHEEK2", "HEDGE1", "APRON") and x2 - x1 > 2.5:
                 pl.text({"RAMP": "RAMP 1:12 (COVERED)", "CWALK": "", "PROOF": "", "WVERANDAH": "VERANDAH", "CARPORT": "CAR PORCH", "PATH": "FORECOURT", "PATH2": "", "SHOP1": "SHOP 1", "SHOP2": "SHOP 2", "SITEWC": "WC", "HERBS": "", "GUILD": "", "FENCE": "", "WORM": ""}.get(fid, fid), (x1 + x2) / 2, y2 + 0.8 if fid == "COMPOST" else (y1 + y2) / 2, size)
             if labels and fid == "HERBS":
                 pl.text("KITCHEN GARDEN", (x1 + x2) / 2 + 1.5, y2 - 1.0, size, "Helvetica-Bold", colors.HexColor("#4F6E34"))

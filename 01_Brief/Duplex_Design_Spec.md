@@ -83,6 +83,8 @@ Current version, 2 Nov 2026: a clean redesign on the same wall grid, master down
 
 ## Ground floor
 
+**Touches from a rendering (14 Dec 2026).** A carved fretwork valance with brass buds under the front gable's barge boards and a jali frieze between the verandah pillars; turned teak columns and turned balusters upstairs; exposed teak rafter ends under the main eaves; brick cheek walls with black granite tops beside the steps; brass lanterns by the main door and two hanging brass lamps in the verandah.
+
 **Appearance review (14 Dec 2026).** The upstairs posts, beam and railing take the same dark teak as the verandah pillars; a full-height teak jali screens the balcony laundry from the road; the gas cage and rinse shower move off the front kitchen wall to the south boundary; clay-tile hoods on teak brackets replace the concrete sunshades; the entrance steps flare to a 6 ft bottom step, and the pillar bases get stone tops.
 
 **Outside review fixes (14 Dec 2026).** The main roof's eaves are cut to 1'-6" so the north gutter stays inside the 27 ft plot; the pooja's carved shutters are bi-fold so 2 ft stays clear in front of the altar; the den door is 2'-8" and the guest bath and powder room doors 2'-6"; the kitchen chimney goes up through the wing roof, not out of the road-facing wall; the terrace's steel posts and edge beam are cased in teak with stone bases and stepped capitals; the roof notes add a sealed bulkhead against cyclone uplift, rain baffles behind the gablet jalis and an 18 in stainless-steel valley gutter; the coconut palms stand 15 ft or more from the tiled roofs; the TV bay is now the reading nook.

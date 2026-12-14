@@ -89,7 +89,9 @@ def _posts(e, uf, posts):
     for x, y in posts:
         uu = uf(x, y)
         e.rect(uu - 0.4, uu + 0.4, U, U + 0.5, lw=0.4, fill=PLINTH)
-        e.rect(uu - 0.33, uu + 0.33, U + 0.5, UT - 1.65, lw=0.4, fill=TEAK)
+        e.rect(uu - 0.34, uu + 0.34, U + 0.5, U + 0.8, lw=0.4, fill=TEAK)  # turned teak column: base ring, shaft, neck
+        e.rect(uu - 0.26, uu + 0.26, U + 0.8, UT - 2.2, lw=0.4, fill=TEAK)
+        e.rect(uu - 0.32, uu + 0.32, UT - 2.2, UT - 1.65, lw=0.4, fill=TEAK)
         e.rect(uu - 0.38, uu + 0.38, UT - 1.65, UT - 1.5, lw=0.3, fill=TEAK)
         e.rect(uu - 0.5, uu + 0.5, UT - 1.5, UT - 0.75, lw=0.4, fill=TEAK)
 
@@ -173,6 +175,15 @@ def _front_gable(e, u):
     _poly(e, [(u(0, ya), gz), (u(0, yb), gz), (u(0, (ya + yb) / 2), gr)], colors.HexColor("#A0764F"), lw=0.8)  # teak-boarded gable face
     e.poly([(u(0, ya - 0.3), gz - 0.15), (u(0, (ya + yb) / 2), gr + 0.35), (u(0, yb + 0.3), gz - 0.15)], lw=1.4, color=BROWN)  # barge boards
     yc = (ya + yb) / 2
+    for y0 in (ya - 0.3, yb + 0.3):  # scalloped fretwork valance under the barge boards
+        n = 14
+        for i in range(n):
+            f = (i + 0.5) / n
+            yy, zz = y0 + (yc - y0) * f, gz - 0.15 + (gr + 0.35 - gz + 0.15) * f - 0.55
+            e.rect(*sorted((u(0, yy - 0.16), u(0, yy + 0.16))), zz - (0.35 if i % 2 else 0.22), zz, lw=0.2, fill=TEAK)
+    for (px, p1), (_, p2) in zip(sorted(PILLARS, key=lambda p: p[1]), sorted(PILLARS, key=lambda p: p[1])[1:]):  # carved jali frieze between the pillars
+        a_, b_ = sorted((u(0, p1 + 0.35), u(0, p2 - 0.35)))
+        e.rect(a_, b_, F + 9.3 - 1.0, F + 9.3 - 0.25, lw=0.4, fill=JALI)
     a, b = sorted((u(0, yc - 2.0), u(0, yc + 2.0)))
     e.rect(a, b, gz + 1.0, gz + 3.2, lw=0.5, fill=JALI)  # 4 ft jali panel over the main door
     for k in range(1, 8):
@@ -271,6 +282,10 @@ def elevation(e, face):
                     e.rect(u(0, py) - 0.33, u(0, py) + 0.33, LEVELS["poomukham"], PILLAR_TOP, lw=0.5, fill=TEAK)
             stp = next(x[3] for x in SITE_FEATURES if x[0] == "STEPS")
             sy = (stp[2] + stp[3]) / 2
+            for fid in ("CHEEK1", "CHEEK2"):  # brick cheek walls with black granite tops
+                ch = next(x[3] for x in SITE_FEATURES if x[0] == fid)
+                e.rect(*sorted((u(0, ch[2]), u(0, ch[3]))), 0, 1.35, lw=0.4, fill=LAT)
+                e.rect(*sorted((u(0, ch[2] - 0.08), u(0, ch[3] + 0.08))), 1.35, 1.55, lw=0.4, fill=colors.HexColor("#2E3236"))
             for i, hw in enumerate((3.0, 2.5, (stp[3] - stp[2]) / 2)):  # the steps flare: 6 ft at the bottom, 5 ft, then 3'-7" between the pillars
                 e.rect(*sorted((u(0, sy - hw), u(0, sy + hw))), i * LEVELS["riser"], (i + 1) * LEVELS["riser"], lw=0.4, fill=colors.HexColor("#CFC8BC"))
             _front_gable(e, u)

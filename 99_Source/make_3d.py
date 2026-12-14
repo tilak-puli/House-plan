@@ -74,7 +74,7 @@ def model_data():
             "roof": {"hip": list(ROOF["hip"]), "gable": list(ROOF["gable"]), "wing": list(ROOF["wing"]), "eave": round(eave_z(), 3), "geave": round(gable_eave_z(), 3), "weave": round(wing_eave_z(), 3), "gabletD": round(gablet_d(), 3), "gabletH": ROOF["gablet"], "chaipu": [list(c[:4]) + [c[4]] for c in ROOF["chaipu"]]},
             "pergola": list(feat["PERGOLA"]),
             "gate2": list(feat["GATE2"][2:]) if "GATE2" in feat else None,
-            "features": {"SEPTIC": list(feat["SEPTIC"]), "SUMP": list(feat["SUMP"]), "TULSI": list(feat["TULSI"][:2]), "STEPS": list(feat["STEPS"]), "WSTEP": list(feat["WSTEP"]), "LAUNDRY": list(feat["LAUNDRY"]), "LSTEP": list(feat["LSTEP"]), "PROOF": list(feat["PROOF"]),
+            "features": {"SEPTIC": list(feat["SEPTIC"]), "SUMP": list(feat["SUMP"]), "TULSI": list(feat["TULSI"][:2]), "STEPS": list(feat["STEPS"]), "CHEEK": [list(feat["CHEEK1"]), list(feat["CHEEK2"])], "WSTEP": list(feat["WSTEP"]), "LAUNDRY": list(feat["LAUNDRY"]), "LSTEP": list(feat["LSTEP"]), "PROOF": list(feat["PROOF"]),
                          "SOAK": list(feat["SOAK"]), **{k: list(feat[k]) for k in ("PATH", "PATH2", "HEDGE1", "OTTA", "GSTEP", "CARPORT", "WORKSHOP", "WVERANDAH", "COMPOST", "RECHARGE", "BORE", "SHOP1", "SHOP2", "SITEWC", "HERBS", "SPIRAL", "BANANA", "GUILD", "WORM", "FENCE", "RAINTANK") if k in feat}},
             "trees": [list(t) for t in TREES], "food": [list(t) for t in FOOD_TREES],
             "planters": [[w[3], w[4], w[2], 1 if w[2] >= 25 else -1, d, w[5], w[6], fl] for fl, ws in (("G", WINDOWS), ("F1", WINDOWS_F1)) for w in ws for k, d in PLANTER_GRILLES.items() if w[0] == k]}
