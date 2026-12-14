@@ -63,7 +63,7 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
 
 ## Living
 17. **Avoid:** TV on a wall facing a window, so glare washes it out.  
-   **Do:** TV on the west wall of the living, the north window to the side, nothing bright behind or opposite the screen; conduit to the router under the stair.  
+   **Do:** TV at the west end of the living's north wall, a clerestory above it and the north window well to the side, the dining windows far behind the sofa (blinds if they glare); conduit to the router under the stair.  
    *Shown on: A-104, E-103*
 18. **Avoid:** Too few sockets, leading to extension cords across the floor.  
    **Do:** Fit sockets at the sofa end and 2 at the TV, and the router socket on the inverter circuit.  

@@ -40,7 +40,7 @@ GUIDE = [
     ]),
     ('Living', [
         ('TV on a wall facing a window, so glare washes it out.',
-         'TV on the west wall of the living, the north window to the side, nothing bright behind or opposite the screen; conduit to the router under the stair.', 'A-104, E-103'),
+         'TV at the west end of the living\'s north wall, a clerestory above it and the north window well to the side, the dining windows far behind the sofa (blinds if they glare); conduit to the router under the stair.', 'A-104, E-103'),
         ('Too few sockets, leading to extension cords across the floor.',
          'Fit sockets at the sofa end and 2 at the TV, and the router socket on the inverter circuit.', 'E-103'),
         ('Living under a bare slab that heats up in the afternoon.',
