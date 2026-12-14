@@ -107,11 +107,11 @@ FLOOR_FINISH = {  # room: floor finish key
     "R01": "Matt vitrified 2x2", "R04": "Red oxide / Kota stone", "R31": "Matt vitrified 2x2", "R45": "Matt vitrified 2x2", "R46": "Matt vitrified 2x2",
     "R40": "Anti-skid ceramic, waterproofed", "R42": "Matt vitrified 2x2", "R08": "Anti-skid ceramic, waterproofed", "R20": "Red oxide / Kota stone", "R33": "Anti-skid ceramic, waterproofed",
     "R15": "Anti-skid ceramic, waterproofed", "R48": "Anti-skid ceramic, waterproofed",
-    "R17": "Flamed granite", "R18": "Flamed granite, darker than the living (the doma: shoes-on zone, one 5 in step below the living, edged in teak)", "R36": "Matt vitrified 2x2", "R37": "Terracotta anti-skid tile, waterproofed", "R47": "Terracotta anti-skid tile, waterproofed", "R44": "Red oxide (IPS) or polished Kota stone, like the living below",
+    "R17": "Flamed granite", "R18": "Flamed granite, darker than the living (the doma: shoes-on zone, one 5 in step below the living, edged in teak)", "R36": "Matt vitrified 2x2", "R37": "Terracotta anti-skid tile, waterproofed", "R49": "Terracotta anti-skid tile, waterproofed", "R47": "Terracotta anti-skid tile, waterproofed", "R44": "Red oxide (IPS) or polished Kota stone, like the living below",
 }
 ROOM_LABEL_AT = {"R01": (21.0, 11.0), "R42": (21.0, 17.6), "R06": (38.25, 4.75), "R11": (59.0, 23.4), "R18": (59.0, 18.0), "R16": (50.0, 16.6), "R17": (64, 19.0), "R10": (48.0, 4.6),
                  "R31": (21, 11.5), "R37": (55.0, 21.0), "R44": (39.6, 16.4), "R36": (47.0, 8.4), "R47": (57.6, 10.6), "R45": (24.3, 21.6), "R46": (31.25, 8.2), "R33": (17.0, 20.4), "R34": (31.25, 15.6), "R41": (40.0, 13.2)}  # label points for rooms whose centre is crowded
-ROOM_FLOOR = {"R08": -0.04, "R07": -0.04, "R40": -0.04, "R39": -0.04, "R33": -0.04, "R47": -0.08, "R11": 0.25, "R18": -0.42, "R17": -0.5, "R37": -0.08}  # offset from the floor level
+ROOM_FLOOR = {"R08": -0.04, "R07": -0.04, "R40": -0.04, "R39": -0.04, "R33": -0.04, "R47": -0.08, "R11": 0.25, "R18": -0.42, "R17": -0.5, "R37": -0.08, "R49": -0.08}  # offset from the floor level
 # ceiling: ("flat", height above the room's floor level) or ("sloped", note)
 CEILINGS = {
     "R01": ("flat", 9.4), "R04": ("flat", 9.4), "R05": ("flat", 9.4), "R40": ("flat", 8.5), "R42": ("flat", 9.4), "R08": ("flat", 8.5), "R20": ("flat", 9.4),
@@ -119,7 +119,7 @@ CEILINGS = {
     "R10": ("flat", 9.4), "R18": ("flat", 9.4), "R16": ("flat", 9.4), "R11": ("flat", 9.0),
     "R17": ("sloped", "exposed rafters"),
     "R31": ("flat", 9.5), "R45": ("flat", 9.5), "R46": ("flat", 9.5), "R33": ("flat", 8.5), "R34": ("sloped", "follows roof"), "R41": ("sloped", "follows roof"),
-    "R35": ("flat", 9.5), "R36": ("flat", 9.5), "R37": ("sloped", "steel trusses, tiled roof above"), "R47": ("sloped", "steel trusses, tiled roof above"), "R44": ("flat", 9.5),
+    "R35": ("flat", 9.5), "R36": ("flat", 9.5), "R37": ("sloped", "steel trusses, tiled roof above"), "R49": ("sloped", "steel trusses, tiled roof above"), "R47": ("sloped", "steel trusses, tiled roof above"), "R44": ("flat", 9.5),
 }
 ROOF = {
     "pitch": 30,          # degrees
@@ -318,11 +318,12 @@ ROOMS_F1 = [
     ("R41", "Stair head", 34.5, 49, 12.33, 14, "Circulation"),
     ("R44", "Upstairs living", 34.5, 49, 14, 25, "Family"),
     ("R37", "Covered terrace", 49, 61, 14, 25, "Terrace"),
+    ("R49", "Covered terrace south strip", 49, 55, 12.33, 14, "Terrace"),
     ("R36", "Theatre + work room", 42, 55, 3, 12.33, "Family"),
     ("R47", "East balcony", 55, 61, 3, 14, "Terrace"),
 ]
 WALLS_F1 = [
-    ("X", 3, 12, 42), ("X", 3, 42, 55), ("X", 25, 12, 49), ("Y", 12, 3, 25), ("Y", 42, 3, 12.33), ("Y", 55, 3, 12.33), ("X", 12.33, 42, 55), ("X", 12.33, 38, 42), ("Y", 49, 14, 25),
+    ("X", 3, 12, 42), ("X", 3, 42, 55), ("X", 25, 12, 49), ("Y", 12, 3, 25), ("Y", 42, 3, 12.33), ("Y", 55, 3, 12.33), ("X", 12.33, 42, 55), ("X", 12.33, 38, 42), ("Y", 49, 12.33, 25),
     ("X", 15.5, 12, 20.5), ("X", 15.5, 20.5, 28), ("Y", 20.5, 15.5, 25), ("Y", 28, 3, 18), ("Y", 28, 18, 25), ("X", 12.33, 34.5, 38),
     ("X", 11.5, 28, 34.5), ("Y", 34.5, 3, 11.5), ("X", 18, 28, 34.5), ("Y", 34.5, 18, 25),
 ]
