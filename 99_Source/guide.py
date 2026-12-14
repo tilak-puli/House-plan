@@ -86,17 +86,17 @@ GUIDE = [
         ('Fridge beside the hob or in direct sun.',
          "Fridge on the kitchen's north wall, clear of the entry door and away from the hob.", 'A-104'),
     ]),
-    ('Wet area, store and kitchen entry', [
+    ('Wash deck, laundry and kitchen entry', [
         ("Serving from a closed kitchen through a single door: every dish crosses the doorway.",
-         'The kitchen opens to the dining over a granite serving hatch with glazed sliding shutters, and is entered by a 2\'-6" glazed sliding door from the living; the wet area opens off the kitchen through a sliding door.', 'A-102'),
-        ('Wet area that floods in heavy rain, or a service door that becomes a back door for intruders.',
-         'Floor 3 in below the house sloping to its trap; a lockable steel service door to the walkway with a kerb.', 'A-102, A-108'),
+         'The kitchen opens to the dining over a granite serving hatch with glazed sliding shutters, and is entered by a 2\'-6" glazed sliding door from the living; a garden door on the kitchen\'s south wall opens onto the wash deck.', 'A-102'),
+        ('Heavy vessels washed bent over a standing sink, or carried through the house.',
+         'A granite wash deck one 6 in step outside the kitchen door, under the eave: a low tap, a stool and a grab bar to wash sitting down; a lockable steel door with a grille.', 'A-102, A-108'),
         ('Washing machine with no tap, drain or socket at the right height.',
-         'Provide a tap at 3 ft, a floor drain behind the machine and a splash-proof 16 A socket at 4 ft.', 'P-101, E-103'),
+         'The ground-floor washer sits on a raised platform off the den\'s engawa, on one level from the house: a tap, a gully and a weatherproof RCD socket.', 'P-101, E-103'),
         ('No place for provisions, so they end up on the floor.',
          'Provisions go in the under-stair cupboard and a loft over the kitchen counters; the old store became a dining nook with a south window, because a dark dining was the bigger problem.', 'A-104'),
         ('Inverter batteries in a bedroom or a closed cupboard.',
-         'Lithium inverter in the ventilated under-stair cupboard, away from water and bedrooms.', 'E-103'),
+         'LiFePO4 inverter in a ventilated steel cabinet in the dining\'s west wall, out of the stair, away from water and bedrooms.', 'E-103'),
     ]),
     ('Pooja', [
         ('Lamp smoke blackens the ceiling and the teak panelling.',

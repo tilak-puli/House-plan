@@ -48,7 +48,7 @@ def sheet_basis(c):
     s.bullets(site, x1, top, w, title="Site conditions (Guntur)")
     levels = [["Level", "Above finished ground"],
               ["Finished ground (FGL)", fmt_lvl(LEVELS["FGL"])], ["Poomukham floor", fmt_lvl(LEVELS["poomukham"])],
-              ["Wet area floor", fmt_lvl(LEVELS["wet_area"])], ["House floor (FFL)", fmt_lvl(LEVELS["FFL"])],
+              ["Wash deck (outside the kitchen)", fmt_lvl(LEVELS["wash_deck"])], ["House floor (FFL)", fmt_lvl(LEVELS["FFL"])],
               ["Bathroom floors", fmt_lvl(LEVELS["FFL"] - LEVELS["bath_drop"]) + " (12 mm drop)"],
               ["Door head / lintel band", fmt_lvl(LEVELS["FFL"] + LEVELS["door_head"])],
               ["False ceilings (rooms)", fmt_lvl(LEVELS["FFL"] + LEVELS["false_ceiling"])],
@@ -272,7 +272,7 @@ def sheet_finishes(c, num="A-105", title="Floor finishes and levels, ground floo
         cx, cy = ROOM_LABEL_AT.get(rid, ((x1 + x2) / 2, (y1 + y2) / 2))
         pl.text(short_name(name), cx, cy + 0.8, 5.2, "Helvetica-Bold")
         pl.level(cx - 1.2, cy - 0.6, floor_level(rid), 5)
-    for rid, ang in (("R07", "1:60 to drain"), ("R08", "1:60 to drain"), ("R33", "1:60 to drain"), ("R39", "1:60 to drain"), ("R13", "1:80 to drain"), ("R37", "1:80 to spout")):
+    for rid, ang in (("R07", "1:60 to drain"), ("R08", "1:60 to drain"), ("R33", "1:60 to drain"), ("R39", "1:60 to drain"), ("R37", "1:80 to spout")):
         if rid in ids:
             r = room_of(rid); pl.text("falls " + ang, (r[2] + r[3]) / 2, r[4] + 0.8, 4.4, color=BLUE)
     if FLOOR[0] == "G":

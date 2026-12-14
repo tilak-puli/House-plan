@@ -130,21 +130,21 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Fridge on the kitchen's north wall, clear of the entry door and away from the hob.  
    *Shown on: A-104*
 
-## Wet area, store and kitchen entry
+## Wash deck, laundry and kitchen entry
 38. **Avoid:** Serving from a closed kitchen through a single door: every dish crosses the doorway.  
-   **Do:** The kitchen opens to the dining over a granite serving hatch with glazed sliding shutters, and is entered by a 2'-6" glazed sliding door from the living; the wet area opens off the kitchen through a sliding door.  
+   **Do:** The kitchen opens to the dining over a granite serving hatch with glazed sliding shutters, and is entered by a 2'-6" glazed sliding door from the living; a garden door on the kitchen's south wall opens onto the wash deck.  
    *Shown on: A-102*
-39. **Avoid:** Wet area that floods in heavy rain, or a service door that becomes a back door for intruders.  
-   **Do:** Floor 3 in below the house sloping to its trap; a lockable steel service door to the walkway with a kerb.  
+39. **Avoid:** Heavy vessels washed bent over a standing sink, or carried through the house.  
+   **Do:** A granite wash deck one 6 in step outside the kitchen door, under the eave: a low tap, a stool and a grab bar to wash sitting down; a lockable steel door with a grille.  
    *Shown on: A-102, A-108*
 40. **Avoid:** Washing machine with no tap, drain or socket at the right height.  
-   **Do:** Provide a tap at 3 ft, a floor drain behind the machine and a splash-proof 16 A socket at 4 ft.  
+   **Do:** The ground-floor washer sits on a raised platform off the den's engawa, on one level from the house: a tap, a gully and a weatherproof RCD socket.  
    *Shown on: P-101, E-103*
 41. **Avoid:** No place for provisions, so they end up on the floor.  
    **Do:** Provisions go in the under-stair cupboard and a loft over the kitchen counters; the old store became a dining nook with a south window, because a dark dining was the bigger problem.  
    *Shown on: A-104*
 42. **Avoid:** Inverter batteries in a bedroom or a closed cupboard.  
-   **Do:** Lithium inverter in the ventilated under-stair cupboard, away from water and bedrooms.  
+   **Do:** LiFePO4 inverter in a ventilated steel cabinet in the dining's west wall, out of the stair, away from water and bedrooms.  
    *Shown on: E-103*
 
 ## Pooja

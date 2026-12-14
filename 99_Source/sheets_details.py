@@ -242,7 +242,7 @@ def det_threshold(d):
     d.call(-14, 1.2, "Outside floor 3-6 in lower than inside and sloping away 1:50: rain never flows in.")
     d.call(2, 2.8, "Granite threshold with a 1 in upstand / weather bar under external doors.")
     d.call(3, 9, "Wet-area door frames stand on a granite or WPC block; wood never touches a wet floor.")
-    d.call(-12, 18, "Open wet area: floor 3 in lower and sloping out to the walkway, so rain drains away from the kitchen door.")
+    d.call(-12, 18, "Wash deck: 6 in below the kitchen and sloping out to a gully, so rain and wash water drain away from the kitchen door.")
 
 
 BOUNDS = {det_plinth: (-8, 62, -31, 62), det_skirting: (-2, 42, -3, 42), det_sill: (-24, 16, -2, 80),

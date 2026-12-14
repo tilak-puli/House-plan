@@ -209,6 +209,7 @@ class Plan:
         for r in ROOMS:
             rid, name, x1, x2, y1, y2, _ = r
             nm = short_name(name)
+            if y2 - y1 < 2: continue  # a thin bay of a bigger room (the kitchen north bay): the room's own label covers it
             if corner:
                 if x2 - x1 < 3: continue  # a strip (the storage wall): its furniture tags say what it is
                 lx, ly = x1 + 0.4, y2 - 0.7
