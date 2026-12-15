@@ -333,7 +333,7 @@ def sheet_elev_long(c):
         e = Elev(s, 100, 22 * mm, (166 - i * 128) * mm)
         elevation(e, face)
         s.note(FACES[face]["title"].upper(), 22 * mm, (166 - i * 128 + 106) * mm, 9, INK, "Helvetica-Bold")
-    s.note("Two-tier roof: the main hipped roof over the two-storey block (on steel posts over the covered terrace), the low hipped poomukham roof over the 10 ft verandah, with a jali gablet centred on the main door and a lower hipped wing over the kitchen front. Brown line = fascia with gutter.", 22 * mm, 20 * mm, 7, GREY)
+    s.note("Two-tier roof: the main hipped roof over the two-storey block (on steel posts over the covered terrace), the low hipped poomukham roof over the 8 ft verandah (and the living's 2 ft front strip), with a jali gablet centred on the main door and a lower hipped wing over the kitchen front. Brown line = fascia with gutter.", 22 * mm, 20 * mm, 7, GREY)
     c.showPage()
 
 
@@ -343,7 +343,7 @@ def sheet_elev_short(c):
         e = Elev(s, 100, (60 + i * 140) * mm, 112 * mm)
         elevation(e, face)
         s.note(FACES[face]["title"].upper(), (40 + i * 140) * mm, 225 * mm, 9, INK, "Helvetica-Bold")
-    tips = ["Plain low hipped poomukham roof over the 10 ft deep verandah; a single-slope tile roof over the kitchen front, falling to the road. Upstairs, 6 ft back behind them: the theatre + work room (south, walled, the full width to the road side, with a 5 ft east window over the kitchen roof) and the covered terrace (north-east), with the upstairs living behind it, open to the road behind a railing with a jali parapet on the north side.",
+    tips = ["Plain low hipped poomukham roof over the 8 ft deep verandah; a single-slope tile roof over the kitchen front, falling to the road. Upstairs, 6 ft back behind them: the theatre + work room (south, walled, the full width to the road side, with a 5 ft east window over the kitchen roof) and the covered terrace (north-east), with the upstairs living behind it, open to the road behind a railing with a jali parapet on the north side.",
             "Plinth face clad 2 ft in rough stone: the splash zone stays clean and does not erode.",
             "West wall: the first floor has only small high windows on the west (afternoon sun). The creeper pergola shades the ground floor.",
             "Entrance: 3 even risers of 7-1/3 in, 12 in treads, flamed granite with a nosing, handrails both sides; foot-wash tap beside the steps."]

@@ -125,7 +125,7 @@ def sheet_site(c):
     x1, x2, y1, y2 = ROOF["hip"]
     pl.rect(12, 61, 3, 25, stroke=INK, fill=colors.HexColor("#BDBDBD"), lw=0.8)
     pl.rect(61, 67, 3, 12.5, stroke=INK, fill=colors.HexColor("#DADADA"), lw=0.6)  # kitchen
-    pl.rect(61, 71, 12.5, 25, stroke=INK, fill=colors.HexColor("#DADADA"), lw=0.6)  # poomukham, 10 ft deep
+    pl.rect(63, 71, 12.5, 25, stroke=INK, fill=colors.HexColor("#DADADA"), lw=0.6)  # poomukham, 8 ft deep
     pl.rect(x1, ROOF["gable"][1], y1, y2, stroke=INK, lw=0.3, dash=(3, 2))
     site_features(pl, size=4.4, x_end=PLOT_X2)
     pl.text("HOUSE", 40.5, 15.5, 7, "Helvetica-Bold")
