@@ -6,6 +6,7 @@ from sheets_elev import sheet_elev_long, sheet_elev_short, sheet_sections
 from sheets_dw import sheet_doors_windows, sheet_windows_f1
 from sheets_details import sheet_details_1, sheet_details_2
 from sheets_mep import sheet_lighting, sheet_power, sheet_plumbing
+from sheets_struct import sheet_structure
 
 SHEETS = [  # number, title, scale, function
     ("A-001", "Design basis and general notes", "-", sheet_basis),
@@ -20,6 +21,7 @@ SHEETS = [  # number, title, scale, function
     ("A-108", "Floor finishes and levels, ground floor", "1:75", floor_sheet(sheet_finishes, "G", "A-108", "Floor finishes and levels, ground floor")),
     ("A-109", "Floor finishes and levels, first floor", "1:75", floor_sheet(sheet_finishes, "F1", "A-109", "Floor finishes and levels, first floor")),
     ("A-110", "Roof plan", "1:75", sheet_roof),
+    ("S-101", "Structural frame (preliminary)", "1:100", sheet_structure),
     ("A-201", "North and south elevations", "1:100", sheet_elev_long),
     ("A-202", "East and west elevations", "1:100", sheet_elev_short),
     ("A-301", "Sections A-A and B-B", "1:100", sheet_sections),

@@ -103,17 +103,21 @@ def _roof_long(e, u, face="N"):
     w = (y2 - y1) / 2
     ez, rz, gz, gr = eave_z(), ridge_z(), gable_eave_z(), gable_ridge_z()
 
-    def gable_side():  # front gable slope, seen side-on
-        _poly(e, [(u(gx1, 0), gz), (u(gx2, 0), gz), (u(gx2, 0), gr), (u(gx1, 0), gr)], TILE, lw=0.5)
+    def gable_side():  # poomukham roof, seen side-on: its long slope, the east hip and the gablet at the top
+        pd = porch_gablet_d(); pg = gr - ROOF["porch_gablet"]
+        _poly(e, [(u(gx1, 0), gz), (u(gx2, 0), gz), (u(gx2 - pd, 0), pg), (u(gx2 - pd, 0), gr), (u(gx1, 0), gr)], TILE, lw=0.5)
         for i in range(1, 6):
             zz = gz + i * (gr - gz) / 6
-            e.line(u(gx1, 0), zz, u(gx2, 0), zz, lw=0.25, color=BROWN)
+            e.line(u(gx1, 0), zz, u(gx2 - min(pd, (zz - gz) / TAN), 0), zz, lw=0.25, color=BROWN)
         e.line(u(gx1, 0), gz, u(gx2, 0), gz, lw=1.0, color=BROWN)
 
-    def wing_side():  # kitchen wing: its long slope with the hip to the east
+    def wing_side():  # kitchen lean-to, seen end on: the infill over the kitchen wall and the sloping verge
         wz, wr = wing_eave_z(), wing_ridge_z()
-        _poly(e, [(u(wx1, 0), wz), (u(wx2, 0), wz), (u(wx2 - (wb - wa) / 2, 0), wr), (u(wx1, 0), wr)], TILE, lw=0.5)
-        e.line(u(wx1, 0), wz, u(wx2, 0), wz, lw=1.0, color=BROWN)
+        top = F + H
+        xw = wx1 + (wr - top) / wing_tan()  # where the roof underside meets the wall top
+        _poly(e, [(u(wx1, 0), top), (u(min(xw, 67.375), 0), top), (u(wx1, 0), wr - 0.45)], LAT if face == "S" else WALLC, lw=0.4)
+        _poly(e, [(u(wx1, 0), wr), (u(wx2, 0), wz), (u(wx2, 0), wz - 0.45), (u(wx1, 0), wr - 0.45)], TILE, lw=0.5)
+        e.line(u(wx2, 0), wz - 0.2, u(wx2, 0), wz - 0.2, lw=1.0, color=BROWN)
 
     # the nearer of the two front roofs is drawn last: the wing on the south face, the gable on the north
     for f in ((gable_side, wing_side) if face == "S" else (wing_side, gable_side)):
@@ -168,28 +172,38 @@ def _roof_end(e, u, east):
 def _front_gable(e, u):
     wx1, wx2, wa, wb = ROOF["wing"]
     wz, wr = wing_eave_z(), wing_ridge_z()
-    _poly(e, [(u(0, wa), wz), (u(0, wb), wz), (u(0, (wa + wb) / 2), wr)], TILE, lw=0.6)  # kitchen wing, hip end
+    _poly(e, [(u(0, wa), wz), (u(0, wb), wz), (u(0, wing_valley_y(wx1)), wr), (u(0, wa), wr)], TILE, lw=0.6)  # kitchen lean-to, seen from the road: its slope rising to the house
+    for k in range(1, 5):
+        zz = wz + k * (wr - wz) / 5
+        e.line(u(0, wa), zz, u(0, wb + (wing_valley_y(wx1) - wb) * k / 5), zz, lw=0.25, color=BROWN)
     e.line(u(0, wa), wz, u(0, wb), wz, lw=1.0, color=BROWN)
     gx1, gx2, ya, yb = ROOF["gable"]
     gz, gr = gable_eave_z(), gable_ridge_z()
-    _poly(e, [(u(0, ya), gz), (u(0, yb), gz), (u(0, (ya + yb) / 2), gr)], colors.HexColor("#A0764F"), lw=0.8)  # teak-boarded gable face
-    e.poly([(u(0, ya - 0.3), gz - 0.15), (u(0, (ya + yb) / 2), gr + 0.35), (u(0, yb + 0.3), gz - 0.15)], lw=1.4, color=BROWN)  # barge boards
-    yc = (ya + yb) / 2
-    for y0 in (ya - 0.3, yb + 0.3):  # scalloped fretwork valance under the barge boards
-        n = 14
+    yc, pd = (ya + yb) / 2, porch_gablet_d()
+    pg = gr - ROOF["porch_gablet"]
+    _poly(e, [(u(0, ya), gz), (u(0, yb), gz), (u(0, yb - pd), pg), (u(0, ya + pd), pg)], TILE, lw=0.6)  # the poomukham roof's east hip
+    for k in range(1, 5):
+        zz = gz + k * (pg - gz) / 5; inset = (zz - gz) / TAN
+        e.line(u(0, ya + inset), zz, u(0, yb - inset), zz, lw=0.25, color=BROWN)
+    e.line(u(0, ya), gz, u(0, yb), gz, lw=1.2, color=BROWN)  # fascia + gutter
+    if ROOF["porch_gablet"] <= 0:  # a plain hip: no gablet, barge boards or kalasham
+        pass
+    else:
+      _poly(e, [(u(0, ya + pd), pg), (u(0, yb - pd), pg), (u(0, yc), gr)], JALI, lw=0.6)  # gablet: a teak jali triangle over the main door
+      for k in range(1, 4):
+        zz = pg + k * (gr - pg) / 4; half = (gr - zz) / TAN
+        e.line(u(0, yc - half), zz, u(0, yc + half), zz, lw=0.25, color=WALLC)
+      e.poly([(u(0, ya + pd - 0.3), pg - 0.1), (u(0, yc), gr + 0.3), (u(0, yb - pd + 0.3), pg - 0.1)], lw=1.4, color=BROWN)  # carved barge boards
+      for y0 in (ya + pd - 0.3, yb - pd + 0.3):  # scalloped fretwork valance under the barge boards
+        n = 6
         for i in range(n):
             f = (i + 0.5) / n
-            yy, zz = y0 + (yc - y0) * f, gz - 0.15 + (gr + 0.35 - gz + 0.15) * f - 0.55
-            e.rect(*sorted((u(0, yy - 0.16), u(0, yy + 0.16))), zz - (0.35 if i % 2 else 0.22), zz, lw=0.2, fill=TEAK)
+            yy, zz = y0 + (yc - y0) * f, pg - 0.1 + (gr + 0.3 - pg + 0.1) * f - 0.3
+            e.rect(*sorted((u(0, yy - 0.16), u(0, yy + 0.16))), zz - (0.3 if i % 2 else 0.18), zz, lw=0.2, fill=TEAK)
+      e.rect(*sorted((u(0, yc - 0.15), u(0, yc + 0.15))), gr + 0.3, gr + 1.1, lw=0.4, fill=colors.HexColor("#C9A227"))  # brass kalasham
     for (px, p1), (_, p2) in zip(sorted(PILLARS, key=lambda p: p[1]), sorted(PILLARS, key=lambda p: p[1])[1:]):  # carved jali frieze between the pillars
         a_, b_ = sorted((u(0, p1 + 0.35), u(0, p2 - 0.35)))
         e.rect(a_, b_, F + 9.3 - 1.0, F + 9.3 - 0.25, lw=0.4, fill=JALI)
-    a, b = sorted((u(0, yc - 2.0), u(0, yc + 2.0)))
-    e.rect(a, b, gz + 1.0, gz + 3.2, lw=0.5, fill=JALI)  # 4 ft jali panel over the main door
-    for k in range(1, 8):
-        e.line(a + k * (b - a) / 8, gz + 1.0, a + k * (b - a) / 8, gz + 3.2, lw=0.25, color=WALLC)
-    for k in range(1, 4):
-        e.line(a, gz + 1.0 + k * 0.55, b, gz + 1.0 + k * 0.55, lw=0.25, color=WALLC)
 
 
 def _ground(e, u1, u2):
@@ -255,9 +269,11 @@ def elevation(e, face):
             e.rect(ta, tb, U, UT, lw=0.4, fill=DARK)  # covered terrace, open to the east behind its railing
             _rail_band(e, *sorted((u(0, ly), u(0, 25.4))), U, UT - 0.75)
             for ax, cc, s_, e_ in RAILS_F1:
-                if (ax, cc, s_) in FULL_JALI_RAILS:  # full-height teak jali in front of the balcony laundry
+                if (ax, cc, s_) in FULL_JALI_RAILS:  # full-height teak jali in front of the terrace laundry
                     e.rect(*sorted((u(0, max(s_, ly)), u(0, e_))), U, UT - 0.75, lw=0.5, fill=JALI)
             e.rect(ta, tb, UT - 0.75, UT, lw=0.5, fill=TEAK)  # edge beam cased in a teak fascia
+            if KERB_F1:
+                e.rect(*sorted((u(0, KERB_F1[2]), u(0, KERB_F1[3]))), U, U + KERB_F1[4], lw=0.5, fill=WALLC)  # solid kerb wall over the kitchen lean-to (its flashing)
             if ly > 3:  # the theatre's east wall and window
                 e.rect(*sorted((u(0, 3 - 0.375), u(0, ly))), U, UT, lw=0.6, fill=WALLC)
                 for w in WINDOWS_F1:
@@ -317,7 +333,7 @@ def sheet_elev_long(c):
         e = Elev(s, 100, 22 * mm, (166 - i * 128) * mm)
         elevation(e, face)
         s.note(FACES[face]["title"].upper(), 22 * mm, (166 - i * 128 + 106) * mm, 9, INK, "Helvetica-Bold")
-    s.note("Two-tier roof: the main hipped roof over the two-storey block (on steel posts over the covered terrace), the low front gable over the verandah (centred on the main door) and a lower hipped wing over the kitchen front. Brown line = fascia with gutter.", 22 * mm, 20 * mm, 7, GREY)
+    s.note("Two-tier roof: the main hipped roof over the two-storey block (on steel posts over the covered terrace), the low hipped poomukham roof over the 10 ft verandah, with a jali gablet centred on the main door and a lower hipped wing over the kitchen front. Brown line = fascia with gutter.", 22 * mm, 20 * mm, 7, GREY)
     c.showPage()
 
 
@@ -327,7 +343,7 @@ def sheet_elev_short(c):
         e = Elev(s, 100, (60 + i * 140) * mm, 112 * mm)
         elevation(e, face)
         s.note(FACES[face]["title"].upper(), (40 + i * 140) * mm, 225 * mm, 9, INK, "Helvetica-Bold")
-    tips = ["Front gable (mukhappu) over the verandah only, centred on the main door; a lower hipped wing over the kitchen front. Upstairs, 6 ft back behind them: the theatre + work room (south, walled), a 6 ft east balcony along the road side and the covered terrace (north-east), with the upstairs living behind it, open to the road behind a railing with a jali parapet on the north side.",
+    tips = ["Plain low hipped poomukham roof over the 10 ft deep verandah; a single-slope tile roof over the kitchen front, falling to the road. Upstairs, 6 ft back behind them: the theatre + work room (south, walled, the full width to the road side, with a 5 ft east window over the kitchen roof) and the covered terrace (north-east), with the upstairs living behind it, open to the road behind a railing with a jali parapet on the north side.",
             "Plinth face clad 2 ft in rough stone: the splash zone stays clean and does not erode.",
             "West wall: the first floor has only small high windows on the west (afternoon sun). The creeper pergola shades the ground floor.",
             "Entrance: 3 even risers of 7-1/3 in, 12 in treads, flamed granite with a nosing, handrails both sides; foot-wash tap beside the steps."]
@@ -459,7 +475,7 @@ def section(e, name):
 
 SECTION_NOTES = [
     "Clay tiles on battens, membrane, 50 mm insulation, cement-fibre deck on purlins (attic over the first-floor rooms ventilated at ridge and soffit).",
-    "Main roof trusses bolted to the first-floor ring beam; front gable and kitchen wing trusses to the ground-floor ring beam (cyclone uplift).",
+    "Main roof trusses bolted to the first-floor ring beam; poomukham and kitchen wing trusses to the ground-floor ring beam (cyclone uplift).",
     "First-floor RCC slab over the whole two-storey block; over the front half it is the covered terrace, waterproofed, under the main roof on galvanised steel posts and steel trusses.",
     "RCC lintel band at door-head level on both floors (seismic zone III). AAC walls in an RCC frame; mesh over every block-to-concrete joint.",
     "Ground-floor rooms have a plastered slab soffit at about 9'-5\" (blue); first-floor rooms have insulated false ceilings; the stair and terrace are open to the roof.",

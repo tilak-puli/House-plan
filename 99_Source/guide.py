@@ -148,7 +148,7 @@ GUIDE = [
     ]),
     ('Theatre + work room (first floor)', [
         ('A TV room that is too bright to watch in the day.',
-         'Blackout blinds on the south window and a curtain on the balcony door, a dimmer at the door, and the screen on the solid west wall (the stair side) so no window faces it.', 'A-104'),
+         'Blackout blinds on the south and east windows, a dimmer at the door, and the screen on the solid west wall (the stair side); the east window behind the sofa is blacked out for films.', 'A-104'),
         ('Window behind the desk screen (silhouette on video calls) or in front of it (glare).',
          'The desks sit under the south window, lit from the side, so screens face the room without glare or a silhouette on calls; the deep eave keeps the sun off.', 'A-104'),
         ('Not enough power or data.',

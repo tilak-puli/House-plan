@@ -1,3 +1,4 @@
+import math
 """Approximate quantities taken off the model, for budgeting and contractor pricing (not a priced BOQ)."""
 from geom import *
 
@@ -60,13 +61,13 @@ def take_off():
     q.append(("Wet rooms", "Waterproofing, covered terrace slab", round((L * W + 2 * (L + W)) * 0.0929, 1), "sq m", "Floor + 12 in upturn; flood test 48 h"))
     q.append(("Kitchen", "Granite counter, 2 ft deep", round((11.0 + 6.5) * 0.3048, 1), "m", "South and east runs (F34, F35)"))
     q.append(("Kitchen", "Dado between counter and wall cabinets", round((11.0 + 6.5) * 2 * 0.0929, 1), "sq m", "2 ft high"))
-    q.append(("Roof", "Sloped roof area (tiles, deck, insulation, membrane)", round(roof_area() * 0.0929, 1), "sq m", f"Main hip + front gable + kitchen wing + chaipu / cos {ROOF['pitch']} deg; add ~8% for laps"))
+    q.append(("Roof", "Sloped roof area (tiles, deck, insulation, membrane)", round(roof_area() * 0.0929, 1), "sq m", f"Main hip + poomukham roof + kitchen wing + chaipu / cos {ROOF['pitch']} deg; add ~8% for laps"))
     x1, x2, y1, y2 = ROOF["hip"]
     gx1, gx2, _, _ = ROOF["gable"]
     wx1, wx2, wa, wb = ROOF["wing"]
     q.append(("Roof", "Gutters", round((2 * ((x2 - x1) + (gx2 - x2)) + (wb - wa)) * 0.3048, 1), "m", "Both long eaves of the main roof and the front roofs, plus the wing's east eave"))
     q.append(("Roof", "Chaipu gutters (low south and west roofs)", round(sum(c[1] - c[0] if c[4] == "S" else c[3] - c[2] for c in ROOF["chaipu"]) * 0.3048, 1), "m", "Eaves at +11'-1\"; main-roof downpipes pass through with collars"))
-    q.append(("Roof", "Valley gutter, GI / aluminium, 12 in wide", round((wx2 - x2) * 0.3048, 1), "m", "Where the kitchen wing meets the front gable, draining east"))
+    q.append(("Roof", "Valley gutter, GI / aluminium, 12 in wide", round(math.hypot(wx2 - wx1, wing_valley_y(wx1) - wb) * 0.3048, 1), "m", "Diagonal valley where the kitchen lean-to meets the poomukham roof, draining east"))
     q.append(("Roof", "Downpipes, 100 mm", len(ROOF["downpipes"]), "no.", "About 22 ft (main roof) or 12 ft (front roofs) each"))
     q.append(("Roof", "Ridge and hip tiles", round(((x2 - x1) - (y2 - y1) + 4 * ((y2 - y1) / 2) * 1.414) * 0.3048, 1), "m", "Approximate"))
     feat_gate = next(f[3] for f in SITE_FEATURES if f[0] == "GATE")[2:]

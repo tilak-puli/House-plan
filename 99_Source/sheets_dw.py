@@ -110,7 +110,7 @@ def sheet_windows_f1(c):
     _window_rows(s, c, st, k, wins, (196, 122), "WINDOWS, FIRST FLOOR (viewed from inside; sill and head heights above the first floor)")
     notes = [
         "From the top of the stair the living is open ahead; the fixed glazing (W56) behind its sofa shows the terrace and the trees.",
-        "The terrace and balcony doors (D49 from the living, D53 from the theatre) are teak-framed glazed sliders with mesh shutters and a weather bar."
+        "The terrace door (D49 from the living) is a teak-framed glazed slider with mesh shutters and a weather bar."
         "Upper windows sit under the main roof's 1'-6\" eave; tile hoods only on the south windows.",
     ]
     s.bullets(notes, 18 * mm, 70 * mm, 300 * mm, 6.4)

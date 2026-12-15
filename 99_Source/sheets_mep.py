@@ -133,7 +133,7 @@ def sheet_plumbing(c):
         "Septic tank (sealed) in the front land between the forecourt and the car porch, behind a hedge, emptied by tanker from the porch; a lined soak pit on the south side about 23 ft from the house and 60 ft from the borewell (see A-101).",
         "Upper WC stack runs down inside the 7 in wet wall between the common bath and the store, with a vent pipe above the main roof eaves.",
         "Rain from both gutters to the sump through a first-flush filter; overflow to the road drain.",
-        "The upstairs washer and laundry sink (south end of the east balcony) drain through their own grey downpipe straight down the south wall to the south grey line: never into a terrace or rain drain, which feed the sump.",
+        "The upstairs washer and laundry sink (south-east corner of the covered terrace) drain through their own grey pipe, dropping in a boxed shaft beside column C11 and under the kitchen floor to the south grey line: never into a terrace or rain drain, which feed the sump.",
         "Test the bore / supply water: RO for drinking, softener for bathrooms if hardness is high; matt or PVD fittings.",
     ]
     s.bullets(tips, 205 * mm, 74 * mm, 125 * mm, 6.4, title="Plumbing notes")

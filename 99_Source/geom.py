@@ -131,7 +131,7 @@ def eave_z():
 
 
 def gable_eave_z():
-    """Front gable eaves, over the single-storey front."""
+    """Poomukham roof eaves, over the single-storey front."""
     return LEVELS["FFL"] + LEVELS["wall_top"] - ROOF["front_overhang"] * TAN + ROOF["gable_lift"]
 
 
@@ -158,11 +158,18 @@ def chaipu_z(x, y):
     return min(zs) if zs else None
 
 
+def porch_gablet_d():
+    """Poomukham roof: how far in from its east eave (and from each side eave) the gablet's jali triangle stands (ft)."""
+    return (gable_ridge_z() - ROOF["porch_gablet"] - gable_eave_z()) / TAN
+
+
 def gable_z(x, y):
+    """Poomukham roof: a low hip sloping east, north and south (its west end against the house), with a gablet at the top of the east hip."""
     gx1, gx2, ya, yb = ROOF["gable"]
     if not (gx1 <= x <= gx2 and ya <= y <= yb):
         return None
-    return gable_eave_z() + min(y - ya, yb - y) * TAN
+    dx, dy = gx2 - x, min(y - ya, yb - y)
+    return gable_eave_z() + (dy if dx >= porch_gablet_d() else min(dx, dy)) * TAN
 
 
 def wing_eave_z():
@@ -170,17 +177,28 @@ def wing_eave_z():
     return gable_eave_z()
 
 
-def wing_z(x, y):
-    """Low hipped wing over the kitchen front: slopes east, north and south; its west end stops against the house wall."""
+def wing_tan():
+    return math.tan(math.radians(ROOF.get("wing_pitch", ROOF["pitch"])))
+
+
+def wing_valley_y(x):
+    """North edge of the kitchen lean-to: it runs on under the poomukham roof to where the two slopes meet (a diagonal valley)."""
     wx1, wx2, ya, yb = ROOF["wing"]
-    if not (wx1 <= x <= wx2 and ya <= y <= yb):
+    return yb + (wx2 - x) * wing_tan() / TAN
+
+
+def wing_z(x, y):
+    """Kitchen front: a single slope falling east from the house wall to the eaves."""
+    wx1, wx2, ya, yb = ROOF["wing"]
+    if not (wx1 <= x <= wx2 and ya <= y <= wing_valley_y(x)):
         return None
-    return wing_eave_z() + min(wx2 - x, y - ya, yb - y) * TAN
+    return wing_eave_z() + (wx2 - x) * wing_tan()
 
 
 def wing_ridge_z():
+    """The lean-to's high edge, against the house."""
     wx1, wx2, ya, yb = ROOF["wing"]
-    return wing_eave_z() + (yb - ya) / 2 * TAN
+    return wing_eave_z() + (wx2 - wx1) * wing_tan()
 
 
 def roof_z(x, y):

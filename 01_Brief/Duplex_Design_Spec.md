@@ -83,6 +83,12 @@ Current version, 2 Nov 2026: a clean redesign on the same wall grid, master down
 
 ## Ground floor
 
+**Structural frame (15 Dec 2026).** Sheet S-101 sets out a preliminary RCC frame of 20 columns on a grid of x 12, 20.5, 28, 34.5, 42, 49, 53, 61 by y 3, 12.33, 15, 25. The x 28 wall has no columns in its middle (four doors); its beams rest on short cross beams to the x 34.5 columns. The single-storey kitchen front has no columns: 9 in load-bearing brick walls with an RCC bond beam. Sizes and footings are for the structural engineer, after the soil test.
+
+**Theatre to the road side (15 Dec 2026).** After the column layout (sheet S-101), the theatre + work room runs the full width to the road side (about 19 x 9'-4"), so its corners stand on columns; the small east balcony is dropped. The theatre gets a 5 ft east window over the kitchen roof with a hobby table under it, and the upstairs laundry moves to the covered terrace's south-east corner behind the road-side jali.
+
+**Deeper verandah, hipped roof (15 Dec 2026).** The poomukham comes 2 ft forward to 10 ft deep, about 125 sq ft, with the pillars, steps, cheek walls, charupadi, foot-wash tap and tulsi thara moving with it. The parents' chairs sit on the south half, the swing in the middle of the north half, and the two hanging brass lamps hang at the front edge, one in each bay beside the steps. Its roof becomes a low hip sloping east, north and south, with a small jali gablet over the steps on the door axis carrying the carved barge boards, fretwork and kalasham. The kitchen front stays plain brick with its window and tile hood, and the kitchen roof stays a hip. On this narrow plot the hip end, not a long side, faces the road.
+
 **Touches from a rendering (14 Dec 2026).** A carved fretwork valance with brass buds under the front gable's barge boards and a jali frieze between the verandah pillars; turned teak columns and turned balusters upstairs; exposed teak rafter ends under the main eaves; brick cheek walls with black granite tops beside the steps; brass lanterns by the main door and two hanging brass lamps in the verandah.
 
 **Appearance review (14 Dec 2026).** The upstairs posts, beam and railing take the same dark teak as the verandah pillars; a full-height teak jali screens the balcony laundry from the road; the gas cage and rinse shower move off the front kitchen wall to the south boundary; clay-tile hoods on teak brackets replace the concrete sunshades; the entrance steps flare to a 6 ft bottom step, and the pillar bases get stone tops.

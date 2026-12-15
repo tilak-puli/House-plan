@@ -56,7 +56,7 @@ def sheet_basis(c):
               ["Ground ring beam / first-floor slab", fmt_lvl(LEVELS["FFL"] + LEVELS["wall_top"])],
               ["First floor (finished)", fmt_lvl(floor_base("F1"))],
               ["First-floor ring beam", fmt_lvl(upper_wall_top_z())],
-              ["Front gable eaves / ridge", fmt_lvl(gable_eave_z()) + " / " + fmt_lvl(gable_ridge_z())],
+              ["Poomukham roof eaves / ridge", fmt_lvl(gable_eave_z()) + " / " + fmt_lvl(gable_ridge_z())],
               ["Main roof eaves (tile edge)", fmt_lvl(eave_z())], ["Main ridge", fmt_lvl(ridge_z())]]
     h = s.table(levels, [50, 45], x2, top - 4 * mm, "Levels and heights")
     walls = [["Type", "Build-up", "Where"]] + [[k, v[1], {"EXT": "Outer walls, kitchen north wall", "WET": "Walls with concealed plumbing", "INT": "Other inner walls"}[k]] for k, v in WALL_TYPES.items()]
@@ -125,7 +125,7 @@ def sheet_site(c):
     x1, x2, y1, y2 = ROOF["hip"]
     pl.rect(12, 61, 3, 25, stroke=INK, fill=colors.HexColor("#BDBDBD"), lw=0.8)
     pl.rect(61, 67, 3, 12.5, stroke=INK, fill=colors.HexColor("#DADADA"), lw=0.6)  # kitchen
-    pl.rect(61, 69, 12.5, 25, stroke=INK, fill=colors.HexColor("#DADADA"), lw=0.6)  # poomukham
+    pl.rect(61, 71, 12.5, 25, stroke=INK, fill=colors.HexColor("#DADADA"), lw=0.6)  # poomukham, 10 ft deep
     pl.rect(x1, ROOF["gable"][1], y1, y2, stroke=INK, lw=0.3, dash=(3, 2))
     site_features(pl, size=4.4, x_end=PLOT_X2)
     pl.text("HOUSE", 40.5, 15.5, 7, "Helvetica-Bold")
@@ -309,21 +309,25 @@ def sheet_roof(c):
     x1, x2, y1, y2 = ROOF["hip"]
     w = (y2 - y1) / 2; yc = (y1 + y2) / 2
     gx1, gx2, ya, yb = ROOF["gable"]
-    # front gable first (the main roof's east eave overhangs it)
+    # poomukham roof first (the main roof's east eave overhangs it): a hip sloping east, north and south, with a gablet at the top of the east hip
     pl.rect(gx1, gx2, ya, yb, lw=0.8, fill=colors.HexColor("#F6EFE6"))
-    pl.line(gx1, (ya + yb) / 2, gx2, (ya + yb) / 2, lw=1.0)
-    pl.line(gx2, ya, gx2, yb, lw=1.2)
+    pd, gc = porch_gablet_d(), (ya + yb) / 2
+    pl.line(gx1, gc, gx2 - pd, gc, lw=1.0)
+    pl.line(gx2, ya, gx2 - pd, ya + pd, lw=0.7); pl.line(gx2, yb, gx2 - pd, yb - pd, lw=0.7)
+    if ROOF["porch_gablet"] > 0:
+        pl.line(gx2 - pd, ya + pd, gx2 - pd, yb - pd, lw=1.2, color=ACC)
+        pl.text("GABLET (JALI)", gx2 - pd + 1.9, gc + 1.2, 4.4, color=ACC)
     wx1, wx2, wa, wb = ROOF["wing"]
-    ww = (wb - wa) / 2; wc = (wa + wb) / 2
-    pl.rect(wx1, wx2, wa, wb, lw=0.8, fill=colors.HexColor("#F6EFE6"))
-    pl.line(wx1, wc, wx2 - ww, wc, lw=1.0)
-    for cy in (wa, wb):
-        pl.line(wx2, cy, wx2 - ww, wc, lw=0.7)
-    pl.line(wx1, wb, wx2, wb, lw=1.0, color=BLUE, dash=(3, 1.5))
-    pl.text("valley gutter", (x2 + wx2) / 2, wb - 0.6, 4.2, color=BLUE)
-    for i, t_ in enumerate(("KITCHEN WING", f"ridge {fmt_lvl(wing_ridge_z())}")):
+    wc, vy = (wa + wb) / 2, wing_valley_y(wx1)
+    pl.poly([(wx1, wa), (wx2, wa), (wx2, wb), (wx1, vy)], lw=0.8, close=True, fill=colors.HexColor("#F6EFE6"))  # kitchen lean-to, running on under the poomukham roof to the valley
+    pl.line(wx2, wb, wx1, vy, lw=1.0, color=BLUE, dash=(3, 1.5))
+    pl.text("valley gutter", (wx1 + wx2) / 2 + 0.8, (wb + vy) / 2 + 0.2, 4.2, color=BLUE)
+    pl.line(wx1 + 1.5, wc - 1.2, wx2 - 1.5, wc - 1.2, lw=0.6)  # fall arrow
+    pl.line(wx2 - 1.5, wc - 1.2, wx2 - 2.2, wc - 0.8, lw=0.6); pl.line(wx2 - 1.5, wc - 1.2, wx2 - 2.2, wc - 1.6, lw=0.6)
+    pl.text(f"falls east, {ROOF.get('wing_pitch', ROOF['pitch'])} deg", (wx1 + wx2) / 2, wc - 2.0, 4.2)
+    for i, t_ in enumerate(("KITCHEN LEAN-TO", f"top {fmt_lvl(wing_ridge_z())}")):
         pl.text(t_, (x2 + wx2) / 2 + 0.6, wc + 1.8 - i * 1.0, 5 if i < 1 else 4.4, "Helvetica-Bold" if i < 1 else "Helvetica")
-    for i, t_ in enumerate(("FRONT GABLE", "(MUKHAPPU)", f"ridge {fmt_lvl(gable_ridge_z())}", f"eaves {fmt_lvl(gable_eave_z())}")):
+    for i, t_ in enumerate(("POOMUKHAM ROOF", "(HIP + GABLET)" if ROOF["porch_gablet"] > 0 else "(LOW HIP)", f"ridge {fmt_lvl(gable_ridge_z())}", f"eaves {fmt_lvl(gable_eave_z())}")):
         pl.text(t_, (x2 + gx2) / 2, (ya + yb) / 2 + 4.6 - i * 1.0, 5 if i < 2 else 4.4, "Helvetica-Bold" if i < 2 else "Helvetica")
     pl.rect(x1, x2, y1, y2, lw=0.9, fill=WHITE)
     d = gablet_d()
@@ -355,9 +359,9 @@ def sheet_roof(c):
     pl.hdim(x1, 12, 28.5, "1'-6\"", 4.6)
     tips = [
         "Every tile along eaves, verges, hips and ridges clipped or screwed; every third row elsewhere. Cyclone winds lift loose tiles first at the edges, and the main roof is now 20 ft up.",
-        "Main roof trusses bolted to the first-floor ring beam; front gable and kitchen wing trusses to the ground-floor ring beam; purlins cleated, not just welded tacks.",
-        "Where the front gable meets the east wall of the two-storey block: GI / aluminium apron flashing chased into the wall, with a counter-flashing; the main roof's east eave overhangs it by 1'-6\". The valley between the gable and the kitchen wing gets an 18 in stainless-steel valley gutter (heavy gauge) with an overflow spout at its low end, draining east to its own downpipe; check and clear it from the east balcony before each monsoon (neem and jasmine leaves).",
-        "Main roof eaves 1'-6\" beyond the wall centreline, so on the north side, where the plot is only 27 ft wide, the eave and its gutter stay inside the boundary; the front gable, kitchen wing and chaipu keep 2'-0\". Drip edges and gutters on every roof; downpipes into the sump filter, overflow to the road drain.",
+        "Main roof trusses bolted to the first-floor ring beam; poomukham and kitchen wing trusses to the ground-floor ring beam; purlins cleated, not just welded tacks.",
+        "Where the poomukham roof meets the east wall of the two-storey block: GI / aluminium apron flashing chased into the wall, with a counter-flashing; the main roof's east eave overhangs it by 1'-6\". The valley between the gable and the kitchen wing gets an 18 in stainless-steel valley gutter (heavy gauge) with an overflow spout at its low end, draining east to its own downpipe; check and clear it from the covered terrace's east railing (its top end is just outside it) before each monsoon (neem and jasmine leaves).",
+        "Main roof eaves 1'-6\" beyond the wall centreline, so on the north side, where the plot is only 27 ft wide, the eave and its gutter stay inside the boundary; the poomukham roof, kitchen wing and chaipu keep 2'-0\". Drip edges and gutters on every roof; downpipes into the sump filter, overflow to the road drain.",
         "Over the covered terrace the main roof sits on galvanised steel posts and steel trusses instead of walls; same tiles and fixings. No ridge ventilator: hot air under the roof escapes at the terrace's open sides. A sealed bulkhead (AAC or cement board, full height to the roof deck) separates the attic over the rooms from the open roof over the terrace, so cyclone wind blowing in at the terrace cannot pressurise the attic and lift the roof; hold-down straps at every truss over the terrace.",
         "Attic over the first-floor rooms vented at the ridge and soffits with insect mesh; the jali gablets backed by angled rain baffles so driving rain cannot soak the insulation; 50 mm insulation on the deck. Loft water tank on a steel platform over the upstairs lobby, near the ridge.",
         "Leave a 25 mm conduit from roof to DB now for future solar PV on the south slope.",
