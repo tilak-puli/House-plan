@@ -53,8 +53,8 @@ ROOMS = [  # id, name, x1, x2, y1, y2, zone
     ("R08", "Powder room", 34.5, 39.5, 18, 25, "Service"),
     ("R20", "Reading nook", 39.5, 42, 18, 25, "Living"),
     ("R05", "Master entry", 28, 34.5, 11.5, 15.35, "Master suite"),
-    ("R07", "Guest bath", 12, 18.5, 18.4, 25, "Service"),
-    ("R50", "Den store", 12, 18.5, 15, 18.4, "Private"),
+    ("R07", "Guest bath", 12, 18.5, 17.0, 25, "Service"),
+    ("R50", "Master wardrobe alcove", 12, 18.5, 15, 17.0, "Master suite"),
     ("R09", "Stair hall", 34.5, 42, 12.33, 18, "Circulation"),
     ("R06", "Stair", 34.5, 42, 3, 12.33, "Circulation"),
     ("R10", "Dining", 42, 53, 3, 12.5, "Living"),
@@ -69,7 +69,7 @@ ROOMS = [  # id, name, x1, x2, y1, y2, zone
 # Walls: (axis, coordinate, start, end). axis "X" = runs along x at y=c; "Y" = runs along y at x=c.
 WALLS = [
     ("X", 3, 12, 67), ("Y", 12, 3, 25), ("X", 25, 12, 61), ("Y", 67, 3, 12.5), ("Y", 61, 12.5, 25),
-    ("Y", 28, 3, 11.5), ("X", 11.5, 28, 34.5), ("X", 15, 12, 28), ("X", 15.35, 28, 34.5), ("Y", 18.5, 15, 25), ("X", 18.4, 12, 18.5),  # no hall: the master and den doors open off the stair hall (x 34.5); the master entry runs west past the bath into the bedroom; the guest bath in the den's north-west corner, under Bath 2, with the den store south of it
+    ("Y", 28, 3, 11.5), ("X", 11.5, 28, 34.5), ("X", 15, 18.5, 28), ("X", 15.35, 28, 34.5), ("Y", 18.5, 15, 25), ("X", 17.0, 12, 18.5),  # no hall: the master and den doors open off the stair hall (x 34.5); the master entry runs west past the bath into the bedroom; the guest bath in the den's north-west corner, under Bath 2, with the master's wardrobe alcove south of it (open to the bedroom)
     ("Y", 34.5, 3, 12.1), ("Y", 34.5, 12.1, 18.1), ("Y", 34.5, 18.1, 25), ("Y", 42, 3, 12.33), ("X", 18, 34.5, 42), ("Y", 39.5, 18, 25),  # stair in the south band (vastu); powder room north of the stair hall on the guest bath's line (y 18), a 7 ft TV bay open to the living beside it; hall opening to the living = the hall's width
     ("Y", 53, 3, 12.5), ("Y", 53, 12.5, 14), ("X", 14, 53, 61), ("X", 12.5, 61, 67),  # kitchen: west wall (dining opening) and north wall, 1'-6" further north west of x 61 (under the theatre's north wall upstairs)
     ("Y", 57, 21, 25), ("X", 21, 57, 61),  # pooja in the north-east corner of the living
@@ -197,7 +197,6 @@ DOORS = [
     ("D02", "Y", 34.5, 15.55, 18.05, -1, "Guest room / den (from the stair hall), 2'-6\" (the most the wall gives between the partition and the column C14; still passes a walker)", "Flush, teak veneer"),
     ("D04", "Y", 34.5, 12.15, 15.15, -1, "Master bedroom (from the stair hall, beside the dining), 3 ft for a walker or wheelchair later; it opens into the master entry, which runs west past the bath into the bedroom", "Flush, teak veneer"),
     ("D45", "Y", 12, 10.4, 12.9, 1, "Garden door from the master bedroom onto the engawa deck (opens inward), in the middle of the west wall (vastu: the good west padas, to confirm); one 6 in step down to the deck, a grab bar on the outside jamb", "Teak frame, solid lower half, small glazed upper panel under the pergola's shade, steel grille shutter outside, a good lock"),
-    ("D58", "Y", 18.5, 15.6, 18.1, 0, "Den store (from the den, sliding on the den face)", "Teak frame, flush teak veneer sliding leaf"),
     ("D42", "Y", 28, 8.4, 11.2, -1, "Master bath (from the bedroom, 2'-9\", opens outward into the bedroom so a fall behind it never blocks it)", "Flush, waterproof (WPC/FRP), lift-off hinges, emergency-release lock"),
     ("D08", "X", 18, 35.1, 37.6, 1, "Powder room (from the stair hall, opens inward; the first view is the basin and mirror, the WC behind the open leaf)", "Flush, waterproof (WPC/FRP), door closer"),
     ("D07", "Y", 18.5, 18.9, 21.4, -1, "Guest bath (from the den, 2'-6\", opens inward on lift-off hinges)", "Flush, waterproof (WPC/FRP)"),
@@ -261,7 +260,7 @@ FURNITURE = [
     ("F66", "Guest room / den", "Coffee table 2' x 1'-6\"", 22.0, 24.0, 18.8, 20.3, 1, "Teak", "rect"),
     ("F23", "Guest room / den", "Media wall on the master / den wall: a 43 in TV in a 3'-6\" niche, a floating console", 21.0, 24.5, 15.2, 16.2, 1, "Teak veneer, cable conduit to the TV point", "rect"),
     ("F117", "Guest room / den", "Guests' hanging wardrobe 2 ft deep on the east wall (back to the powder room), where the old guest bath was", 32.4, 34.2, 19.0, 23.6, 1, "Ply + laminate, teak veneer shutters", "rect"),
-    ("F160", "Den store", "Walk-in store: full-height shelves 1'-6\" deep along the south wall (bedding, suitcases, festival things) and a hanging rail across the west end", 12.4, 18.2, 15.2, 16.7, 1, "Ply shelves on steel brackets, teak edging", "rect"),
+    ("F160", "Master wardrobe alcove", "Full-height wardrobe 5'-10\" wide, 2 ft deep, filling the alcove: its shutters flush with the master's north wall; hanging and shelves to 7 ft, a loft above to the ceiling (no vent over this one); with the west wall's 6 ft, about 12 ft of wardrobe", 12.4, 18.25, 14.8, 16.8, 1, "Ply + laminate, teak veneer sliding shutters, loft shutters above", "rect"),
     ("F158", "Guest room / den", "Low bookshelf along the north wall; its west end boxes in the duct that takes the upstairs toilet's soil pipe and shower drain straight out to the north soil line", 28.4, 31.3, 23.9, 24.6, 1, "Teak, the duct box in plastered brick behind a removable panel", "rect"),
     ("F104", "Guest room / den", "Full-height flush cupboard beside the TV niche (guests' clothes, bedding)", 19.75, 21.0, 15.2, 16.2, 1, "Teak veneer flush shutters", "rect"),
     ("F105", "Guest room / den", "Full-height flush cupboard beside the TV niche (books, games)", 24.5, 25.75, 15.2, 16.2, 1, "Teak veneer flush shutters", "rect"),
@@ -595,7 +594,9 @@ OPEN_ISSUES = [
 ]
 
 DUPLEX_DECISIONS = [
-    "Garden door from the master (15 Dec 2026, owner): the back-garden door moves from the den to the middle of the master bedroom's west wall, so mom steps from her room onto the engawa, along it to the laundry platform and the clothes line; the engawa grows south to meet it. The master wardrobe shortens to 6 ft south of the door, the high vent and the AC outdoor unit shift south. The den's leftover strip beside the guest bath becomes a walk-in store with a sliding door. Vastu: a west door in the middle padas is usually counted good; the consultant to confirm.",
+    "Alcove sized to the wardrobe (15 Dec 2026, owner): the alcove was 3'-2\" deep but a wardrobe needs 2 ft, so 1'-2\" was dead floor; the guest bath's south wall moves 1'-5\" south (y 18.4 to 17.0), the wardrobe (5'-10\" x 2 ft, with a loft to the ceiling) fills the alcove flush with the master's north wall, and the guest bath grows to 6'-6\" x 8 ft with a roomier dry zone.",
+    "Master wardrobe alcove (15 Dec 2026, owner: the den store was too narrow, and the corner by the master's garden door sat unused): the strip south of the guest bath opens into the master bedroom instead of the den (its 6'-6\" of the master's north wall goes; the upstairs wall above rests on the beam FB12 between C12 and C13). A 6 ft full-height wardrobe sets into it against the bath wall, so the master has 12 ft of wardrobe; the alcove front is the dressing corner beside the garden door. The den's side of the strip becomes solid wall. A master bath in the south-west corner was asked about and ruled out: the south-west (nairutya) is the one corner every vastu school keeps free of toilets.",
+    "Garden door from the master (15 Dec 2026, owner): the back-garden door moves from the den to the middle of the master bedroom's west wall, so mom steps from her room onto the engawa, along it to the laundry platform and the clothes line; the engawa grows south to meet it. The master wardrobe shortens to 6 ft south of the door, the high vent and the AC outdoor unit shift south. The den's leftover strip beside the guest bath becomes a walk-in store with a sliding door (later given to the master, see below). Vastu: a west door in the middle padas is usually counted good; the consultant to confirm.",
     "No hall: bedroom doors off the stair hall (15 Dec 2026, owner): the hall between the bedrooms goes. The master door (3 ft) and the den door (2'-6\") open straight off the stair hall at x 34.5, beside the dining, where the bedroom-wing double door was; a partition at y 15.35 between them. The master entry (6'-6\" x 3'-6\") runs west past the bath into the bedroom. The guest bath moves into the den's north-west corner (vastu: north-west suits a toilet), stacked under Bath 2; the den runs east to x 34.5 with a wardrobe on the powder-room wall where the old bath was, and its garden door shifts south. The upstairs toilet's WC moves to its north wall so its soil pipe drops in a boxed duct at the den's north wall. The x 28 wall keeps only the master bath door, so the column C13 sits in solid wall; C14 is turned to clear the den door.",
     "Junction column (15 Dec 2026, owner): a column at the junction of the master / den wall and the x 28 wall, between the master and den doors (the den door narrows to 2'-6\", the master door keeps 3 ft), so the y 15 line is a full frame; the two columns on the x 20.5 line go, its upstairs wall beam resting on the y 15 beam and the north wall beam (16 ft spans each), and the den window returns over the sofa-bed. 19 columns, renumbered C1-C19 (ids in earlier entries are the old ones).",
     "Fewer columns (15 Dec 2026, owner: too many and too close): two columns on the x 28 wall go, its beams resting on short cross beams at y 11.5 and y 18 that carry it to the columns on x 34.5 (6'-6\" away); the kitchen front's two corner columns go, its walls built as 9 in load-bearing brick with an RCC bond beam (single storey, a light roof). 20 columns, renumbered C1-C19.",
@@ -806,7 +807,7 @@ ELECTRICAL = [
     ("PC", 37.3, 24.6, "R08", "by basin"), ("S", 34.8, 17.7, "R09", "powder room switches outside the door"),
     ("L", 31.5, 13.4, "R05", ""), ("S", 34.2, 11.9, "R05", "inside the master door, 2-way with the bedside"),
     # Master bedroom (north-west)
-    ("F", 25.0, 19.5, "R42", ""), ("L", 21.5, 21.0, "R42", "dimmable, warm"), ("L", 15.25, 16.5, "R50", ""), ("L", 30.0, 21.0, "R42", "dimmable, warm"), ("LS", 26.4, 24.6, "R42", "lamp beside the sofa-bed"),
+    ("F", 25.0, 19.5, "R42", ""), ("L", 21.5, 21.0, "R42", "dimmable, warm"), ("L", 15.25, 13.8, "R01", "dressing corner, in front of the wardrobe"), ("L", 30.0, 21.0, "R42", "dimmable, warm"), ("LS", 26.4, 24.6, "R42", "lamp beside the sofa-bed"),
     ("S", 34.2, 18.4, "R42", "inside the den door"), ("S", 18.8, 21.4, "R42", "guest bath switches outside the door"), ("TV", 22.75, 15.3, "R42", "TV and data"),
     ("P", 19.3, 24.6, "R42", "reading light by the sofa-bed"),
     ("AC", 18.85, 23.0, "R42", "high on the guest bath's east wall, throws east down the room; its pipe runs over the bath's ceiling to the west wall"), ("ODU", 11.6, 24.0, "R42", "west wall, under the eave, north of the Bath 2 duct"),
@@ -815,7 +816,7 @@ ELECTRICAL = [
     ("DB", 36.2, 12.0, "R06", "in the cupboard under the upper flight, facing the stair hall (central, dry)"), ("U", 35.3, 12.0, "R06", "router (central)"),
     ("P16", 11.7, 24.2, "R42", "back laundry washer: weatherproof IP55, on the den's outside west wall, RCD"), ("WL", 11.7, 22.4, "R42", "outside light over the laundry platform and line, switch inside the master's garden door"), ("INV", 42.5, 6.0, "R10", "LiFePO4 inverter + battery in a ventilated steel cabinet built into the dining's west wall beside the crockery counter, out of the stair (the only way down from upstairs) and away from water"), ("SA", 40.0, 15.0, "R09", "smoke alarm, interlinked with the others"), ("HA", 57.5, 10.4, "R15", "heat alarm (not smoke: cooking), interlinked"),
     ("WL", 38.25, 3.4, "R06", "at the half landing"),
-    ("L", 15.3, 21.5, "R07", ""), ("EF", 13.1, 24.7, "R07", "out through the north wall"), ("G", 15.7, 18.7, "R07", "high on the south wall beside the door, out of the shower spray; switch outside, 30 mA RCD"),
+    ("L", 15.3, 21.5, "R07", ""), ("EF", 13.1, 24.7, "R07", "out through the north wall"), ("G", 15.7, 17.3, "R07", "high on the south wall beside the door, out of the shower spray; switch outside, 30 mA RCD"),
     ("PC", 12.3, 18.9, "R07", "by basin"), ("WL", 12.3, 21.2, "R07", "mirror light"),
     # Store, wet area, dining
     ("L", 44.0, 5.0, "R10", ""), ("WL", 51.95, 3.4, "R10", "mirror light over the hand-wash basin"), ("PC", 45.6, 3.4, "R10", "RO purifier"),
@@ -889,7 +890,7 @@ PLUMBING = [
     ("WC", 33.7, 7.8, "R40", "on the x 34.5 wet wall, under Bath 2's WC (one stack)"), ("HF", 34.2, 6.8, "R40", ""), ("BS", 34.2, 9.8, "R40", "east wall, opposite the door"),
     ("SH", 34.2, 4.6, "R40", "east wet wall (off the bedroom wall)"), ("FT", 29.7, 3.4, "R40", "linear shower drain along the south wall"), ("FT", 31.5, 7.8, "R40", "floor trap"),
     ("WC", 16.9, 24.4, "R07", "north wall, north-east corner; soil pipe straight out to the north soil line, under Bath 2's"), ("HF", 16.0, 24.4, "R07", ""), ("BS", 12.3, 20.15, "R07", "west wall, opposite the door"),
-    ("SH", 12.3, 23.4, "R07", "west wall"), ("FT", 13.7, 24.4, "R07", "shower drain"), ("FT", 15.9, 19.6, "R07", "dry zone trap"),
+    ("SH", 12.3, 23.4, "R07", "west wall"), ("FT", 13.7, 24.4, "R07", "shower drain"), ("FT", 15.9, 18.6, "R07", "dry zone trap"),
     ("BS", 51.95, 3.55, "R10", "hand-wash basin, drains straight out to the south grey line"), ("RO", 45.0, 3.5, "R10", ""),
     ("SK", 58.5, 3.5, "R15", "single bowl + drainboard, centred under the window"), ("RO", 59.0, 3.5, "R15", ""), ("FT", 63.0, 12.0, "R15", "cleaning trap"),
     ("TAP", 57.4, 2.6, "SITE", "wash deck: mixer tap with a hand shower 1'-6\" above the deck, on the house wall"), ("FT", 58.9, 0.6, "SITE", "wash-deck gully, into the kitchen line before the grease trap"), ("WM", 11.3, 24.6, "SITE", "back laundry washer inlet + drain"), ("TAP", 9.4, 24.7, "SITE", "laundry tap over the washing stone, low"), ("FT", 9.4, 23.2, "SITE", "laundry platform gully"), ("TAP", 74.6, 23.6, "SITE", "foot-wash tap north of the steps"), ("TAP", 76.9, 0.5, "SITE", "garden rinse shower: tap + hand shower on a teak post by the south boundary"), ("FT", 76.9, 1.6, "SITE", "rinse platform drain, to the banana circle after the grease trap"), ("TAP", 8.0, 10.0, "SITE", "herb beds tap (back garden)"), ("TAP", 117.0, 1.0, "SITE", "vegetable garden tap"), ("TAP", 129.0, 1.0, "SITE", "vegetable garden tap"), ("TAP", 139.0, 13.4, "SITE", "workshop verandah tap"), ("TAP", 74.0, 21.6, "SITE", "tulsi / garden tap"),
@@ -919,7 +920,7 @@ PIPES = [
     ("grey", [(32.8, 24.4), (32.8, 26.4), (10.0, 26.4)]),
     ("grey", [(60.4, 13.4), (60.4, 2.6), (60.4, 1.0)]),
     ("soil", [(11.6, 22.2), (10.6, 22.2)]), ("grey", [(11.6, 22.7), (10.0, 22.7)]),  # Bath 2 upstairs: both drops in one boxed duct on the west wall at y 22-23, clear of the den door, flashed through the chaipu
-    ("grey", [(28.7, 18.6), (28.7, 24.4), (28.7, 26.4)]), ("grey", [(13.7, 24.4), (13.7, 26.4)]), ("grey", [(15.9, 19.6), (10.0, 19.6)]),  # upper toilet shower, north-west corner
+    ("grey", [(28.7, 18.6), (28.7, 24.4), (28.7, 26.4)]), ("grey", [(13.7, 24.4), (13.7, 26.4)]), ("grey", [(15.9, 18.6), (10.0, 18.6)]),  # upper toilet shower, north-west corner
     ("grey", [(60.6, 25.4), (60.6, 26.4), (36.6, 26.4)]),  # terrace floor outlet to the north grey line  # the upstairs washer and laundry sink: their own grey downpipe down the south wall
     ("rain", [(10.0, 0.4), (68.5, 0.4), (68.5, 11.2), (82.0, 17.2), (147.5, 17.6), (150.0, 21.0)]),
     ("rain", [(10.0, 26.8), (74.5, 26.8), (74.5, 13.87)]),
