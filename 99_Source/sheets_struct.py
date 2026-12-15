@@ -6,9 +6,9 @@ GRID_X = [12, 20.5, 28, 34.5, 42, 49, 53, 61]
 GRID_Y = [3, 12.33, 15, 25]
 LABEL_AT = {  # column label offsets (dx, dy, anchor) where the default (up and right) would clash
     "C1": (0.7, 0.9, "l"), "C8": (-0.6, -0.5, "r"), "C9": (0.6, -0.8, "l"),
-    "C10": (0.75, -0.8, "l"), "C11": (-0.6, -0.1, "r"), "C12": (0.6, -0.55, "l"), "C13": (0.6, -0.45, "l"),
-    "C14": (0.6, 0, "l"), "C15": (0.7, -0.95, "l"), "C16": (0, -0.95, "c"), "C17": (0.7, -0.95, "l"),
-    "C18": (0.7, -0.95, "l"), "C19": (-0.7, -0.95, "r"), "C20": (-0.7, -0.95, "r"),
+    "C10": (0.75, -0.8, "l"), "C11": (-0.6, -0.1, "r"), "C12": (0.6, -0.55, "l"), "C13": (-0.6, 0.35, "r"),
+    "C14": (0.6, 0, "l"), "C15": (0.7, -0.95, "l"), "C16": (0.7, -0.95, "l"),
+    "C17": (0.7, -0.95, "l"), "C18": (-0.7, -0.95, "r"), "C19": (-0.7, -0.95, "r"),
 }
 
 
@@ -195,10 +195,10 @@ def sheet_structure(c):
         "on a sand / moorum cushion, or under-reamed piles, as the engineer decides; no footing left on black soil; plinth beams tie every column.",
         "<b>Theatre columns.</b> C5 at (42, 3) as the stage-1 note; C9 sits 0.3 ft east of (42, 12.33) to clear the stair-well jali W58. "
         "The theatre runs the full width to x 61 (the east balcony was dropped), so its east wall stands on columns C7 and C11 at the corners and on edge beam FB4 between them; C6 and C10 on the kitchen-dining wall break its long walls into 11 and 8 ft spans.",
-        "<b>Long spans.</b> North wall C18-C19, 14.5 ft (the windows W51, W55 and W47 leave no pier); x 28 line: no columns between its ends (four doors), its beams rest on short cross beams at y 11.5 and y 18 to the x 34.5 columns. "
+        "<b>Long spans.</b> North wall C17-C18, 14.5 ft (the windows W51, W55 and W47 leave no pier); x 28 line: one column (C13) between the master and den doors, the four doors leaving no other pier; cross beams at y 11.5 and y 18 tie it to the x 34.5 columns. The y 15 beam spans 16 ft from C12 to C13 and the north wall 16 ft from C15 to C16; the x 20.5 wall beam rests on both. "
         "Beams FB4 and FB11-FB13 carry the upstairs walls that have no wall below; the store wall (y 11.5) stands on the slab over the master bath wall.",
-        "<b>Terrace roof.</b> One steel post at its north-east corner, on column stub C20; the theatre corner column C11 carries its south-east corner "
-        "and the upstairs living's corner (C19) its north-west one, so the north edge beam spans 12 ft with no mid post. Kitchen front and verandah are single storey: the kitchen front has no columns, its 9 in load-bearing brick walls carry an RCC bond beam "
+        "<b>Terrace roof.</b> One steel post at its north-east corner, on column stub C19; the theatre corner column C11 carries its south-east corner "
+        "and the upstairs living's corner (C18) its north-west one, so the north edge beam spans 12 ft with no mid post. Kitchen front and verandah are single storey: the kitchen front has no columns, its 9 in load-bearing brick walls carry an RCC bond beam "
         "and the light lean-to roof; the verandah has its four timber pillars on the plinth beam.",
     ]
     s.bullets(notes, 20 * mm, 63 * mm, 200 * mm, 6.3)
