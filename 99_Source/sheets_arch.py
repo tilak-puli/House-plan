@@ -258,7 +258,7 @@ def sheet_working(c, num="A-104", title="Working plan, ground floor: clear sizes
     c.showPage()
 
 
-FLOOR_COLOURS = {"Red oxide / Kota stone": "#E8C9B8", "Matt vitrified 2x2": "#E5E1D6", "Anti-skid ceramic, waterproofed": "#CFE0EC", "Flamed granite": "#DCD2C4",
+FLOOR_COLOURS = {"Kota stone, honed and sealed (or Cuddapah / Tandur locally)": "#D5DAD2", "Rajasthan green marble, honed and sealed (or local green granite)": "#B9D3BE", "Anti-skid ceramic, waterproofed": "#CFE0EC", "Flamed granite": "#DCD2C4",
                  "Terracotta anti-skid tile, waterproofed": "#E9B98F"}
 FLOOR_GROUPS = [(k, colors.HexColor(v), [r for r, f in FLOOR_FINISH.items() if f == k]) for k, v in FLOOR_COLOURS.items()]
 
