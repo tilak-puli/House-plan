@@ -59,7 +59,7 @@ def sheet_basis(c):
               ["Poomukham roof eaves / ridge", fmt_lvl(gable_eave_z()) + " / " + fmt_lvl(gable_ridge_z())],
               ["Main roof eaves (tile edge)", fmt_lvl(eave_z())], ["Main ridge", fmt_lvl(ridge_z())]]
     h = s.table(levels, [50, 45], x2, top - 4 * mm, "Levels and heights")
-    walls = [["Type", "Build-up", "Where"]] + [[k, v[1], {"EXT": "Outer walls, kitchen north wall", "WET": "Walls with concealed plumbing", "INT": "Other inner walls"}[k]] for k, v in WALL_TYPES.items()]
+    walls = [["Type", "Build-up", "Where"]] + [[k, v[1], {"EXT": "Outer walls, the master / kitchen band wall", "WET": "Walls with concealed plumbing", "INT": "Other inner walls"}[k]] for k, v in WALL_TYPES.items()]
     s.table(walls, [12, 50, 33], x2, top - h - 16 * mm, "Wall types")
     gen = [
         "Dimensions are to wall centrelines unless marked 'clear'. Clear room sizes are on A-106 (ground) and A-107 (first floor).",
@@ -87,7 +87,8 @@ def sheet_phasing(c):
             if r[0] in PHASE2_ROOMS:
                 pl.rect(r[2], r[3], r[4], r[5], stroke=None, fill=pale)
         for (x1, x2, y1, y2), wt in wall_rects(with_type=True):
-            if (x1 < 34.6 < x2 and x2 - x1 < 1 and y2 < 11) or (x1 > 34.3 and x2 < 38.3 and y2 - y1 < 1 and abs((y1 + y2) / 2 - 12.33) < 0.1):  # stair walls (and the stair door's frame)
+            sx1, sx2 = STAIR["landing"][0], STAIR["landing"][1]
+            if ((x1 < sx1 + 0.1 < x2 or x1 < sx2 - 0.1 < x2) and x2 - x1 < 1 and y2 < 12.5) or (x1 > sx1 - 0.2 and x2 < sx2 + 0.5 and y2 - y1 < 1 and abs((y1 + y2) / 2 - 12.33) < 0.1):  # stair-well walls (and the stair door's frame)
                 pl.rect(x1, x2, y1, y2, stroke=None, fill=INK)
             elif wt == "EXT":
                 pl.rect(x1, x2, y1, y2, stroke=INK, fill=mid, lw=0.3)
@@ -97,8 +98,9 @@ def sheet_phasing(c):
         pl.floor_extras()
         pl.room_names(5.2, INK)
         pl.text("STAGE 3 FIT-OUT (shaded)", 24, 9.0, 5, "Helvetica-Bold", ACC)
-        pl.line(34.6, 12.45, 38.0, 12.45, lw=1.2, color=RED)
-        pl.text("TEAK JALI DOOR", 36.3, 13.0, 4.2, "Helvetica-Bold", RED)
+        d50 = next(d for d in DOORS if d[0] == "D50")
+        pl.line(d50[3], 12.45, d50[4], 12.45, lw=1.2, color=RED)
+        pl.text("TEAK JALI DOOR", (d50[3] + d50[4]) / 2, 13.0, 4.2, "Helvetica-Bold", RED)
         pl.north(218 * mm, 180 * mm)
     s.note("First floor through the stages: stair, frame, slab, roof and terrace in stage 1; outer walls (grey) in stage 2; inner walls and fit-out (green) in stage 3.", 20 * mm, 160 * mm, 7, GREY)
     def sw(fill, stroke=None, dash=None):
@@ -221,8 +223,8 @@ def sheet_furniture(c, num="A-103", title="Furniture layout, ground floor"):
     c.showPage()
 
 
-SECTIONS = {"A": ("X", 44.5, "Cross section through the dining nook, dining, living and the covered terrace above"),
-            "B": ("Y", 9.5, "Long section through the master suites and baths on both floors, the stair, the dining with the covered terrace above, and the kitchen")}
+SECTIONS = {"A": ("X", 44.5, "Cross section through the den, the living and the theatre and upstairs living above"),
+            "B": ("Y", 9.5, "Long section through the master suites, the baths, the wash bay, the den with the theatre above, and the stair")}
 
 
 def sheet_working(c, num="A-104", title="Working plan, ground floor: clear sizes and sections"):
@@ -280,7 +282,7 @@ def sheet_finishes(c, num="A-105", title="Floor finishes and levels, ground floo
         cx, cy = ROOM_LABEL_AT.get(rid, ((x1 + x2) / 2, (y1 + y2) / 2))
         pl.text(short_name(name), cx, cy + 0.8, 5.2, "Helvetica-Bold")
         pl.level(cx - 1.2, cy - 0.6, floor_level(rid), 5)
-    for rid, ang in (("R07", "1:60 to drain"), ("R08", "1:60 to drain"), ("R33", "1:60 to drain"), ("R39", "1:60 to drain"), ("R37", "1:80 to spout")):
+    for rid, ang in (("R07", "1:60 to drain"), ("R53", "1:60 to drain"), ("R33", "1:60 to drain"), ("R39", "1:60 to drain"), ("R37", "1:80 to spout")):
         if rid in ids:
             r = room_of(rid); pl.text("falls " + ang, (r[2] + r[3]) / 2, r[4] + 0.8, 4.4, color=BLUE)
     if FLOOR[0] == "G":
@@ -317,16 +319,16 @@ def sheet_roof(c):
     if ROOF["porch_gablet"] > 0:
         pl.line(gx2 - pd, ya + pd, gx2 - pd, yb - pd, lw=1.2, color=ACC)
         pl.text("GABLET (JALI)", gx2 - pd + 1.9, gc + 1.2, 4.4, color=ACC)
-    wx1, wx2, wa, wb = ROOF["wing"]
-    wc, vy = (wa + wb) / 2, wing_valley_y(wx1)
-    pl.poly([(wx1, wa), (wx2, wa), (wx2, wb), (wx1, vy)], lw=0.8, close=True, fill=colors.HexColor("#F6EFE6"))  # kitchen lean-to, running on under the poomukham roof to the valley
-    pl.line(wx2, wb, wx1, vy, lw=1.0, color=BLUE, dash=(3, 1.5))
-    pl.text("valley gutter", (wx1 + wx2) / 2 + 0.8, (wb + vy) / 2 + 0.2, 4.2, color=BLUE)
-    pl.line(wx1 + 1.5, wc - 1.2, wx2 - 1.5, wc - 1.2, lw=0.6)  # fall arrow
-    pl.line(wx2 - 1.5, wc - 1.2, wx2 - 2.2, wc - 0.8, lw=0.6); pl.line(wx2 - 1.5, wc - 1.2, wx2 - 2.2, wc - 1.6, lw=0.6)
-    pl.text(f"falls east, {ROOF.get('wing_pitch', ROOF['pitch'])} deg", (wx1 + wx2) / 2, wc - 2.0, 4.2)
-    for i, t_ in enumerate(("KITCHEN LEAN-TO", f"top {fmt_lvl(wing_ridge_z())}")):
-        pl.text(t_, (x2 + wx2) / 2 + 0.6, wc + 1.8 - i * 1.0, 5 if i < 1 else 4.4, "Helvetica-Bold" if i < 1 else "Helvetica")
+    for wx1, wx2, wa, wb in ([ROOF["wing"]] if ROOF.get("wing") else []):
+      wc, vy = (wa + wb) / 2, wing_valley_y(wx1)
+      pl.poly([(wx1, wa), (wx2, wa), (wx2, wb), (wx1, vy)], lw=0.8, close=True, fill=colors.HexColor("#F6EFE6"))  # kitchen lean-to, running on under the poomukham roof to the valley
+      pl.line(wx2, wb, wx1, vy, lw=1.0, color=BLUE, dash=(3, 1.5))
+      pl.text("valley gutter", (wx1 + wx2) / 2 + 0.8, (wb + vy) / 2 + 0.2, 4.2, color=BLUE)
+      pl.line(wx1 + 1.5, wc - 1.2, wx2 - 1.5, wc - 1.2, lw=0.6)  # fall arrow
+      pl.line(wx2 - 1.5, wc - 1.2, wx2 - 2.2, wc - 0.8, lw=0.6); pl.line(wx2 - 1.5, wc - 1.2, wx2 - 2.2, wc - 1.6, lw=0.6)
+      pl.text(f"falls east, {ROOF.get('wing_pitch', ROOF['pitch'])} deg", (wx1 + wx2) / 2, wc - 2.0, 4.2)
+      for i, t_ in enumerate(("KITCHEN LEAN-TO", f"top {fmt_lvl(wing_ridge_z())}")):
+          pl.text(t_, (x2 + wx2) / 2 + 0.6, wc + 1.8 - i * 1.0, 5 if i < 1 else 4.4, "Helvetica-Bold" if i < 1 else "Helvetica")
     for i, t_ in enumerate(("POOMUKHAM ROOF", "(HIP + GABLET)" if ROOF["porch_gablet"] > 0 else "(LOW HIP)", f"ridge {fmt_lvl(gable_ridge_z())}", f"eaves {fmt_lvl(gable_eave_z())}")):
         pl.text(t_, (x2 + gx2) / 2, (ya + yb) / 2 + 4.6 - i * 1.0, 5 if i < 2 else 4.4, "Helvetica-Bold" if i < 2 else "Helvetica")
     pl.rect(x1, x2, y1, y2, lw=0.9, fill=WHITE)
@@ -359,7 +361,7 @@ def sheet_roof(c):
     pl.hdim(x1, 12, 28.5, "1'-6\"", 4.6)
     tips = [
         "Every tile along eaves, verges, hips and ridges clipped or screwed; every third row elsewhere. Cyclone winds lift loose tiles first at the edges, and the main roof is now 20 ft up.",
-        "Main roof trusses bolted to the first-floor ring beam; poomukham and kitchen wing trusses to the ground-floor ring beam; purlins cleated, not just welded tacks.",
+        "Main roof trusses bolted to the first-floor ring beam; poomukham trusses to the ground-floor ring beam; purlins cleated, not just welded tacks.",
         "Where the poomukham roof meets the east wall of the two-storey block: GI / aluminium apron flashing chased into the wall, with a counter-flashing; the main roof's east eave overhangs it by 1'-6\". The valley between the gable and the kitchen wing gets an 18 in stainless-steel valley gutter (heavy gauge) with an overflow spout at its low end, draining east to its own downpipe; check and clear it from the covered terrace's east railing (its top end is just outside it) before each monsoon (neem and jasmine leaves).",
         "Main roof eaves 1'-6\" beyond the wall centreline, so on the north side, where the plot is only 27 ft wide, the eave and its gutter stay inside the boundary; the poomukham roof, kitchen wing and chaipu keep 2'-0\". Drip edges and gutters on every roof; downpipes into the sump filter, overflow to the road drain.",
         "Over the covered terrace the main roof sits on galvanised steel posts and steel trusses instead of walls; same tiles and fixings. No ridge ventilator: hot air under the roof escapes at the terrace's open sides. A sealed bulkhead (AAC or cement board, full height to the roof deck) separates the attic over the rooms from the open roof over the terrace, so cyclone wind blowing in at the terrace cannot pressurise the attic and lift the roof; hold-down straps at every truss over the terrace.",

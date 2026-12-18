@@ -99,7 +99,7 @@ def _posts(e, uf, posts):
 def _roof_long(e, u, face="N"):
     x1, x2, y1, y2 = ROOF["hip"]
     gx1, gx2, ya, yb = ROOF["gable"]
-    wx1, wx2, wa, wb = ROOF["wing"]
+    wx1, wx2, wa, wb = ROOF["wing"] or (0, 0, 0, 0)
     w = (y2 - y1) / 2
     ez, rz, gz, gr = eave_z(), ridge_z(), gable_eave_z(), gable_ridge_z()
 
@@ -112,6 +112,8 @@ def _roof_long(e, u, face="N"):
         e.line(u(gx1, 0), gz, u(gx2, 0), gz, lw=1.0, color=BROWN)
 
     def wing_side():  # kitchen lean-to, seen end on: the infill over the kitchen wall and the sloping verge
+        if not ROOF.get("wing"):
+            return
         wz, wr = wing_eave_z(), wing_ridge_z()
         top = F + H
         xw = wx1 + (wr - top) / wing_tan()  # where the roof underside meets the wall top
@@ -170,13 +172,14 @@ def _roof_end(e, u, east):
 
 
 def _front_gable(e, u):
-    wx1, wx2, wa, wb = ROOF["wing"]
-    wz, wr = wing_eave_z(), wing_ridge_z()
-    _poly(e, [(u(0, wa), wz), (u(0, wb), wz), (u(0, wing_valley_y(wx1)), wr), (u(0, wa), wr)], TILE, lw=0.6)  # kitchen lean-to, seen from the road: its slope rising to the house
-    for k in range(1, 5):
-        zz = wz + k * (wr - wz) / 5
-        e.line(u(0, wa), zz, u(0, wb + (wing_valley_y(wx1) - wb) * k / 5), zz, lw=0.25, color=BROWN)
-    e.line(u(0, wa), wz, u(0, wb), wz, lw=1.0, color=BROWN)
+    if ROOF.get("wing"):
+        wx1, wx2, wa, wb = ROOF["wing"]
+        wz, wr = wing_eave_z(), wing_ridge_z()
+        _poly(e, [(u(0, wa), wz), (u(0, wb), wz), (u(0, wing_valley_y(wx1)), wr), (u(0, wa), wr)], TILE, lw=0.6)  # kitchen lean-to, seen from the road: its slope rising to the house
+        for k in range(1, 5):
+            zz = wz + k * (wr - wz) / 5
+            e.line(u(0, wa), zz, u(0, wb + (wing_valley_y(wx1) - wb) * k / 5), zz, lw=0.25, color=BROWN)
+        e.line(u(0, wa), wz, u(0, wb), wz, lw=1.0, color=BROWN)
     gx1, gx2, ya, yb = ROOF["gable"]
     gz, gr = gable_eave_z(), gable_ridge_z()
     yc, pd = (ya + yb) / 2, porch_gablet_d()
@@ -226,15 +229,18 @@ def elevation(e, face):
     axis, c0 = f["line"]
     if face in ("S", "N"):
         _ground(e, u(8, 0) if face == "S" else u(77, 0), u(77, 0) if face == "S" else u(8, 0))
-        lo, hi = sorted((u(12 - 0.375, 0), u(67 + 0.375, 0)))
+        xe = 67 if ROOF.get("wing") else (61 if face == "S" else 63)  # east end of the plinth seen on this face
+        lo, hi = sorted((u(12 - 0.375, 0), u(xe + 0.375, 0)))
         e.rect(lo, hi, 0, F, lw=0.6, fill=PLINTH)
         g = _wall_span("G", axis, c0); up = _wall_span("F1", axis, c0)
         ga, gb = sorted((u(g[0] - 0.375, 0), u(g[1] + 0.375, 0)))
         e.rect(ga, gb, F, F + H, lw=0.6, fill=WALLC)
-        if face == "S":  # exposed brick kitchen front, wrapped round the corner
+        if face == "S" and ROOF.get("wing"):  # exposed brick kitchen front, wrapped round the corner
             e.rect(*sorted((u(61, 0), u(67.375, 0))), F, F + H, lw=0.6, fill=LAT)
+        if face == "S" and not ROOF.get("wing"):  # the living's 2 ft front strip, set back behind the stair's corner
+            e.rect(*sorted((u(61.375, 0), u(63.375, 0))), F, F + H, lw=0.3, fill=BACKC)
         if face == "N":  # verandah and kitchen front, set back
-            a, b = sorted((u(61, 0), u(67.375, 0)))
+            a, b = sorted((u(61, 0), u(67.375 if ROOF.get("wing") else 63.375, 0)))
             e.rect(a, b, F, F + H, lw=0.3, fill=BACKC)
             for px, py in PILLARS:
                 if py > 24:
@@ -257,7 +263,7 @@ def elevation(e, face):
         _openings_on(face, u, True)
         _roof_long(e, u, face)
         _levels(e, min(u(10, 0), u(71, 0)) - 1.0)
-        e.hdim(lo, hi, -2.4, f"{fmt_ft(67 - 12 + 0.75)} incl. walls", 5)
+        e.hdim(lo, hi, -2.4, f"{fmt_ft(xe - 12 + 0.75)} incl. walls", 5)
     else:
         east = face == "E"
         _ground(e, u(0, -1) if east else u(0, 28), u(0, 28) if east else u(0, -1))
@@ -281,15 +287,15 @@ def elevation(e, face):
                         _window(e, *sorted((u(0, w[3]), u(0, w[4]))), w, U, True)
             _posts(e, lambda x, y: u(0, y), [p for p in TERRACE_POSTS if p[0] > 60])
             a, b = sorted((u(0, 3 - 0.375), u(0, 12.5)))
-            e.rect(a, b, F, F + H, lw=0.6, fill=LAT)
+            e.rect(a, b, F, F + H, lw=0.6, fill=LAT if ROOF.get("wing") else WALLC)  # the kitchen front (brick), or now the stair's east wall
             a, b = sorted((u(0, 12.5), u(0, 25.375)))
             e.rect(a, b, F, F + H, lw=0.3, fill=BACKC)
             for d in DOORS:
                 if d[0] == "D01":
                     e.rect(u(0, d[3]), u(0, d[4]), F, F + 7, lw=0.5, fill=TEAK); e.text("D01", u(0, (d[3] + d[4]) / 2), F + 7.7, 4.2, color=ACC)
             for w in WINDOWS:
-                if w[0] in ("W08", "W17", "W46"):
-                    _window(e, *sorted((u(0, w[3]), u(0, w[4]))), w, F, shade=w[0] == "W08")
+                if w[0] in ("W08", "W10", "W17", "W46"):
+                    _window(e, *sorted((u(0, w[3]), u(0, w[4]))), w, F, shade=w[0] in ("W08", "W10"))
             for fid in ("F69",):
                 ar = next(x for x in FURNITURE if x[0] == fid)
                 e.rect(u(0, ar[5]), u(0, ar[6]), LEVELS["poomukham"], LEVELS["poomukham"] + 1.5, lw=0.4, fill=PLINTH)
@@ -333,7 +339,7 @@ def sheet_elev_long(c):
         e = Elev(s, 100, 22 * mm, (166 - i * 128) * mm)
         elevation(e, face)
         s.note(FACES[face]["title"].upper(), 22 * mm, (166 - i * 128 + 106) * mm, 9, INK, "Helvetica-Bold")
-    s.note("Two-tier roof: the main hipped roof over the two-storey block (on steel posts over the covered terrace), the low hipped poomukham roof over the 8 ft verandah (and the living's 2 ft front strip), with a jali gablet centred on the main door and a lower hipped wing over the kitchen front. Brown line = fascia with gutter.", 22 * mm, 20 * mm, 7, GREY)
+    s.note("Two-tier roof: the main hipped roof over the two-storey block (on steel posts over the covered terrace), the low hipped poomukham roof over the 8 ft verandah (and the living's 2 ft front strip), with a jali gablet centred on the main door. Brown line = fascia with gutter.", 22 * mm, 20 * mm, 7, GREY)
     c.showPage()
 
 
@@ -343,7 +349,7 @@ def sheet_elev_short(c):
         e = Elev(s, 100, (60 + i * 140) * mm, 112 * mm)
         elevation(e, face)
         s.note(FACES[face]["title"].upper(), (40 + i * 140) * mm, 225 * mm, 9, INK, "Helvetica-Bold")
-    tips = ["Plain low hipped poomukham roof over the 8 ft deep verandah; a single-slope tile roof over the kitchen front, falling to the road. Upstairs, 6 ft back behind them: the theatre + work room (south, walled, the full width to the road side, with a 5 ft east window over the kitchen roof) and the covered terrace (north-east), with the upstairs living behind it, open to the road behind a railing with a jali parapet on the north side.",
+    tips = ["Plain low hipped poomukham roof over the 8 ft deep verandah. South of it the stair's east wall rises two storeys, 2 ft behind the living front, with a jali window beside the first flight and a 5 ft jali window high in the stair well. The covered terrace (north-east) is open to the road behind a railing, with a jali parapet on the north side and the upstairs living behind it.",
             "Plinth face clad 2 ft in rough stone: the splash zone stays clean and does not erode.",
             "West wall: the first floor has only small high windows on the west (afternoon sun). The creeper pergola shades the ground floor.",
             "Entrance: 3 even risers of 7-1/3 in, 12 in treads, flamed granite with a nosing, handrails both sides; foot-wash tap beside the steps."]
@@ -475,7 +481,7 @@ def section(e, name):
 
 SECTION_NOTES = [
     "Clay tiles on battens, membrane, 50 mm insulation, cement-fibre deck on purlins (attic over the first-floor rooms ventilated at ridge and soffit).",
-    "Main roof trusses bolted to the first-floor ring beam; poomukham and kitchen wing trusses to the ground-floor ring beam (cyclone uplift).",
+    "Main roof trusses bolted to the first-floor ring beam; poomukham trusses to the ground-floor ring beam (cyclone uplift).",
     "First-floor RCC slab over the whole two-storey block; over the front half it is the covered terrace, waterproofed, under the main roof on galvanised steel posts and steel trusses.",
     "RCC lintel band at door-head level on both floors (seismic zone III). AAC walls in an RCC frame; mesh over every block-to-concrete joint.",
     "Ground-floor rooms have a plastered slab soffit at about 9'-5\" (blue); first-floor rooms have insulated false ceilings; the stair and terrace are open to the roof.",

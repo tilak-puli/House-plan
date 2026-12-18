@@ -2,7 +2,7 @@
 
 Branch `feature/duplex`. A trial to see how much plot length a two-level house actually needs. Main keeps the single-storey design for comparison.
 
-Current version, 2 Nov 2026: a clean redesign on the same wall grid, master downstairs (full depth of the west bay), two bedrooms up, after these reviews:
+Current version, 18 Dec 2026: the north band ground floor (option A, see "Ground floor"). The previous plan, with the kitchen in the south-east, is kept at git tag `duplex-se-kitchen-2026-12-18`. Before that, 2 Nov 2026: a clean redesign on the same wall grid, master downstairs (full depth of the west bay), two bedrooms up, after these reviews:
 - Double height dropped; a covered terrace was added over the front half.
 - The outdoor lounge was dropped; the first floor became Bedroom 2 and a study.
 - The space under the stair was opened to the lobby.
@@ -32,7 +32,7 @@ Current version, 2 Nov 2026: a clean redesign on the same wall grid, master down
 | House | 55 × 22 ft (x 12–67, y 3–25) |
 | Front land (east) | 109 ft to the road: forecourt, car porch, drive, permaculture food garden, workshop |
 | Back garden (west) | 6 ft (was 8 ft; the house grew 2 ft west for the master wardrobe): herb beds, the den's teak engawa deck under the pergola, the laundry platform at its north end (washer, tap and washing stone, on one level from the den) and a pulley clothes line along the pergola, worked from the platform |
-| Wash deck (south walkway) | 53–59.6 × 0.2–2.6: flamed granite 6 in below the kitchen, outside the garden door D57, under the chaipu; a low tap with a hand shower, a stool, a grab bar and a stone dado to wash heavy vessels sitting down; 2 steps with a handrail at each end; drains through the grease trap to the banana circle |
+| Wash deck (back garden, 18 Dec 2026) | 9–11.6 × 15–22: flamed granite 6 in below the kitchen, outside the kitchen back door D57 on the west wall, under the chaipu; a low tap with a hand shower, a stool and a grab bar; the grease trap beside it and the LPG cage in the north-west corner |
 | Side walkways | 3 ft south; 2'-3" to 4'-2" north (the boundary slants) |
 | Ground floor | 1,166 sq ft |
 | First floor, enclosed | about 765 sq ft (Bedroom 2 with walk-in and bath, store, toilet, lobby, living, theatre) plus the stair |
@@ -82,6 +82,46 @@ Current version, 2 Nov 2026: a clean redesign on the same wall grid, master down
 | Depth split (house width is fixed at 22 ft) | Ground master (north) 11'-6" deep, about 13'-4" × 10'-11"; second bedroom (south) 10'-6" deep, about 13'-4" × 9'-11" |
 
 ## Ground floor
+
+**North band (18 Dec 2026, owner, option A).** Living, dining and kitchen become one band along the north side, with the kitchen in the north-west. Master, baths, den and stair form the south band, with the stair in the south-east rising clockwise.
+- **Kitchen** (north-west, vastu's accepted second choice): the hob is on the east run in the kitchen's own south-east corner, so the cook faces east. The sink is under the north window. A back door on the west wall leads to the wash deck and laundry in the back garden. The west wall has no counter: the tall wooden cupboard stands at its south end and the back door at its north end, with the window between; the washer sits outside at the south end of the wash deck. The kitchen door from the dining has a closer.
+- **A common toilet and a den shower** replace the guest bath and the powder room: the toilet (WC only) is entered from the wash bay off the dining and living, the shower only from the den. Both sit back to back with the master bath on one wet wall (x 35.5).
+- **Removed:** the kitchen front room (x 61-67) and its lean-to roof. The stair's east wall now stands 2 ft behind the living front.
+- **LPG cage:** in the back garden's north-west corner. Cylinders are wheeled along the 3 ft south walkway.
+- **Master:** 18 x 12'-4" (2 ft wider since 18 Dec 2026, option A+, with the kitchen 18 x 9'-8"). Its 3 ft door D04 is on its east wall, straight off the dining alcove; the master entry was removed (18 Dec 2026, owner) and its space joined the alcove.
+- **Upstairs (provisional):** the stair arrives on the covered terrace's south strip, and the theatre (x 34.5-53) fills the old stair well. Bath 2 now sits over the kitchen and must move in the upstairs re-plan, along with a chimney shaft from the kitchen's south-east corner.
+- The notes below this one, and the room table after the sketch, describe the plan before 18 Dec 2026; sheets A-102 to A-107 and the schedules show the current plan.
+
+```
+x: 12                30      35.5  41         53       61 63      71
+   ┌─────────────────┬──────────────────────────┬───────────┬────┐ y 25
+   │ KITCHEN 18 x 9'8│ DINING 11 ft             │  LIVING   │Pooj│
+   │ sink N, hob E   │ fridge  (table 6 x 3)    │           ├────┤ POOM-
+ D57 back door ◄     │                          │           │Gen-│ UKHAM ◄ main door
+   │ cupboard SW     │                          │           │kan │
+   ├─────────────────┤  dining alcove (open)    │   sofa    ├────┤ y 15.35 / 12.33
+   │ MASTER BEDROOM  D04 ◄     ┌─wash bay─┬────┴──────┬─────┘foot│
+   │ 18 x 12'4"      ├──────┤ toilet    │ DEN       │ STAIR    │
+   │ (bed head south)│M.bath├──────────D61 12 x 9'4" │ clockwise│
+   │                 │5'6"  │ den shower│           │          │
+   └─────────────────┴──────┴───────────┴───────────┴──────────┘ y 3
+```
+
+| Room | Extent (x × y) | Size | Notes |
+|---|---|---|---|
+| Kitchen | 12–30 × 15.35–25 | 18 × 9'-8" | north-west; sink under the north window W04, hob on the east run (cook faces east), pantry and a 4'-6" base counter on the south wall (the fridge stands outside the kitchen door in the dining); west wall: no counter, the tall wooden cupboard at its south end, window W07, the back door D57 at its north end |
+| Dining | 30–41 × 15.35–25 | 11 × 9'-8" | open on the east to the living and on the south to the alcove (the 41 line is only a label line); north light from W61 and W63; 6 × 3 table, six chairs; kitchen door off its west wall, the fridge just south of it |
+| Dining alcove | 30–41 × 11.5–15.35 | 11 × 3'-10" | open to the dining; the master door on its west side, the wash bay, toilet and the art piece off it |
+| Living | 41–63 × 12.33–25 (less the genkan, pooja, stair foot) | 22 × 12'-8" | TV on the north wall, sofa facing it; the stair foot opens off its south-east |
+| Pooja / genkan | 59–63 × 21–25 / 15.5–21 | 4 × 4 / 4 × 5'-6" | as before |
+| Stair foot | 57.5–63 × 12.33–15.5 | | first step beside the genkan |
+| Master bedroom | 12–30 × 3–15.35 | 18 × 12'-4" | 2 ft wider (A+, 18 Dec 2026); door D04 on its east wall, straight off the dining alcove (no entry passage) |
+| Master bath | 30–35.5 × 3–11.5 | 5'-6" × 8'-6" | 1 ft narrower; still in the south-south-west (a south-west-corner bath was rejected for vastu); walk-in shower across the south end, WC and basin on the east wet wall |
+| Common toilet | 35.5–41 × 6.5–10 | 5'-6" × 3'-6" | WC only, entered from the wash bay off the dining and living; back to back with the master WC |
+| Den shower | 35.5–41 × 3–6.5 | 5'-6" × 3'-6" | shower only, entered from the den (D61), so the den has a private shower; fold-down seat, frosted south window |
+| Wash bay | 35.5–41 × 10–11.5 | 5'-6" × 1'-6" | basin on the toilet's outer wall, facing the alcove; the toilet door |
+| Guest room / den | 41–53 × 3–12.33 | 12 × 9'-4" | daybed, TV, wardrobe; window W12 south |
+| Stair | 53–61 × 3–12.33 | 8 × 9'-4" | dog-leg, 8 + 8 risers, rising clockwise: the first flight goes south from the stair foot along x 57.5–61, a right turn on the half landing against the south wall, the second flight north along x 53–57; cupboard (DB, inverter) under the upper flight, a store under the landing |
 
 **Water counter slimmer, table north (15 Dec 2026).** The dining's water and crockery counter is a freestanding unit 1'-3" deep with glass doors below, against the full south wall (no recess); the table and chairs move 6 in north. The RO purifier hangs on the solid pier east of the window, its tap over the counter.
 
@@ -170,7 +210,7 @@ x: 14            28       34.5    42                 53  57   61      67
 
 - Stair: handrails on both sides of both flights, continuous round the landing; contrasting anti-slip nosings; 16 risers of 7.5 in (the NBC limit, built no steeper); a teak jali window over the half landing (glazed shutters behind, the jali its own guard), the landing kept its full 3'-6" clear.
 - Ground FFL +2 ft above ground. Floor-to-floor height 10 ft, so the first floor is at +12 ft above ground.
-- **Stair:** dog-leg, 3'-6" flights, 16 risers of 7.5 in, 10 in treads, 8 + 8 risers with a 3'-6" half landing against the south wall (7'-6" x 9'-4" overall, x 34.5–42 × 3–12.33), rising clockwise (up the east flight going south, right turn, up the west flight going north); a 7'-6" × 3'-8" stair hall in front of it. A clerestory W33 on the south wall over the stair well, under the main roof's 2 ft eave, opens as the hot-air outlet.
+- **Stair (18 Dec 2026):** dog-leg, 3'-6" flights, 16 risers of 7.5 in, 10 in treads, 8 + 8 risers, 8 × 9'-4" overall at x 53–61 × 3–12.33 in the south-east, rising clockwise: south from the stair foot beside the genkan, a right turn on the half landing against the south wall, north up the west flight, arriving on the covered terrace's south strip (provisional).
 - **Terrace:** waterproofed slab falling 1:80 to a drain at its east edge (the theatre covers the south half, the living the west). Steel posts stand on RCC stubs 6 in above the tiles.
 
 ## Roof

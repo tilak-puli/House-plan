@@ -129,11 +129,11 @@ def sheet_plumbing(c):
         "Sump pump fills a 1,000 L loft tank over the upstairs lobby; pressure pump for the showers; isolation valve for each bathroom and the kitchen, outside the room.",
         "Supply pipes run in wall chases or behind one service panel (no exposed pipes on the facades), never under the floor slab.",
         "Soil and grey water kept separate; inspection chamber at every bend and junction; 1:40 falls on 110 mm, 1:30 on 75 mm.",
-        "Grease trap before the kitchen line joins anything; vent pipe from each WC stack above the eaves.",
+        "Grease trap in the back garden beside the wash deck, then the kitchen line on its own to the banana circle; vent pipe from each WC stack above the eaves.",
         "Septic tank (sealed) in the front land between the forecourt and the car porch, behind a hedge, emptied by tanker from the porch; a lined soak pit on the south side about 23 ft from the house and 60 ft from the borewell (see A-101).",
         "Upper WC stack runs down inside the 7 in wet wall between the common bath and the store, with a vent pipe above the main roof eaves.",
         "Rain from both gutters to the sump through a first-flush filter; overflow to the road drain.",
-        "The upstairs washer and laundry sink (south-east corner of the covered terrace) drain through their own grey pipe, dropping in a boxed shaft beside column C11 and under the kitchen floor to the south grey line: never into a terrace or rain drain, which feed the sump.",
+        "The upstairs washer and laundry sink (south-east corner of the covered terrace) drain through their own grey pipe, dropping down the outside of the stair's east wall and along the plinth to the south grey line: never into a terrace or rain drain, which feed the sump.",
         "Test the bore / supply water: RO for drinking, softener for bathrooms if hardness is high; matt or PVD fittings.",
     ]
     s.bullets(tips, 205 * mm, 74 * mm, 125 * mm, 6.4, title="Plumbing notes")

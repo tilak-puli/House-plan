@@ -121,30 +121,30 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Put cabinets on 4 in legs or a granite plinth.  
    *Shown on: A-502/6*
 35. **Avoid:** Gas cylinder in a closed cabinet under the hob.  
-   **Do:** Keep the cylinders in a louvred, shaded, locked cage outside the kitchen's east wall, with a fixed copper line through the wall and an isolation valve at the counter.  
+   **Do:** Keep the cylinders in a louvred, shaded, locked cage in the back garden's north-west corner (the cylinders wheeled along the 3 ft south walkway), with a fixed copper line along the outside of the north wall and an isolation valve at the counter.  
    *Shown on: A-104*
 36. **Avoid:** Kitchen drain without a grease trap: chokes within a year.  
    **Do:** Put a grease trap outside, before any junction.  
    *Shown on: P-101*
 37. **Avoid:** Fridge beside the hob or in direct sun.  
-   **Do:** Fridge on the kitchen's north wall, clear of the entry door and away from the hob.  
+   **Do:** Fridge just outside the kitchen door on the dining's west wall, away from the hob and in reach from the table; the pantry on the kitchen's south wall.  
    *Shown on: A-104*
 
 ## Wash deck, laundry and kitchen entry
 38. **Avoid:** Serving from a closed kitchen through a single door: every dish crosses the doorway.  
-   **Do:** The kitchen opens to the dining over a granite serving hatch with glazed sliding shutters, and is entered by a 2'-6" glazed sliding door from the living; a garden door on the kitchen's south wall opens onto the wash deck.  
+   **Do:** The kitchen opens off the dining by a 2'-9" door with a closer, a few steps from the table; a back door on the kitchen's west wall opens onto the wash deck.  
    *Shown on: A-102*
 39. **Avoid:** Heavy vessels washed bent over a standing sink, or carried through the house.  
-   **Do:** A granite wash deck one 6 in step outside the kitchen door, under the eave: a low tap, a stool and a grab bar to wash sitting down; a lockable steel door with a grille.  
+   **Do:** A granite wash deck one 6 in step outside the kitchen back door, in the back garden under the chaipu: a low tap, a stool and a grab bar to wash sitting down; a lockable steel door with a grille.  
    *Shown on: A-102, A-108*
 40. **Avoid:** Washing machine with no tap, drain or socket at the right height.  
-   **Do:** The ground-floor washer sits on a raised platform off the den's engawa, on one level from the house: a tap, a gully and a weatherproof RCD socket.  
+   **Do:** The ground-floor washer sits at the south end of the wash deck outside the kitchen, one level with the engawa and the laundry platform: a tap, a gully and a weatherproof RCD socket.  
    *Shown on: P-101, E-103*
 41. **Avoid:** No place for provisions, so they end up on the floor.  
-   **Do:** Provisions go in the under-stair cupboard and a loft over the kitchen counters; the old store became a dining nook with a south window, because a dark dining was the bigger problem.  
+   **Do:** Provisions go in the tall pantry on the kitchen's south wall, the store under the stair landing and a loft over the kitchen counters.  
    *Shown on: A-104*
 42. **Avoid:** Inverter batteries in a bedroom or a closed cupboard.  
-   **Do:** LiFePO4 inverter in a ventilated steel cabinet in the dining's west wall, out of the stair, away from water and bedrooms.  
+   **Do:** LiFePO4 inverter in the ventilated cupboard under the stair, beside the DB, away from water and bedrooms.  
    *Shown on: E-103*
 
 ## Pooja
@@ -152,7 +152,7 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Fit a heat-proof granite or brass back panel behind the diya and a small high vent; use a washable ceiling finish.  
    *Shown on: A-108*
 44. **Avoid:** Pooja sharing a wall with a toilet.  
-   **Do:** Here the pooja sits in the living's south-east corner, back to back with the kitchen (no toilet on any side), opening west into the living with doors that open inward.  
+   **Do:** Here the pooja sits in the living's north-east corner (no toilet on any side), opening west into the living with doors that open inward.  
    *Shown on: A-102*
 45. **Avoid:** Polished marble floor that becomes slippery with oil.  
    **Do:** Use honed (matt) marble or teak.  
@@ -334,5 +334,5 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
 | Plinth | Anti-termite treatment (certificate), fill compaction, DPC laid and cured | Supervisor |
 | Before plaster | Conduits, pipes, AC sleeves, mesh over AAC joints; photos with a tape measure in view | Owner, supervisor |
 | Wet rooms | Waterproofing coats, upturns, 48 h flood test passed before any tile is laid | Owner, plumber |
-| Roof | Truss holding-down bolts, membrane and insulation, edge tiles clipped, flashing where the front gable and the kitchen wing meet the two-storey wall, valley gutter between them | Engineer, owner |
+| Roof | Truss holding-down bolts, membrane and insulation, edge tiles clipped, flashing where the front gable meets the two-storey wall | Engineer, owner |
 | Before handover | Water test on every floor slope and sill, plumbing pressure test, electrical insulation and earth test | Owner, MEP |

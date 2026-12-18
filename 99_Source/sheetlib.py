@@ -303,6 +303,8 @@ class Plan:
             for x, y in TERRACE_POSTS:
                 self.rect(x - 0.17, x + 0.17, y - 0.17, y + 0.17, stroke=INK, fill=INK, lw=0.3)
             for key, label in (("gable", "POOMUKHAM ROOF BELOW"), ("wing", "KITCHEN ROOF BELOW")):
+                if not ROOF.get(key):
+                    continue
                 gx1, gx2, ya, yb = ROOF[key]
                 self.rect(61.4, gx2, ya, yb, stroke=GREY, lw=0.4, dash=(3, 2))
                 self.text(label, (61.4 + gx2) / 2, (ya + yb) / 2, 4.6, color=GREY)

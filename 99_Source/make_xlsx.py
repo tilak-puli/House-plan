@@ -70,9 +70,10 @@ def make(path):
 
     ws = sheet(wb, "Rooms", ["ID", "Room", "Zone", "E-W (ft)", "N-S (ft)", "Area (sq ft)", "Area (sq m)", "Clear E-W (ft)", "Clear N-S (ft)", "Clear area (sq ft)", "Floor level", "Ceiling", "Notes"],
                [7, 24, 14, 9, 9, 11, 11, 10, 10, 11, 11, 16, 34])
-    notes = {"R10": "Open to the living; daylight from the alcove window and its own south window", "R16": "Slab above is the covered terrace", "R17": "Open verandah", "R37": "Under the main roof on steel posts; jali parapets north and south, railing on the road side",
-             "R06": "Dog-leg stair in the middle of the south side, rising clockwise, jali to the dining", "R01": "Master suite: entered from the hall, its bath beside it", "R42": "Parents' sitting room / guest room with its own bath (shut the connecting door)",
-             "R31": "Door from the lobby; hotel-style suite: the walk-in off the bedroom, the bath through the walk-in", "R33": "Over the den; reached through the walk-in", "R40": "On the south stack, under Bedroom 2's bath", "R18": "One step below the living, shoes off"}
+    notes = {"R10": "Middle of the north band, open to the living; north light from two windows; the master and kitchen doors off its west half", "R16": "Slab above is the covered terrace", "R17": "Open verandah, its south side open to the kitchen garden", "R37": "Under the main roof on steel posts; jali parapets north and south, railing on the road side",
+             "R06": "Dog-leg stair in the south-east, rising clockwise from the stair foot beside the genkan", "R01": "Master suite: its door opens straight off the dining alcove, its bath beside it", "R42": "Parents' sitting room / guest room; the common bath is next door through the wash bay",
+             "R15": "North-west (vastu's second choice); hob in its own south-east corner, the cook facing east; back door to the wash deck and laundry", "R07": "WC only, entered from the wash bay off the dining and living; back to back with the master WC", "R53": "Shower only, entered from the den, so the den has a private shower; back to back with the master shower", "R51": "Hand-wash basin niche open to the dining alcove; the toilet's door",
+             "R31": "Door from the lobby; hotel-style suite: the walk-in off the bedroom, the bath through the walk-in", "R33": "Over the kitchen now: to move when the upstairs is re-planned", "R40": "On the south stack, under Bedroom 2's bath", "R18": "One step below the living, shoes off", "R49": "Provisional: the stair arrives here, under the roof, screened from the road by a full-height jali"}
     upper = {r[0] for r in ROOMS_F1}
     for i, r in enumerate(both("ROOMS"), start=2):
         L, W = room_dims(r)

@@ -81,7 +81,7 @@ BEAM_TAG_AT = {  # where a beam's tag would land on a column or another tag
     "FB8": (39, 12.33), "FB9": (57.5, 12.33), "FB11": (49, 17), "FB12": (24.5, 15), "FB13": (20.5, 20), "FB14": (31.25, 18),
     "RB1": (47.5, 3), "RB2": (45.5, 25), "RB3": (12, 20), "RB4": (28, 17.5), "RB5": (34.5, 7.5), "RB6": (34.5, 22), "RB7": (42, 6),
     "RB8": (39, 12.33), "RB9": (61, 6), "RB10": (49, 17), "RB11": (24.5, 15), "RB12": (20.5, 20), "RB13": (31.25, 11.5), "RB14": (31.25, 18),
-    "RB15": (64, 3), "RB16": (67, 7.5), "RB17": (64, 12.5),
+    
 }
 
 
@@ -93,7 +93,7 @@ def sheet_structure(c):
     with on_floor("F1"):
         for x1, x2, y1, y2 in SLAB_F1:
             pf.rect(x1, x2, y1, y2, stroke=None, fill=colors.HexColor("#F4F4F4"))
-        sx1, sx2, sy1, sy2 = 34.5, 42, 3, 12.33
+        sx1, sx2, sy1, sy2 = STAIR["landing"][0], STAIR["landing"][1], STAIR["landing"][2], STAIR["flight1"][3]
         pf.rect(sx1, sx2, sy1, sy2, stroke=None, fill=WHITE)
         pf.void(sx1, sx2, sy1, sy2)
         pf.text("STAIR WELL", (sx1 + sx2) / 2, 5.0, 4.4, "Helvetica-Bold", GREY)
@@ -112,9 +112,7 @@ def sheet_structure(c):
         for x, y in TERRACE_POSTS:
             _post(pf, x, y)
         pf.text("COVERED TERRACE", 55.5, 19.5, 4.6, "Helvetica-Bold", GREY)
-        pf.text("THEATRE", 48.5, 8.0, 4.6, "Helvetica-Bold", GREY)
-        pf.text("KITCHEN FRONT", 64.0, 8.6, 4.0, color=GREY)
-        pf.text("ROOF BELOW", 64.0, 7.8, 4.0, color=GREY)
+        pf.text("THEATRE", 43.5, 8.0, 4.6, "Helvetica-Bold", GREY)
     s.note("FIRST FLOOR: columns, roof ring beams (dashed red) at " + fmt_lvl(floor_base("F1") + LEVELS["upper_wall_top"])
            + ", steel posts for the terrace roof", 30 * mm, 176 * mm, 8, INK, "Helvetica-Bold")
 
@@ -132,12 +130,12 @@ def sheet_structure(c):
         pg.text("TIMBER PILLARS", 70.4, 11.4, 4.4, color=BROWN)
         pg.text("ON PLINTH BEAM", 70.4, 10.5, 4.4, color=BROWN)
         pg.text("VERANDAH", 66.0, 19.5, 4.6, "Helvetica-Bold", GREY)
-        pg.text("KITCHEN", 63.8, 7.5, 4.6, "Helvetica-Bold", GREY)
+        pg.text("KITCHEN", 20.0, 20.5, 4.6, "Helvetica-Bold", GREY)
         pg.text("LIVING", 52.0, 19.5, 4.6, "Helvetica-Bold", GREY)
-        pg.text("DINING", 47.5, 8.0, 4.6, "Helvetica-Bold", GREY)
-        pg.text("STAIR", 38.25, 8.0, 4.6, "Helvetica-Bold", GREY)
+        pg.text("DINING", 38.0, 20.5, 4.6, "Helvetica-Bold", GREY)
+        pg.text("STAIR", 57.0, 4.6, 4.6, "Helvetica-Bold", GREY)
+        pg.text("DEN", 47.0, 8.0, 4.6, "Helvetica-Bold", GREY)
         pg.text("MASTER", 20.5, 9.0, 4.6, "Helvetica-Bold", GREY)
-        pg.text("DEN", 17.0, 21.0, 4.6, "Helvetica-Bold", GREY)
     for a, b in zip(GRID_X, GRID_X[1:]):
         pg.hdim(a, b, -0.4, size=4.6)
     s.note("GROUND FLOOR: columns, first-floor beams above (dashed blue) at " + fmt_lvl(floor_base("F1")) + ", cast with the slab",
@@ -193,13 +191,13 @@ def sheet_structure(c):
         "The structural engineer analyses the frame and sizes and details every member (IS 456, IS 1893 zone III, IS 13920 ductile detailing).",
         "<b>Footings follow the soil test.</b> Black cotton soil is likely: isolated footings taken below the active zone (often 1.5-2.5 m) "
         "on a sand / moorum cushion, or under-reamed piles, as the engineer decides; no footing left on black soil; plinth beams tie every column.",
-        "<b>Theatre columns.</b> C5 at (42, 3) as the stage-1 note; C9 sits 0.3 ft east of (42, 12.33) to clear the stair-well jali W58. "
-        "The theatre runs the full width to x 61 (the east balcony was dropped), so its east wall stands on columns C7 and C11 at the corners and on edge beam FB4 between them; C6 and C10 on the kitchen-dining wall break its long walls into 11 and 8 ft spans.",
-        "<b>Long spans.</b> North wall C17-C18, 14.5 ft (the windows W51, W55 and W47 leave no pier); x 28 line: one column (C13) at the master / den wall, in solid wall; cross beams at y 11.5 and y 18 tie it to the x 34.5 columns. The y 15 beam spans 16 ft from C12 to C13 and the north wall 16 ft from C15 to C16; the x 20.5 wall beam rests on both. "
+        "<b>Stair well (south-east, 18 Dec 2026).</b> The stair sits in the 8 ft bay between C6, C7, C10 and C11; FB9 and FB16 edge the well, FB4 runs on its east wall. "
+        "The old well (x 34.5-42) is floored: the theatre runs from x 34.5 to x 53 on FB6, FB8 and FB16, with C5-C9 (beam FB7) across its middle. No column stands in the dining or the dining alcove: C14 was dropped when the master entry went, and FB6 spans 13.4 ft from C8 to C17; C13 sits in the band wall just west of x 28, clear of the master door.",
+        "<b>Long spans.</b> North wall C17-C18, 14.5 ft (the dining window W63 and the living window W09 leave no pier); x 28 line: one column (C13) at the band wall, in solid wall; cross beams at y 11.5 and y 18 tie it to the x 34.5 columns. The y 15 beam spans 16 ft from C12 to C13 and the north wall 16 ft from C15 to C16; the x 20.5 wall beam rests on both. "
         "Beams FB4 and FB11-FB13 carry the upstairs walls that have no wall below; the store wall (y 11.5) stands on the slab over the master bath wall.",
-        "<b>Terrace roof.</b> One steel post at its north-east corner, on column stub C19; the theatre corner column C11 carries its south-east corner "
-        "and the upstairs living's corner (C18) its north-west one, so the north edge beam spans 12 ft with no mid post. Kitchen front and verandah are single storey: the kitchen front has no columns, its 9 in load-bearing brick walls carry an RCC bond beam "
-        "and the light lean-to roof; the verandah has its four timber pillars on the plinth beam.",
+        "<b>Terrace roof.</b> One steel post at its north-east corner, on column stub C19; the stair well's corner column C11 carries its south-east corner "
+        "and the upstairs living's corner (C18) its north-west one, so the north edge beam spans 12 ft with no mid post. The living's 2 ft front strip and the verandah are single storey: "
+        "9 in load-bearing brick on an RCC bond beam, and the verandah's four timber pillars on the plinth beam (the old kitchen front is gone).",
     ]
     s.bullets(notes, 20 * mm, 63 * mm, 200 * mm, 6.3)
     pg.scalebar(tx, 20 * mm)

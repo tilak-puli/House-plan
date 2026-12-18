@@ -40,7 +40,8 @@ def make(path):
     msp.add_lwpolyline([P(x, y) for x, y in PLOT], close=True, dxfattribs={"layer": "C-PROP"})
     rect(*ROOF["hip"], "A-ROOF-OTLN")
     rect(*ROOF["gable"], "A-ROOF-OTLN")
-    rect(*ROOF["wing"], "A-ROOF-OTLN")
+    if ROOF.get("wing"):
+        rect(*ROOF["wing"], "A-ROOF-OTLN")
     for c in ROOF["chaipu"]:
         rect(*c[:4], "A-ROOF-OTLN")
     text(f"PLOT {PLOT_X2 - PLOT_X1:.0f}' DEEP, 27' TO 40' WIDE", 90, 1.2, 150, "A-ANNO-TEXT")

@@ -184,11 +184,13 @@ def wing_tan():
 def wing_valley_y(x):
     """North edge of the kitchen lean-to: it runs on under the poomukham roof to where the two slopes meet (a diagonal valley)."""
     wx1, wx2, ya, yb = ROOF["wing"]
-    return yb + (wx2 - x) * wing_tan() / TAN
+    return yb + (wx2 - x) * wing_tan() / TAN  # only called when there is a wing
 
 
 def wing_z(x, y):
     """Kitchen front: a single slope falling east from the house wall to the eaves."""
+    if not ROOF.get("wing"):
+        return None
     wx1, wx2, ya, yb = ROOF["wing"]
     if not (wx1 <= x <= wx2 and ya <= y <= wing_valley_y(x)):
         return None
@@ -219,6 +221,6 @@ def gable_ridge_z():
 def roof_area():
     """Sloped roof area (sq ft): plan area of the main hip, the front gable and the kitchen wing (beyond the hip) divided by cos(pitch)."""
     x1, x2, y1, y2 = ROOF["hip"]
-    front = sum((r[1] - max(r[0], x2)) * (r[3] - r[2]) for r in (ROOF["gable"], ROOF["wing"]))
+    front = sum((r[1] - max(r[0], x2)) * (r[3] - r[2]) for r in (ROOF["gable"], ROOF.get("wing")) if r)
     low = sum((c[1] - c[0]) * (c[3] - c[2]) for c in ROOF["chaipu"]) - 2 * 2  # less the shared corner
     return ((x2 - x1) * (y2 - y1) + front + low) / math.cos(math.radians(ROOF["pitch"]))
