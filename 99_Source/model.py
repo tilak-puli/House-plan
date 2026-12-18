@@ -55,29 +55,30 @@ ROOMS = [  # id, name, x1, x2, y1, y2, zone
     ("R16", "Living", 41, 63, 12.33, 25, "Living"),
     ("R11", "Pooja", 59, 63, 21, 25, "Living"),
     ("R18", "Genkan (shoe-off foyer)", 59, 63, 15.5, 21, "Entry"),
-    ("R09", "Stair foot", 57.5, 63, 12.33, 15.5, "Circulation"),
-    ("R17", "Poomukham (verandah)", 63, 71, 12.5, 25, "Entry"),
+    ("R09", "Stair foot (lobby)", 63, 67, 12.33, 15.5, "Circulation"),
+    ("R17", "Poomukham (verandah)", 63, 71, 15.5, 25, "Entry"),
+    ("R57", "Poomukham (south end)", 67, 71, 12.5, 15.5, "Entry"),
     ("R01", "Master bedroom", 12, 30, 3, 15.35, "Master suite"),
     ("R40", "Master bath", 30, 35.5, 3, 11.5, "Master suite"),
     ("R07", "Common toilet", 35.5, 41, 6.5, 10, "Service"),  # WC only, entered from the wash bay off the dining (18 Dec 2026)
     ("R53", "Den shower", 35.5, 41, 3, 6.5, "Private"),  # shower only, entered from the den, so a guest showers in private
     ("R51", "Wash bay", 35.5, 41, 10, 11.5, "Service"),
-    ("R42", "Guest room / den", 41, 53, 3, 12.33, "Private"),
-    ("R06", "Stair", 53, 61, 3, 12.33, "Circulation"),
+    ("R42", "Guest room / den", 41, 59, 3, 12.33, "Private"),
+    ("R06", "Stair", 59, 67, 3, 12.33, "Circulation"),
 ]
 
 # Walls: (axis, coordinate, start, end). axis "X" = runs along x at y=c; "Y" = runs along y at x=c.
 WALLS = [
-    ("X", 3, 12, 61), ("Y", 12, 3, 25), ("X", 25, 12, 63), ("Y", 61, 3, 12.33), ("X", 12.33, 61, 63), ("Y", 63, 12.33, 25),  # the old kitchen front (x 61-67) is gone: the stair's east wall is the south half of the front, 2 ft behind the living's front wall
+    ("X", 3, 12, 67), ("Y", 12, 3, 25), ("X", 25, 12, 63), ("Y", 67, 3, 15.5), ("X", 15.5, 63, 67), ("Y", 63, 15.5, 25),  # the old kitchen front (x 61-67) is gone: the stair's east wall is the south half of the front, 2 ft behind the living's front wall
     ("X", 15.35, 12, 30),  # band line: master / kitchen, 9 in (sound and cooking heat kept off the master)
     ("Y", 30, 15.35, 25),  # kitchen / dining wall (x 30 since 18 Dec 2026, A+: kitchen and master 2 ft wider)
     ("Y", 30, 3, 11.5), ("X", 11.5, 30, 35.5), ("Y", 35.5, 3, 11.5), ("Y", 30, 11.5, 15.35),  # master bath (as before); the master door straight off the dining alcove on x 28
     ("X", 10, 35.5, 41), ("X", 6.5, 35.5, 41), ("Y", 41, 3, 12.33),  # common toilet (north) and den shower (south), split on y 6.5 (back to back with the master bath on the x 34.5 wet wall), the wash bay north of it open to the dining alcove
-    ("X", 12.33, 41, 53), ("Y", 53, 3, 12.33),  # den; stair in the south-east, its north end open to the living (the cupboard under the upper flight faces the living, the foot of the first flight at x 57.5-61 beside the genkan)
+    ("X", 12.33, 41, 59), ("Y", 59, 3, 12.33),  # den; stair in the south-east, its north end open to the living (the cupboard under the upper flight faces the living, the foot of the first flight at x 57.5-61 beside the genkan)
     ("X", 15.5, 59, 63),  # genkan's south wall (the stair foot south of it)
     ("Y", 59, 21, 25), ("X", 21, 59, 63),  # pooja in the north-east corner of the living
 ]
-EXTERIOR = {("X", 3), ("Y", 12), ("X", 25), ("Y", 61), ("Y", 63)}
+EXTERIOR = {("X", 3), ("Y", 12), ("X", 25), ("Y", 67), ("Y", 63)}
 # Wall types (finished thickness, ft). AAC blocks in an RCC frame; walls carrying concealed plumbing are thicker
 # so pipe chases do not cut a 4 in block in half.
 WALL_TYPES = {
@@ -85,7 +86,7 @@ WALL_TYPES = {
     "WET": (0.58, "150 mm AAC + plaster both faces (~7 in): concealed plumbing walls"),
     "INT": (0.42, "100 mm AAC + plaster both faces (~5 in)"),
 }
-EXTRA_EXT_WALLS = {("X", 12.33, 61, 63), ("X", 15.35, 12, 30)}  # the front strip's south wall; the master / kitchen band wall (9 in)
+EXTRA_EXT_WALLS = {("X", 15.5, 63, 67), ("X", 15.35, 12, 30)}  # the front strip's south wall; the master / kitchen band wall (9 in)
 WET_WALLS = {("Y", 30, 3, 11.5), ("X", 11.5, 30, 35.5), ("Y", 35.5, 3, 11.5), ("X", 10, 35.5, 41)}  # bath WCs, basins and showers (the two baths share the x 34.5 wall)
 
 # Levels and heights, ft. 0 = finished ground level (FGL) around the house.
@@ -108,37 +109,39 @@ LEVELS = {
 FLOOR_FINISH = {  # room: floor finish key
     "R10": "Red oxide / Kota stone", "R16": "Red oxide / Kota stone", "R11": "Red oxide / Kota stone", "R52": "Red oxide / Kota stone", "R51": "Red oxide / Kota stone",
     "R06": "Red oxide / Kota stone", "R09": "Red oxide / Kota stone", "R38": "Matt vitrified 2x2", "R39": "Anti-skid ceramic, waterproofed", "R07": "Anti-skid ceramic, waterproofed", "R53": "Anti-skid ceramic, waterproofed", "R34": "Red oxide / Kota stone", "R41": "Red oxide / Kota stone", "R35": "Matt vitrified 2x2",
-    "R01": "Matt vitrified 2x2", "R04": "Red oxide / Kota stone", "R31": "Matt vitrified 2x2", "R45": "Matt vitrified 2x2", "R54": "Matt vitrified 2x2",
+    "R01": "Matt vitrified 2x2", "R04": "Red oxide / Kota stone", "R31": "Matt vitrified 2x2", "R45": "Matt vitrified 2x2", "R54": "Matt vitrified 2x2", "R55": "Anti-skid ceramic",
     "R40": "Anti-skid ceramic, waterproofed", "R42": "Matt vitrified 2x2", "R33": "Anti-skid ceramic, waterproofed",
     "R15": "Anti-skid ceramic, waterproofed",
-    "R17": "Flamed granite", "R18": "Flamed granite, darker than the living (the doma: the shoes-on zone, level with the living; a flush teak strip marks the shoe-off line, no step)", "R36": "Matt vitrified 2x2", "R37": "Terracotta anti-skid tile, waterproofed", "R49": "Terracotta anti-skid tile, waterproofed", "R47": "Terracotta anti-skid tile, waterproofed", "R44": "Red oxide (IPS) or polished Kota stone, like the living below",
+    "R17": "Flamed granite", "R57": "Flamed granite", "R18": "Flamed granite, darker than the living (the doma: the shoes-on zone, level with the living; a flush teak strip marks the shoe-off line, no step)", "R36": "Matt vitrified 2x2", "R37": "Terracotta anti-skid tile, waterproofed", "R49": "Terracotta anti-skid tile, waterproofed", "R47": "Terracotta anti-skid tile, waterproofed", "R44": "Red oxide (IPS) or polished Kota stone, like the living below",
 }
-ROOM_LABEL_AT = {"R01": (21.0, 11.0), "R42": (47.0, 8.0), "R06": (57.0, 4.75), "R11": (61.0, 23.4), "R18": (61.0, 18.6), "R16": (47.0, 21.4), "R17": (67.0, 19.0), "R10": (35.0, 19.0),
-                 "R15": (20.0, 21.6), "R52": (33.0, 13.6), "R51": (39.2, 10.75), "R09": (60.25, 13.9), "R07": (38.6, 8.3), "R53": (38.9, 5.6),
-                 "R31": (21, 11.5), "R37": (55.0, 21.0), "R44": (40.0, 17.0), "R36": (45.5, 8.4), "R45": (16.2, 19.0), "R54": (25.5, 19.6), "R33": (32.4, 9.8), "R34": (36.0, 13.8), "R39": (38.6, 10.6), "R41": (40.0, 13.2)}  # label points for rooms whose centre is crowded
-ROOM_FLOOR = {"R07": -0.04, "R53": -0.04, "R40": -0.04, "R39": -0.04, "R33": -0.04, "R11": 0.25, "R18": 0.0, "R17": -0.1667, "R37": -0.08, "R49": -0.08}  # offset from the floor level
+ROOM_LABEL_AT = {"R01": (21.0, 11.0), "R42": (49.0, 8.0), "R06": (63.0, 4.75), "R11": (61.0, 23.4), "R18": (61.0, 18.6), "R16": (47.0, 21.4), "R17": (67.0, 19.0), "R10": (35.0, 19.0),
+                 "R15": (20.0, 21.6), "R52": (33.0, 13.6), "R51": (39.2, 10.75), "R09": (65.0, 13.9), "R07": (38.6, 8.3), "R53": (38.9, 5.6),
+                 "R31": (21, 11.5), "R37": (55.0, 21.0), "R44": (40.0, 17.0), "R36": (45.5, 8.4), "R45": (16.2, 19.0), "R54": (25.5, 19.6), "R55": (56.0, 10.6), "R33": (32.4, 9.8), "R34": (36.0, 13.8), "R39": (38.6, 10.6), "R41": (40.0, 13.2)}  # label points for rooms whose centre is crowded
+ROOM_FLOOR = {"R07": -0.04, "R53": -0.04, "R40": -0.04, "R39": -0.04, "R33": -0.04, "R11": 0.25, "R18": 0.0, "R17": -0.1667, "R57": -0.1667, "R37": -0.08, "R49": -0.08}  # offset from the floor level
 # ceiling: ("flat", height above the room's floor level) or ("sloped", note)
 CEILINGS = {
     "R01": ("flat", 9.4), "R04": ("flat", 9.4), "R40": ("flat", 8.5), "R42": ("flat", 9.4), "R51": ("flat", 8.5), "R52": ("flat", 9.4),
     "R06": ("sloped", "open to the roof (stair)"), "R09": ("flat", 9.4), "R07": ("flat", 8.5), "R53": ("flat", 8.5), "R38": ("flat", 9.5), "R39": ("flat", 8.5), "R15": ("flat", 9.4),
     "R10": ("flat", 9.4), "R18": ("flat", 9.4), "R16": ("flat", 9.4), "R11": ("flat", 9.0),
-    "R17": ("sloped", "exposed rafters"), 
-    "R31": ("flat", 9.5), "R45": ("flat", 9.5), "R54": ("flat", 9.5), "R33": ("flat", 8.5), "R34": ("flat", 9.5), "R41": ("sloped", "follows roof"),
+    "R17": ("sloped", "exposed rafters"), "R57": ("sloped", "exposed rafters"), 
+    "R31": ("flat", 9.5), "R45": ("flat", 9.5), "R54": ("flat", 9.5), "R55": ("flat", 9.5), "R33": ("flat", 8.5), "R34": ("flat", 9.5), "R41": ("sloped", "follows roof"),
     "R35": ("flat", 9.5), "R36": ("flat", 9.5), "R37": ("sloped", "steel trusses, tiled roof above"), "R49": ("sloped", "steel trusses, tiled roof above"), "R44": ("flat", 9.5),
 }
 ROOF = {
     "pitch": 30,          # degrees
     "front_overhang": 2.0,  # the poomukham roof and chaipu roofs keep 2 ft eaves (the plot is wider there)
     "overhang": 1.5,      # main-roof eaves beyond the wall centreline: 1'-6" (1'-1" past the wall face), so on the north side, where the plot is only 27 ft wide, the eave and its gutter stay inside the boundary
-    "hip": (10.5, 62.5, 1.5, 26.5),    # main hipped roof over the two-storey block: eaves outline x1, x2, y1, y2
+    "hip": (10.5, 64.5, 1.5, 26.5),    # main hipped roof over the two-storey block: eaves outline x1, x2, y1, y2
     "gable": (61.0, 73.0, 10.5, 27.0),  # poomukham roof (14 Dec 2026): a low hip, sloping east, north and south, its west end against the house; a small gablet at the top of its east hip, centred on the main door (y 18.75)
     "porch_gablet": 0.0,   # poomukham roof: a plain hip, no gablet or kalasham (15 Dec 2026, after a photo of a Kerala house); a value here would add a jali gablet this high
     "wing": None,    # the kitchen front's lean-to went with the kitchen front (18 Dec 2026, north band): the stair's east wall stands 2 ft behind the living front, under the main roof's eave
     "wing_pitch": 25,    # degrees: the lowest comfortable pitch for clay tiles on a membrane; its high edge meets the theatre's east wall about 2'-10" above the upstairs floor, under the window W60
     "gablet": 3.5,        # Kerala gablet at both hip ends of the main roof: a jali triangle this high under the ridge lets the hot roof air out
-    "chaipu": [(10.0, 61.0, 1.0, 3.0, "S"), (10.0, 12.0, 1.0, 25.375, "W")],  # low lean-to roofs on the south and west walls, eaves level with the front roofs
+    "tower": (58.5, 68.5, 1.5, 13.83), "gable_notch": (61.0, 67.0, 12.33),  # the poomukham roof stops at the tower's north wall
+     # the stair tower's own hipped roof at the main eave level, crossing the main roof
+    "chaipu": [(10.0, 67.0, 1.0, 3.0, "S"), (10.0, 12.0, 1.0, 25.375, "W")],  # low lean-to roofs on the south and west walls, eaves level with the front roofs
     "gable_lift": 0.24,   # gable eaves sit just above a plain eave line at ground-floor wall top
-    "downpipes": [(10.0, 1.0), (38.0, 1.0), (61.0, 1.0), (69.0, 10.5), (10.5, 26.4), (38.0, 26.4), (73.0, 26.9)],  # (61, 1): the chaipu's east end; (69, 10.5): the poomukham roof's south-east corner
+    "downpipes": [(10.0, 1.0), (38.0, 1.0), (67.0, 1.0), (69.0, 10.5), (10.5, 26.4), (38.0, 26.4), (73.0, 26.9)],  # (61, 1): the chaipu's east end; (69, 10.5): the poomukham roof's south-east corner
 }
 
 # Site features: id, label, kind ("rect"/"circle"), geometry (x1, x2, y1, y2) or (x, y, r)
@@ -226,9 +229,10 @@ WINDOWS = [
     ("W04", "X", 25, 17.0, 21.0, 3.5, 7, "Kitchen", "Timber jali + glazed shutters (4 ft) over the north counter: steady north light, no sun; fixed jali on the lower 1'-6\" (the neighbour's side is 2 ft away), hood above"),
     ("W07", "Y", 12, 18.3, 21.3, 3.5, 7, "Kitchen", "Timber jali + glazed shutters (3 ft) between the tall cupboard and the back door, plain wall below (no counter), looking out over the wash deck to the back garden under the pergola (shade from the creeper and the chaipu, no low sun on the glass)"),
     ("W50", "Y", 12, 18.3, 21.3, 7.5, 9.0, "Kitchen", "High jali ventilator above the window W07 (hot air out under the ceiling)"),
-    ("W05", "X", 3, 55.0, 59.0, 6.5, 9.0, "Stair", "Teak jali window over the half landing (sill 1'-6\" above it) with glazed shutters behind the jali and a deep teak sill for a plant and a lamp: the jali screens the neighbour and the sun, lets the air through and is the guard (openings 100 mm or less); the landing stays its full clear width; centred on the stair; the clerestory W33 stacks above"),
-    ("W10", "Y", 61, 7.5, 10.5, 6.0, 9.0, "Stair", "Teak jali + glazed shutters (3 ft) in the east wall beside the first flight: morning light on the stair and the first thing seen of the house's south half from the road; the jali is the guard (openings 100 mm or less), hood above"),
+    ("W05", "X", 3, 61.0, 65.0, 6.5, 9.0, "Stair", "Teak jali window over the half landing (sill 1'-6\" above it) with glazed shutters behind: south light down both flights"),
+    ("W10", "Y", 67, 7.5, 10.5, 6.0, 9.0, "Stair", "Teak jali + glazed shutters (3 ft) in the tower's east wall beside the first flight: morning light, the stair's air out to the front"),
     ("W53", "X", 3, 37.0, 39.0, 5, 7, "Den shower", "Frosted casement, top-hung vent (2 ft), beside the master bath's window"),
+    ("W65", "X", 3, 54.0, 57.5, 3, 7, "Guest room / den", "Timber jali + glazed shutters (3'-6\"), over the den's sitting end"),
     ("W12", "X", 3, 45.0, 49.0, 3, 7, "Guest room / den", "Timber jali + glazed shutters (4 ft), centred over the daybed's side of the room, the pocket garden outside under the chaipu; frosted lower 2 ft (the walkway and the neighbour are close)"),
     ("W48", "X", 3, 14.5, 17.5, 3, 7, "Master bedroom", "Timber jali + glazed shutters, 3 ft, west of the bed head, frosted lower 2 ft (the service walkway and neighbour are close)"),
     ("W49", "X", 3, 24.4, 27.4, 3, 7, "Master bedroom", "Timber jali + glazed shutters, 3 ft, east of the bed head, frosted lower 2 ft"),
@@ -260,14 +264,14 @@ FURNITURE = [
     ("F114", "Living", "Built-in teak diwan 4'-10\" with storage under the north window, facing the room and the entrance (bolsters, floor mats for festival overflow seating); 1'-6\" clear of the pooja wall", 43.0, 47.8, 23.1, 24.6, 1, "Teak, cushions, storage below", "rect"),
     ("F26", "Pooja", "Pooja mandapam on the east wall (idols face west; family faces east)", 62.0, 62.6, 21.6, 24.4, 1, "Carved teak", "rect"),
     ("F41", "Poomukham (verandah)", "Oonjal (swing) 3'6\", north side of the verandah, hung from the mid beam, in the middle of the north half: its arc clear of the entrance walk, the wall and the charupadi", 64.6, 67.9, 22.2, 23.7, 1, "Teak, chains to beam", "rect"),
-    ("F118", "Poomukham (verandah)", "Louvred guest-shoe cabinet 3 ft high on the verandah side of the front wall, south of the main door", 63.4, 64.6, 12.9, 16.3, 1, "Teak, louvred", "rect"),
+    ("F118", "Poomukham (verandah)", "Louvred guest-shoe cabinet 2\'-6\" high along the lobby\'s outer wall on the verandah side, south of the main door", 63.6, 66.6, 15.65, 16.65, 1, "Teak, louvred", "rect"),
     ("F121", "Poomukham (verandah)", "Kolam stone at the main door: a smooth flamed-granite slab set flush in the verandah floor in front of the door, for the morning kolam", 63.4, 65.2, 17.25, 20.25, 1, "Black granite, honed, flush", "rect"),
     ("F122", "Poomukham (verandah)", "Stone lamp pedestal 2'-6\" high beside the door's north jamb for the nilavilakku, lit at dusk (sandhya deepam), facing east to the road", 63.4, 64.0, 20.95, 21.55, 1, "Granite, brass nilavilakku", "rect"),
     ("F125", "Poomukham (verandah)", "Rain-chain basin: a copper rain chain from the gutter outlet into a granite basin of pebbles at the north-east corner (you see and hear the rain); the basin overflows into the rain line to the sump", 72.5, 73.5, 26.0, 27.0, 1, "Copper chain, granite basin", "rect"),
     ("F126", "Poomukham (verandah)", "Rain-chain basin at the valley outlet south of the poomukham, in view from the chairs; overflows into the rain line", 70.5, 71.5, 10.0, 11.0, 1, "Copper chain, granite basin", "rect"),
-    ("F149", "Poomukham (verandah)", "Cane easy chair with a high back and arms (easy to get up from), facing the other across a side table: the parents' daily sit-out, in the shade, looking out to the forecourt and the gate", 64.8, 66.4, 12.9, 14.6, 1, "Cane on a teak frame, cushion", "rect"),
-    ("F150", "Poomukham (verandah)", "Small teak side table for tea and the newspaper", 66.5, 67.3, 13.2, 14.2, 1, "Teak", "rect"),
-    ("F151", "Poomukham (verandah)", "Second cane easy chair, facing the first", 67.4, 69.0, 12.9, 14.6, 1, "Cane on a teak frame, cushion", "rect"),
+    ("F149", "Poomukham (south end)", "Cane easy chair with a high back and arms (easy to get up from), facing north-east over the front garden", 67.3, 68.9, 12.8, 14.4, 1, "Cane on a teak frame, cushion", "rect"),
+    ("F150", "Poomukham (south end)", "Small teak side table for tea and the newspaper", 67.6, 68.4, 14.5, 15.3, 1, "Teak", "rect"),
+    ("F151", "Poomukham (south end)", "Second cane easy chair beside the first, the side table between them and the door path", 68.95, 70.1, 12.8, 14.4, 1, "Cane on a teak frame, cushion", "rect"),
     ("F152", "Master bath", "Grab bars, SS 304 knurled 32 mm, screwed into hardwood blocking set in the AAC before plaster: an L-bar beside the WC, a vertical bar at the shower entry and a horizontal bar beside the shower bench at 2'-9\"", 35.35, 35.5, 6.6, 8.85, 1, "SS 304", "glass"),
     ("F153", "Master bath", "Fixed shower bench 1'-6\" high, 1'-2\" deep, 2'-6\" long at the shower's east end, granite-topped masonry, under the mixer with the hand shower on a slide bar beside it (wash sitting down, the ledge within reach)", 34, 35.2, 3.4, 5.9, 1, "Brick, granite top, tiled face", "rect"),
     ("F170", "Master bath", "Shower niche beside the mixer on the east wet wall, 12 in wide x 1 ft high at 4'-6\" to 5'-6\" (at hand standing, above the head when seated), 3 1/2 in deep, granite sill sloped to drain, tiled to match. The mixer's hot, cold and shower-head pipes run south of the mixer or below the niche, never through it; a small precast lintel (or bed-joint mesh) over it in the AAC", 35.06, 35.21, 5.0, 6.0, 1, "Tiles, granite sill, waterproofed", "rect"),
@@ -299,11 +303,11 @@ FURNITURE = [
     ("F154", "Common toilet", "Grab bar on the north wall beside the WC, on blocking (a second one beside the shower seat in the den shower)", 35.95, 37.45, 9.6, 9.75, 1, "SS 304, 32 mm", "glass"),
     ("F181", "Den shower", "Towel rail with two robe hooks on the north wall in the dry zone beside the door", 38.9, 40.5, 6.1, 6.25, 1, "SS rail", "rect"),
     ("F20", "Guest room / den", "Daybed 6 x 2'-6\" along the west wall north of the shower door, with bolsters (the parents' sit and a single guest bed), facing the TV on the east wall", 41.35, 43.85, 6.05, 12.05, 1, "Teak, cotton mattress", "rect"),
-    ("F23", "Guest room / den", "43 in TV wall-hung on the east wall (the stair wall) opposite the daybed, a slim floating console below it", 52.04, 52.79, 6.6, 10.1, 1, "Teak console", "rect"),
+    ("F23", "Guest room / den", "43 in TV wall-hung on the east wall (the stair tower\'s wall) at the den\'s sitting end, facing the sofa, a slim floating console below", 58.21, 58.96, 6.6, 10.1, 1, "Teak console", "rect"),
+    ("F202", "Guest room / den", "Two-seat sofa 5' facing east to the TV, its back to the daybed end: the den\'s sitting end", 52.6, 55.4, 5.2, 10.2, 1, "Fabric, teak frame", "rect"),
     ("F117", "Guest room / den", "Hanging wardrobe 4'-10\", 2 ft deep, on the north wall east of the door", 47.6, 52.4, 10.12, 12.12, 1, "Teak-finish ply, sliding shutters", "rect"),
-    ("F57", "Stair", "Cupboard under the upper flight where it rises above 7 ft (DB, inverter, brooms), doors facing the living; it opens on through to the low store under the half landing", 53.6, 56.8, 9.6, 12.15, 1, "Ply + laminate, ventilated", "rect"),
-    ("F58", "Stair", "Low store under the half landing (about 4'-3\" clear) for grain bins and festival vessels, reached through the cupboard under the upper flight", 53.4, 60.6, 3.4, 6.2, 1, "Ply + laminate", "rect"),
-    ("F197", "Stair foot", "Tall cupboard in the nook behind the genkan wall, beside the stair foot: umbrellas, walking sticks, bags, the vacuum", 61.0, 62.6, 12.7, 15.3, 1, "Ply + laminate, louvred doors", "rect"),
+    ("F57", "Stair", "Cupboard under the upper flight where it rises above 7 ft (DB, inverter, brooms), doors facing the living; it opens on through to the low store under the half landing", 59.6, 62.3, 9.6, 12.15, 1, "Ply + laminate, ventilated", "rect"),
+    ("F58", "Stair", "Low store under the half landing (about 4'-3\" clear) for grain bins and festival vessels, reached through the cupboard under the upper flight", 59.4, 66.6, 3.4, 6.2, 1, "Ply + laminate", "rect"),
     ("F53", "Living", "Floating TV console 4'-7\" x 1'-4\" wall-hung at 1'-3\" on the north wall opposite the sofa, under the clerestory, clear of the space in front of the pooja (set-top box and router inside)", 48.9, 53.5, 23.3, 24.6, 1, "Teak veneer", "rect"),
     ("F38", "Living", "Sofa 5' (2-3 seats) backed onto the den wall, facing north to the TV; the genkan and the stair foot to its right, so whoever sits sees who comes in", 48.5, 53.5, 12.75, 15.35, 1, "Teak frame, firm cushions, seat 18 in high", "rect"),
     ("F39", "Living", "Side table at the sofa's west end, 1 ft square, the reading lamp on it (no coffee table: the floor in front of the sofa stays open)", 47.4, 48.4, 13.0, 14.0, 1, "Teak", "rect"),
@@ -326,29 +330,30 @@ ROOMS_F1 = [
     ("R34", "Upstairs hall", 30, 49, 12.33, 15.35, "Circulation"),
     ("R39", "Upper toilet", 35.5, 41, 3, 12.33, "Service"),
     ("R44", "Upstairs living", 30, 49, 15.35, 25, "Family"),
-    ("R37", "Covered terrace", 49, 61, 16, 25, "Terrace"),
-    ("R49", "Stair head (covered terrace)", 49, 61, 12.33, 16, "Terrace"),
+    ("R37", "Covered terrace", 49, 63, 16, 25, "Terrace"),
+    ("R49", "Stair head (covered terrace)", 49, 63, 12.33, 16, "Terrace"),
+    ("R55", "Laundry and store", 53, 59, 3, 12.33, "Service"),
     ("R36", "Theatre", 41, 53, 3, 12.33, "Family"),
 ]
 WALLS_F1 = [
-    ("X", 3, 12, 42), ("X", 3, 42, 61), ("X", 25, 12, 49), ("Y", 12, 3, 25), ("Y", 61, 3, 12.33), ("X", 12.33, 53, 61), ("Y", 49, 12.33, 25),
+    ("X", 3, 12, 42), ("X", 3, 42, 67), ("X", 25, 12, 49), ("Y", 12, 3, 25), ("Y", 67, 3, 12.33), ("X", 12.33, 53, 59), ("X", 12.33, 59, 63), ("X", 12.33, 63, 67), ("Y", 49, 12.33, 25),
     ("X", 15.35, 12, 30), ("Y", 21, 15.35, 25), ("Y", 30, 3, 15.35), ("Y", 30, 15.35, 25),  # every upstairs wall stands on a ground wall except the walk-in / study wall (on beam FB13)
-    ("X", 12.33, 30, 41), ("X", 12.33, 41, 53), ("Y", 35.5, 3, 12.33), ("Y", 41, 3, 12.33), ("Y", 53, 3, 12.33),
+    ("X", 12.33, 30, 41), ("X", 12.33, 41, 53), ("Y", 35.5, 3, 12.33), ("Y", 41, 3, 12.33), ("Y", 53, 3, 12.33), ("Y", 59, 3, 12.33),
 ]
-EXTERIOR_F1 = {("X", 3), ("Y", 12), ("X", 25), ("Y", 61), ("Y", 49)}
+EXTERIOR_F1 = {("X", 3), ("Y", 12), ("X", 25), ("Y", 67), ("Y", 49)}
 # Theatre sound: its wall to the living and the terrace is 9 in thick; its wall to the stair well is lined on the theatre side
-EXTRA_EXT_WALLS_F1 = {("X", 12.33, 41, 53)}
+EXTRA_EXT_WALLS_F1 = {("X", 12.33, 41, 53), ("X", 12.33, 63, 67)}
 WET_WALLS_F1 = {("Y", 35.5, 3, 12.33)}  # Bath 2 / upper toilet, stacked on the ground wet wall
 # Railings at the first floor (axis, c, s, e): open sides of the terrace and balcony, edge of the stair well. 4'-0" (1.2 m) high,
 # vertical bars or balusters with gaps of 100 mm or less, no horizontal footholds, bottom gap 50 mm or less; nothing to climb on placed against them.
 RAIL_H = 4.0
-RAILS_F1 = [("X", 25, 49, 61), ("Y", 61, 12.33, 16.0), ("Y", 61, 16.0, 25)]
+RAILS_F1 = [("X", 25, 49, 63), ("Y", 63, 12.33, 16.0), ("Y", 63, 16.0, 25)]
 # Terrace sides that face the neighbours a few feet away: closed teak jali parapets 4'-0" high on a steel core (privacy, breeze), jali openings 100 mm or less, not open balusters.
 # The road side stays an open railing behind the poomukham roof.
-JALI_RAILS = {("X", 3), ("X", 25), ("Y", 61, 12.33)}  # (axis, line) or (axis, line, start): the road side's south 3'-8" is jali too, in front of the terrace laundry
+JALI_RAILS = {("X", 3), ("X", 25), ("Y", 63, 12.33)}  # (axis, line) or (axis, line, start): the road side's south 3'-8" is jali too, in front of the terrace laundry
 
 
-FULL_JALI_RAILS = {("Y", 61, 12.33)}  # these jali sections rise the full height to the edge beam (they hide the washer and the drying rails from the road)
+FULL_JALI_RAILS = {("Y", 63, 12.33)}  # these jali sections rise the full height to the edge beam (they hide the washer and the drying rails from the road)
 
 
 def is_jali_rail(axis, c, s):
@@ -361,13 +366,13 @@ TERRACE_POSTS = [(61.0, 25.0)]  # on a column stub; the upstairs living's corner
 # half landing on the south wall, flight 2 rises north on the west side back to the stair head.
 STAIR = {
     "risers": 16, "tread": 10 / 12, "dir": -1,  # dir: the way flight 1 rises (+1 north, -1 south)
-    "flight1": (57.5, 61.0, 6.5, 12.33, 8),    # x1, x2, y1, y2, risers (both flights start and end at the north end)
-    "landing": (53.0, 61.0, 3.0, 6.5),
-    "flight2": (53.0, 57.0, 6.5, 12.33, 8),
-    "core": (57.0, 57.5, 6.5, 12.33),          # wall between the flights
+    "flight1": (63.5, 67.0, 6.5, 12.33, 8),    # x1, x2, y1, y2, risers (both flights start and end at the north end)
+    "landing": (59.0, 67.0, 3.0, 6.5),
+    "flight2": (59.0, 62.5, 6.5, 12.33, 8),
+    "core": (62.5, 63.5, 6.5, 12.33),          # wall between the flights
 }
 # First-floor slab outline (pieces) and the voids it leaves
-SLAB_F1 = [(12, 28, 3, 25), (28, 34.5, 3, 25), (34.5, 53, 3, 25), (53, 61, 12.33, 25)]  # the stair well is x 53-61 x 3-12.33
+SLAB_F1 = [(12, 28, 3, 25), (28, 34.5, 3, 25), (34.5, 53, 3, 25), (53, 59, 3, 12.33), (53, 63, 12.33, 25)]  # the stair well is x 53-61 x 3-12.33
 
 # ---------- structural frame: PRELIMINARY, for the structural engineer to size and confirm (sheet S-101) ----------
 # Columns: id, x, y (centre), w (along x), d (along y), note. Sizes in ft: 0.75 x 1.0 = 230 x 300 mm, 1.0 set along the wall.
@@ -379,11 +384,11 @@ COLUMNS = [
     ("C4", 34.5, 3, 1.0, 0.75, "South wall in the master bath, on the x 34.5 frame line (the wet wall moved 1 ft east to x 35.5)"),
     ("C5", 42, 3, 1.0, 0.75, "South wall in the den, east of the den shower (mid-span of the theatre's south wall above)"),
     ("C6", 53, 3.125, 0.75, 1.0, "Den / stair wall at the south wall: the stair well's south-west corner"),
-    ("C7", 61, 3.125, 0.75, 1.0, "South-east corner of the block: the stair well's south-east corner"),
+    ("C7", 59, 3.125, 0.75, 1.0, "Den / stair wall at the south wall: the stair tower's south-west corner"),
     ("C8", 34.5, 11.5, 1.0, 0.75, "In the master bath's north wall on the x 34.5 frame line (turned a quarter so it sits in the wall), under the store's north wall"),
     ("C9", 42.3, 12.33, 0.75, 1.0, "In the den's north wall (tied to C5), under the theatre's north wall; clear of the den door"),
     ("C10", 53, 12.33, 1.0, 0.75, "Den / stair corner at the living: the stair well's north-west corner, under the theatre's north-east corner"),
-    ("C11", 61.125, 12.33, 1.0, 0.75, "Stair well's north-east corner, beside the stair foot (its outer face flush with the stair's east wall); runs up to the roof and carries the terrace roof's south-east corner"),
+    ("C11", 59, 12.33, 0.75, 1.0, "Den / stair corner at the living: the stair tower's north-west corner"), ("C20", 66.875, 3.125, 0.75, 1.0, "South-east corner of the stair tower"), ("C21", 66.875, 12.33, 0.75, 1.0, "Stair tower's north-east corner, at the lobby (the tower stands two storeys beside the verandah)"),
     ("C12", 12, 15.0, 0.75, 1.0, "West wall at the master / den wall and the Bedroom 2 / bath wall above, both on y 15"),
     ("C13", 27.4, 15.35, 1.0, 0.75, "In the master / kitchen band wall just west of the x 28 line (it moved 0.6 ft off the old junction so the master door can open on x 28 below it): it ends the y 15.35 frame line, and the x 28 beam bears on the band beam beside it; the engineer to confirm"),
     ("C15", 12.125, 25, 1.0, 0.75, "North-west corner"),
@@ -411,16 +416,16 @@ def column_span(cid):
 # "roof" (ring beam at the top of the first-floor walls; over the single-storey kitchen front it is the ground-floor ring beam).
 BEAMS = [
     # plinth beams: under every ground-floor wall and the verandah edge, tying every footing column both ways
-    ("PB1", "plinth", 12, 3, 61, 3, "South wall"),
+    ("PB1", "plinth", 12, 3, 67, 3, "South wall"),
     ("PB2", "plinth", 12, 25, 63, 25, "North wall"),
     ("PB3", "plinth", 12, 3, 12, 25, "West wall"),
-    ("PB4", "plinth", 61, 3, 61, 12.33, "Stair east wall (the south half of the front, C7 to C11)"),
-    ("PB5", "plinth", 63, 12.33, 63, 25, "Front wall of the living, 2 ft out under the poomukham roof (9 in load-bearing brick)"),
-    ("PB6", "plinth", 61, 12.33, 63, 12.33, "South wall of the living's 2 ft front strip (load-bearing brick)"),
+    ("PB4", "plinth", 67, 3, 67, 15.5, "Stair tower and lobby east wall (C20, C21)"),
+    ("PB5", "plinth", 63, 15.5, 63, 25, "Front wall of the living, 2 ft out under the poomukham roof (9 in load-bearing brick)"), ("PB24", "plinth", 63, 15.5, 67, 15.5, "Lobby north wall, on the verandah side"),
+    ("PB6", "plinth", 59, 12.33, 67, 12.33, "Tie along the stair's north edge (C11, C21): no wall, the stair opens to the living and the lobby"),
     ("PB7", "plinth", 30, 3, 30, 25, "Master bath / master wall, the master door wall, then the kitchen / dining wall (tied to C3 and C16 by short stubs on the south and north walls)"),
     ("PB8", "plinth", 35.5, 3, 35.5, 11.5, "Wet wall of the master bath and the toilet / den shower"), ("PB23", "plinth", 34.5, 3, 34.5, 25, "Tie on the x 34.5 frame line (C4, C8, C17), under the bath, the alcove and the dining floor"),
     ("PB9", "plinth", 42, 3, 42, 12.33, "Tie under the den floor between C5 and C9"),
-    ("PB10", "plinth", 53, 3, 53, 12.33, "Den / stair wall"),
+    ("PB10", "plinth", 59, 3, 59, 12.33, "Den / stair wall"),
     ("PB11", "plinth", 12, 15.35, 30, 15.35, "Band wall: master / kitchen (C12, C13)"),
     ("PB12", "plinth", 30, 11.5, 35.5, 11.5, "Master bath north wall"),
     ("PB13", "plinth", 35.5, 10, 41, 10, "Common toilet north wall"),
@@ -428,36 +433,36 @@ BEAMS = [
     ("PB14", "plinth", 41, 3, 41, 12.33, "Den shower, toilet and wash bay / den wall"),
     ("PB15", "plinth", 59, 15.5, 63, 15.5, "Genkan south wall"),
     ("PB16", "plinth", 59, 21, 59, 25, "Pooja west wall"),
-    ("PB21", "plinth", 41, 12.33, 53, 12.33, "Den north wall (C9, C10)"),
+    ("PB21", "plinth", 41, 12.33, 59, 12.33, "Den north wall (C9, C10, C11)"),
     ("PB17", "plinth", 59, 21, 63, 21, "Pooja south wall"),
     ("PB18", "plinth", 63, 25, 70.4, 25, "Verandah north edge (timber pillars, not RCC)"),
     ("PB19", "plinth", 70.4, 12.5, 70.4, 25, "Verandah front edge under the four timber pillars"),
-    ("PB20", "plinth", 63, 12.5, 70.4, 12.5, "Verandah south edge, open to the kitchen garden (a teak beam overhead from the front wall to the south pillar)"),
+    ("PB20", "plinth", 67, 12.5, 70.4, 12.5, "Verandah south edge, open to the kitchen garden"),
     # first floor, cast with the slab: under every upstairs wall, round the stair well and the terrace slab edge
-    ("FB1", "first floor", 12, 3, 61, 3, "South edge: Bedroom 2, store, stair, theatre"),
+    ("FB1", "first floor", 12, 3, 67, 3, "South edge: Bedroom 2, the baths, theatre, laundry, stair tower"),
     ("FB2", "first floor", 12, 25, 61, 25, "North edge: upstairs walls to x 49, terrace edge beyond"),
     ("FB3", "first floor", 12, 3, 12, 25, "West edge"),
-    ("FB4", "first floor", 61, 3, 61, 25, "East edge: on the stair's east wall (C7 to C11) and the terrace edge to the post (61, 25)"),
+    ("FB4", "first floor", 61, 12.33, 61, 25, "Under the terrace, from the stair head (FB9) to C19; the slab runs on 2 ft to the living's front wall"),
     ("FB5", "first floor", 30, 3, 30, 25, "Under the Bedroom 2 / bath and study / living walls, over the ground walls on x 30: a secondary beam resting on FB1, FB12 and FB2 (the frame line at x 28 now carries no upstairs wall; the engineer may move C3 and C16 to x 30 instead)"),
     ("FB6", "first floor", 35.5, 3, 35.5, 12.33, "Under the Bath 2 / upper toilet wet wall, over the ground wet wall: rests on FB1 and FB8 (both sunk slabs either side)"),
     ("FB7", "first floor", 41, 3, 41, 12.33, "Under the upper toilet / theatre wall, over the den's west wall: rests on FB1 and FB8"),
     ("FB8", "first floor", 30, 12.33, 53, 12.33, "Under the north walls of Bath 2, the upper toilet and the theatre, over the den's north wall"),
-    ("FB9", "first floor", 53, 12.33, 61, 12.33, "Stair-well north edge: the top of the stair (jali door and a solid wall)"),
+    ("FB9", "first floor", 53, 12.33, 67, 12.33, "Laundry north wall, the stair head (the sliding stair door) and the tower's north wall: C10, C11, C21"), ("FB17", "first floor", 59, 3, 59, 12.33, "Stair-well west edge, under the laundry / stair wall (C7 to C11)"), ("FB18", "first floor", 67, 3, 67, 12.33, "Stair tower east wall (C20 to C21)"), ("FB19", "first floor", 63, 12.33, 63, 25, "Terrace east edge on the living's front wall, spanning the opening to the lobby at its south end"),
     ("FB16", "first floor", 53, 3, 53, 12.33, "Stair-well west edge, under the theatre's east wall (C6 to C10)"),
     ("FB11", "first floor", 49, 12.33, 49, 25, "Under the upstairs living's east wall (floating: living below)"),
     ("FB12", "first floor", 12, 15.35, 30, 15.35, "Under Bedroom 2's north wall, over the master / kitchen wall: carries FB13 at x 21"),
     ("FB13", "first floor", 21, 15.35, 21, 25, "Under the walk-in / study wall (floating: the kitchen below): a 9'-8\" secondary beam resting on FB12 and the north edge beam FB2, no columns"),
     # the store's north wall (y 11.5) stands on the slab over the master bath wall below (stage-1 note): no beam drawn
     # roof: ring beam on top of the first-floor walls (main roof trusses bolted to it) and on the kitchen front's walls
-    ("RB1", "roof", 12, 3, 61, 3, "South wall"),
+    ("RB1", "roof", 12, 3, 67, 3, "South wall"),
     ("RB2", "roof", 12, 25, 49, 25, "North wall"),
     ("RB3", "roof", 12, 3, 12, 25, "West wall"),
     ("RB4", "roof", 30, 3, 30, 25, "Bedroom 2 / bath and study / living wall"),
     ("RB5", "roof", 35.5, 3, 35.5, 12.33, "Bath 2 / upper toilet wall"),
     ("RB6", "roof", 41, 3, 41, 12.33, "Upper toilet / theatre wall"),
     ("RB7", "roof", 53, 3, 53, 12.33, "Theatre east wall, on the stair well"),
-    ("RB8", "roof", 30, 12.33, 61, 12.33, "North walls of Bath 2, the upper toilet and the theatre, and the stair head"),
-    ("RB9", "roof", 61, 3, 61, 12.33, "Stair-well east wall, from C7 to C11"),
+    ("RB8", "roof", 30, 12.33, 67, 12.33, "North walls of Bath 2, the upper toilet, the theatre, the laundry and the stair tower"),
+    ("RB9", "roof", 67, 3, 67, 12.33, "Stair tower east wall, C20 to C21"), ("RB20", "roof", 59, 3, 59, 12.33, "Laundry / stair well wall"),
     ("RB10", "roof", 49, 12.33, 49, 25, "Living east wall"),
     ("RB11", "roof", 12, 15.35, 30, 15.35, "Bedroom 2 north wall"),
     ("RB12", "roof", 21, 15.35, 21, 25, "Walk-in / study wall, resting on RB11 and the north ring beam"),
@@ -488,7 +493,8 @@ DOORS_F1 = [
     ("D51", "X", 15.35, 15.5, 18.0, 1, "Walk-in wardrobe (from Bedroom 2's north wall, west end; opens into the walk-in's aisle so the reading corner in the bedroom stays clear; the full-length mirror on its inner face)", "Flush, teak veneer"),
     ("D54", "Y", 30, 20.0, 22.6, -1, "Study (from the upstairs living's west wall; opens in, the leaf parked against the duct box side, clear of the desk)", "Flush, teak veneer"),
     ("D39", "X", 12.33, 37.8, 40.2, -1, "Upper toilet (from the upstairs hall; opens in, the leaf lying along the east wall; the first view is the basin on the west wall, the WC beside it, the shower behind its screen at the far end)", "Flush, teak veneer, louvred bottom"),
-    ("D50", "X", 12.33, 53.2, 56.5, 0, "Stair door at the top of the stair: a sliding leaf on a top track that parks east in front of the solid wall over the first flight, so the arrival stays clear; a key lock from the stair side and a thumb-turn (no key) on the upstairs side; it opens onto the covered terrace's south strip", "Teak jali sliding door on a top track, a glazed sash behind it"),
+    ("D50", "X", 12.33, 59.2, 62.4, 0, "Stair door at the top of the stair: a sliding leaf on a top track that parks east in front of the solid wall over the first flight, so the arrival stays clear; a key lock from the stair side and a thumb-turn (no key) on the upstairs side; it opens onto the covered terrace's south strip", "Teak jali sliding door on a top track, a glazed sash behind it"),
+    ("D59", "X", 12.33, 53.6, 56.0, -1, "Laundry and store (from the stair head; opens in, the leaf clear of the shelves)", "Flush, teak veneer, louvred top"),
     ("D36", "X", 12.33, 46.2, 48.8, -1, "Theatre (from the upstairs hall, opens in; at the side of the seats, not beside the screen; the open leaf rests on the screen side, clear of the walkway east)", "Solid-core teak, acoustic seals and a drop seal (sound stays in)"),
     ("D49", "Y", 49, 14.6, 19.4, 0, "Covered terrace (from the upstairs living)", "Teak-framed glazed sliding doors, two panels, a sliding mesh shutter and an MS security grille shutter; the terrace is 1 in down with a linear drain outside the track"),
 ]
@@ -497,14 +503,15 @@ WINDOWS_F1 = [
     ("W37", "X", 3, 25.0, 27.1, 3, 7, "Bedroom 2", "Timber jali + glazed shutters, east of the bed head; an 18 in planter box grille outside (full south sun), hinged with an inside release: the upstairs escape window if the stair is blocked by smoke"),
     ("W36", "Y", 12, 7.2, 9.8, 5, 7, "Bedroom 2", "High window on the west wall, glazed shutters + grille (on the y 8.5 axis), with an external fixed teak louvre and side fins against the afternoon sun"),
     ("W35", "X", 3, 31.25, 33.25, 5, 7, "Bedroom 2 bath", "Frosted casement, top-hung vent, over the walk-in shower (stacked over the master bath window W02; steam out)"),
-    ("W33", "X", 3, 55.0, 59.0, 6, 9, "Stair", "Glazed clerestory over the stair well, top-hung, under the main roof's 1'-6\" eave: the hot-air outlet of the stair chimney (stacked over the landing window W05)"),
+    ("W33", "X", 3, 61.0, 65.0, 6, 9, "Stair", "Glazed clerestory high in the stair tower's south wall, top-hung: the hot-air outlet of the stair chimney (stacked over the landing window W05)"),
     ("W41", "X", 25, 14.0, 19.0, 6, 7.5, "Walk-in wardrobe", "High jali strip 5 ft over the drawers, top-hung glazed shutters: north light and air, no sun on the clothes"),
     ("W45", "X", 25, 22.5, 26.5, 3, 7, "Study", "Teak casement, glazed, 4 ft, with jali shutters, over the desk: even north light for reading and the screen"),
     ("W64", "X", 3, 37.0, 39.0, 5, 7, "Upper toilet", "Frosted casement, top-hung vent, over the shower (stacked over the den shower window W53; steam out)"),
     ("W55", "X", 25, 38.0, 43.0, 3, 7, "Upstairs living", "Teak casement, glazed, 5 ft, with jali shutters: even north light"),
     ("W56", "Y", 49, 19.8, 24.4, 1.5, 8, "Upstairs living", "Fixed teak-framed glazing behind the sofa, its top panel a top-hung vent: from the top of the stair you see through the living to the terrace; a ceiling-recessed curtain track along the whole glazed wall cuts the morning glare"),
-    ("W60", "Y", 61, 5.0, 10.0, 3.5, 7.0, "Stair", "Timber jali + glazed shutters, 5 ft, high in the stair well's east wall to the road (over the landing and the upper flight): morning light down the stair; the jali is the guard (openings 100 mm or less)"),
+    ("W60", "Y", 67, 5.0, 10.0, 3.5, 7.0, "Stair", "Timber jali + glazed shutters, 5 ft, high in the stair tower's east wall to the road"),
     ("W62", "X", 12.33, 49.5, 52.3, 4.0, 7.0, "Theatre", "Teak-framed glazed window 2'-10\", north onto the covered terrace above the sofa's back (soft north light and cross-air with W52); a charcoal blackout curtain for films; the AC sits above its head"),
+    ("W66", "X", 3, 54.0, 57.5, 3, 7, "Laundry and store", "Timber jali + glazed shutters (3'-6\"), over the washer and the sink: sun and air for the laundry"),
     ("W52", "X", 3, 43.5, 49.5, 3, 7, "Theatre", "Timber jali + glazed shutters, 6 ft, south (shaded by the main roof's eave), over the desks; blackout blinds"),
 ]
 FURNITURE_F1 = [
@@ -549,11 +556,13 @@ FURNITURE_F1 = [
     ("F103", "Covered terrace", "Teak oonjal (swing) 5 ft hung on chains from the steel truss, 1'-7\" clear of the north parapet", 50.2, 55.2, 21.4, 23.4, 1, "Teak, brass chains", "rect"),
     ("F85", "Covered terrace", "Low coffee table", 52.6, 54.6, 16.1, 18.1, 1, "Teak", "rect"),
     ("F86", "Covered terrace", "Cane armchair (east of the table, facing it)", 55.4, 57.2, 16.2, 18.0, 1, "Cane", "circle"),
-    ("F127", "Covered terrace", "Low daybed 2'-4\" x 5' facing east (tsukimi): morning coffee at sunrise, the moon rising over the trees on full-moon nights; loose, 2 ft off the railing", 56.4, 58.8, 19.4, 24.4, 1, "Teak frame, cotton mattress, bolsters", "rect"),
-    ("F89", "Covered terrace", "Low planter trough, 6 in high, along the terrace's east edge (low enough that the 4 ft railing stays a guard): jasmine (mulla) and lemongrass, jasmine trained up the posts", 59.4, 60.6, 15.6, 24.6, 1, "Lightweight GRC trough, drained to the terrace outlet", "rect"),
-    ("F30", "Covered terrace", "Washing machine 2' x 2' in a closed teak cabinet in the terrace's south-east corner, against the solid wall at the top of the first flight (louvred on its side, solid on the weather faces; a solid panel behind the road-side jali), with its supply, IP55 socket and floor trap; a roll-down monsoon blind on the road-side jali", 58.6, 60.6, 12.7, 14.7, 1, "Weatherproof socket, louvred cabinet", "rect"),
-    ("F32", "Covered terrace", "Laundry sink beside the washer, against the solid wall at the top of the first flight, just east of the stair door (hand wash, soaking)", 56.9, 58.5, 12.7, 14.5, 1, "SS sink on a stone base", "rect"),
-    ("F88", "Covered terrace", "Clothes-drying rails on pulleys over the laundry corner (hauled up under the roof when not in use); a full-height teak jali on the road-side railing in front of it screens the washing from the road", 56.9, 60.6, 12.7, 15.2, 1, "Aluminium rails on pulleys", "glass"),
+    ("F127", "Covered terrace", "Low daybed 2'-4\" x 5' facing east (tsukimi): morning coffee at sunrise, the moon rising over the trees on full-moon nights; loose, 2 ft off the railing", 58.4, 60.8, 19.4, 24.4, 1, "Teak frame, cotton mattress, bolsters", "rect"),
+    ("F89", "Covered terrace", "Low planter trough, 6 in high, along the terrace's east edge (low enough that the 4 ft railing stays a guard): jasmine (mulla) and lemongrass, jasmine trained up the posts", 61.4, 62.6, 15.6, 24.6, 1, "Lightweight GRC trough, drained to the terrace outlet", "rect"),
+    ("F203", "Laundry and store", "Store shelves on the west wall, full height, 15 in deep: linen, suitcases, festival things, bulk groceries (the old store room\'s job)", 53.375, 54.6, 3.4, 9.6, 1, "Ply + laminate, open", "rect"),
+    ("F204", "Laundry and store", "Folding counter 3\' on the east wall north of the sink, an ironing board hung above it", 57.6, 58.6, 7.6, 10.6, 1, "Teak top, shelves below", "rect"),
+    ("F30", "Laundry and store", "Washing machine 2\' x 2\' in the laundry room\'s south-east corner, under the window, with its supply, socket and floor trap", 56.6, 58.6, 3.4, 5.4, 1, "Weatherproof socket, louvred cabinet", "rect"),
+    ("F32", "Laundry and store", "Laundry sink on the east wall beside the washer (hand wash, soaking)", 57, 58.6, 5.6, 7.4, 1, "SS sink on a stone base", "rect"),
+    ("F88", "Stair head (covered terrace)", "Clothes-drying rails on pulleys over the stair head, outside the laundry door (hauled up under the roof when not in use); the full-height teak jali on the road-side railing screens the washing from the road", 53.6, 58.6, 12.7, 15.3, 1, "Aluminium rails on pulleys", "glass"),
 ]
 EXTRA_DRAW_F1 = [("F72", 24.0, 25.0, 3.4, 4.4)]
 
@@ -598,6 +607,7 @@ OPEN_ISSUES = [
 ]
 
 DUPLEX_DECISIONS = [
+    "Stair tower: the south side runs out to x 67 again (18 Dec 2026, owner, option A; the upstairs stays the family's own rooms, so the stair stays inside): the old kitchen bump beside the verandah comes back as a two-storey stair tower (x 59-67), with its own hipped roof crossing the main roof. You walk 4 ft east from the living into a small stair-foot lobby (4 x 3 ft, taken from the verandah's south-west corner), go up the east lane heading south, turn on the landing and arrive heading north at x 59-62.5; still rising clockwise. The den grows to 18 x 9'-4\" (x 41-59) with a sitting end (two-seat sofa, TV on the east wall) and a new south window. Upstairs the old stair well becomes a laundry and store room (6 x 9'-4\"), so the washer comes in off the terrace and the stair head is clear; the terrace and stair head grow 2 ft east to x 63 over the living's front wall. The verandah's tea chairs move to its south end (x 67-71); the tall cupboard at the old stair foot goes. Frame: C7 and C11 move to x 59, new C20 and C21 at the tower's east corners.",
     "Upstairs re-planned on the north band (18 Dec 2026, owner, option U-A): every upstairs room stacks on the ground floor. Bedroom 2 (18 x 12'-4\") over the master, its bath (5'-6\" x 9'-4\", walk-in shower across the south end) over the master bath and entered from the bedroom; the upper toilet with a shower over the common toilet and den shower, entered from the upstairs hall; the theatre (12 x 9'-4\", cinema only) over the den. Over the kitchen only dry rooms: the walk-in wardrobe (9 x 9'-8\", off Bedroom 2) and a study (9 x 9'-8\", north light, the desk and the hobby counter from the old work end), with the kitchen chimney's shaft boxed in its south-east corner. The upstairs living (19 x 9'-8\") and its hall sit over the dining. The store goes, and so does the tub (a 5'-6\" bath cannot take one). The hotel-style suite (bath through the walk-in) gives way to a bath off the bedroom so Bedroom 2 keeps its full 18 ft.",
     "Kitchen and master 2 ft wider (18 Dec 2026, owner, option A+): the kitchen / master east wall moves from x 28 to x 30 and the wet wall from x 34.5 to x 35.5. Kitchen 18 x 9'-8\", master 18 x 12'-4\", master bath 5'-6\" x 8'-6\", toilet and den shower 5'-6\" wide, dining 11 ft wide (open to the living). The master bath stays in the south-south-west (a bath in the south-west corner was considered and rejected for vastu). The frame stays on its old lines (x 28 and x 34.5, under the provisional upstairs walls): the moved ground walls are partitions on plinth beams, and C8 turns a quarter to sit in the master bath's north wall.",
     "Toilet and shower apart (18 Dec 2026, owner): the common bath splits on y 6.5 into a common toilet (WC only, north) entered from the wash bay off the dining and living, and a den shower (south) entered only from the den, so a guest in the den showers in private and visitors use the toilet without passing through the den. The basin moves to the toilet's north wall facing the alcove; the den door moves 1'-7\" east and the daybed goes on the west wall north of the shower door.",
@@ -846,17 +856,17 @@ ELECTRICAL = [
     ("WL", 39.0, 3.6, "R53", "night footlight low on the south wall, on a motion sensor"), ("S", 40.75, 10.4, "R51", "toilet light and fan outside its door"), ("S", 41.4, 6.3, "R42", "den shower light, fan and geyser, in the den beside the shower door"),
     ("L", 37.8, 11.0, "R51", ""), ("WL", 37.05, 10.3, "R51", "mirror light over the basin"), ("PC", 38.2, 10.3, "R51", "by basin"),
     # Den (south, between the baths and the stair)
-    ("F", 47.0, 7.5, "R42", ""), ("L", 44.5, 6.5, "R42", "dimmable, warm"), ("L", 50.0, 6.5, "R42", "dimmable, warm"), ("LS", 41.4, 11.6, "R42", "lamp on a wall bracket at the daybed's north end"),
-    ("S", 47.45, 12.0, "R42", "inside the den door"), ("TV", 52.75, 8.35, "R42", "TV and data"), ("P", 41.4, 10.8, "R42", "reading light by the daybed"),
+    ("F", 47.0, 7.5, "R42", ""), ("L", 44.5, 6.5, "R42", "dimmable, warm"), ("L", 50.0, 6.5, "R42", "dimmable, warm"), ("L", 55.8, 7.7, "R42", "dimmable, warm"), ("P", 52.8, 3.4, "R42", "sofa lamp"), ("LS", 41.4, 11.6, "R42", "lamp on a wall bracket at the daybed's north end"),
+    ("S", 47.45, 12.0, "R42", "inside the den door"), ("TV", 58.6, 8.35, "R42", "TV and data"), ("P", 41.4, 10.8, "R42", "reading light by the daybed"),
     ("AC", 41.4, 9.0, "R42", "high on the west wall above the daybed, throws east down the room; outdoor unit on the south wall"), ("ODU", 50.5, 2.6, "R42", "south wall under the chaipu, east of the window"),
     # Stair, under-stair cupboard, stair foot
-    ("L", 59.3, 13.9, "R09", ""), ("S", 57.3, 13.0, "R09", "stair foot and stair, 2-way with the landing"),
-    ("DB", 55.0, 12.0, "R06", "in the cupboard under the upper flight, facing the living (central, dry)"), ("U", 54.1, 12.0, "R06", "router (central)"),
-    ("WL", 57.0, 3.4, "R06", "at the half landing"),
-    ("WL", 57.25, 9.4, "R06", "low stair light in the wall between the flights, 1 ft above the treads"), ("WL", 53.3, 9.4, "R06", "low stair light"), ("WL", 60.6, 4.2, "R06", "low light on the half landing"),
+    ("L", 65.0, 13.9, "R09", ""), ("S", 63.3, 15.2, "R09", "stair foot and stair, 2-way with the landing"),
+    ("DB", 61.0, 12.0, "R06", "in the cupboard under the upper flight, facing the living (central, dry)"), ("U", 60.1, 12.0, "R06", "router (central)"),
+    ("WL", 63.0, 3.4, "R06", "at the half landing"),
+    ("WL", 63.0, 9.4, "R06", "low stair light in the wall between the flights, 1 ft above the treads"), ("WL", 59.3, 9.4, "R06", "low stair light"), ("WL", 66.6, 4.2, "R06", "low light on the half landing"),
     ("P16", 11.7, 16.6, "R15", "back laundry washer at the south end of the wash deck: weatherproof IP55, on the kitchen's outside west wall, RCD"), ("WL", 11.7, 24.45, "R15", "outside light beside the back door, over the laundry platform and line, switch inside the door"),
     ("WL", 11.7, 18.8, "R15", "outside light over the wash deck, switch inside the kitchen's back door"),
-    ("INV", 55.3, 10.2, "R06", "LiFePO4 inverter + battery in the ventilated cupboard under the upper flight, beside the DB, away from water"), ("SA", 40.0, 14.0, "R52", "smoke alarm, interlinked with the others"), ("HA", 20.0, 20.0, "R15", "heat alarm (not smoke: cooking), interlinked"),
+    ("INV", 61.3, 10.2, "R06", "LiFePO4 inverter + battery in the ventilated cupboard under the upper flight, beside the DB, away from water"), ("SA", 40.0, 14.0, "R52", "smoke alarm, interlinked with the others"), ("HA", 20.0, 20.0, "R15", "heat alarm (not smoke: cooking), interlinked"),
     # Dining
     ("L", 38.5, 20.2, "R10", "pendant over the table, centred on it"), ("F", 33.5, 20.0, "R10", "dining fan, over the west half"), ("L", 38.25, 13.8, "R52", "over the alcove and the wash bay"),
     ("S", 30.6, 23.6, "R10", "dining lights and fan, north of the kitchen door"), ("PC", 32.4, 23.4, "R10", "RO purifier and kettle on the counter"), ("WL", 32.8, 11.95, "R52", "brass picture light over the art piece"),
@@ -875,9 +885,9 @@ ELECTRICAL = [
     ("TV", 51.2, 24.85, "R16", "TV on the north wall: 2 sockets + data + HDMI conduit at TV height, hidden behind the screen"),
     ("P", 50.0, 24.85, "R16", "inside the console (set-top box, router)"), ("L", 51.2, 24.7, "R16", "dim warm bias light behind the TV (easier on the eyes in the evening)"), ("P", 53.4, 16.6, "R16", "floor socket, sofa end"), ("LS", 47.9, 12.6, "R16", "lamp on the west side table"), ("LS", 48.2, 23.6, "R16", "lamp at the diwan"),
     # Poomukham
-    ("L", 66, 15.0, "R17", ""), ("L", 68.5, 15.0, "R17", ""), ("WL", 59.3, 17.5, "R18", "LED strip under the teak step edge (agari-kamachi): lights the stone floor and marks the step; on the entry switch and a night motion sensor"), ("WL", 60.15, 20.9, "R18", "hidden warm picture light over the uruli niche"), ("L", 66, 21.0, "R17", ""), ("L", 68.5, 21.0, "R17", ""), ("BELL", 63.4, 21.2, "R17", "video doorbell: its screen and chime in the kitchen and the master (the kitchen no longer sees the gate)"), ("CAM", 70.2, 24.6, "R17", "covers gate and door"),
+    ("L", 66, 17.0, "R17", ""), ("L", 68.5, 14.0, "R57", ""), ("WL", 59.3, 17.5, "R18", "LED strip under the teak step edge (agari-kamachi): lights the stone floor and marks the step; on the entry switch and a night motion sensor"), ("WL", 60.15, 20.9, "R18", "hidden warm picture light over the uruli niche"), ("L", 66, 21.0, "R17", ""), ("L", 68.5, 21.0, "R17", ""), ("BELL", 63.4, 21.2, "R17", "video doorbell: its screen and chime in the kitchen and the master (the kitchen no longer sees the gate)"), ("CAM", 70.2, 24.6, "R17", "covers gate and door"),
     ("P", 63.4, 24.0, "R17", "outdoor, weatherproof"), ("S", 63.4, 21.5, "R17", ""),
-    ("GL", 70.4, 16.5, "R17", "uplight at the pillar base"), ("GL", 70.4, 21.0, "R17", "uplight at the pillar base"), ("WL", 63.4, 16.3, "R17", "warm brass lantern beside the main door"), ("WL", 63.4, 21.7, "R17", "matching brass lantern on the other side of the door"), ("L", 69.2, 14.7, "R17", "hook and point for a hanging brass lamp (thooku vilakku) on a chain, oil or electric, at the front in the bay south of the steps; the oil cup hangs about 4'-9\" above the floor so it can be lit and filled standing (the chain has a few spare links to adjust): it greets you from the gate"), ("L", 69.2, 22.7, "R17", "hook and point for the second hanging brass lamp, at the front in the bay north of the steps, just in front of the charupadi (not over it), at the same lighting height"),
+    ("GL", 70.4, 16.5, "R17", "uplight at the pillar base"), ("GL", 70.4, 21.0, "R17", "uplight at the pillar base"), ("WL", 63.4, 16.3, "R17", "warm brass lantern beside the main door"), ("WL", 63.4, 21.7, "R17", "matching brass lantern on the other side of the door"), ("L", 69.2, 14.7, "R57", "hook and point for a hanging brass lamp (thooku vilakku) on a chain, oil or electric, at the front in the bay south of the steps; the oil cup hangs about 4'-9\" above the floor so it can be lit and filled standing (the chain has a few spare links to adjust): it greets you from the gate"), ("L", 69.2, 22.7, "R17", "hook and point for the second hanging brass lamp, at the front in the bay north of the steps, just in front of the charupadi (not over it), at the same lighting height"),
     # Site
     ("MTR", 175.6, 27.2, "SITE", "house meter in the gate pillar"), ("MTR", 175.0, 7.0, "SITE", "shop 1 meter"), ("MTR", 175.0, 19.0, "SITE", "shop 2 meter"), ("GL", 175.8, 27.4, "SITE", "gate post light"), ("GL", 175.8, 39.6, "SITE", "gate post light"), ("GL", 100.0, 19.6, "SITE", "car porch light"), ("GL", 144.0, 17.0, "SITE", "workshop verandah light"), ("DB", 137.0, 7.0, "SITE", "workshop sub-board, 3-phase"),
     ("EP", 68.2, 1.5, "SITE", "earth pit 1"), ("EP", 73.5, 1.5, "SITE", "earth pit 2"), ("GL", 8.5, 8.0, "SITE", "back garden"), ("GL", 47.0, 0.5, "SITE", "uplight on the pocket garden (seen from the den)"), ("GL", 10.0, 24.4, "SITE", "low light under the laundry platform edge"),
@@ -901,7 +911,7 @@ ELECTRICAL_F1 = [
     # Upper toilet and upstairs hall
     ("L", 38.25, 8.5, "R39", ""), ("EF", 40.0, 3.4, "R39", "out through the south wall beside the window"), ("G", 40.85, 10.6, "R39", "high on the east wall, out of the shower spray; switch outside, 30 mA RCD"), ("PC", 35.6, 12.0, "R39", "beside the basin, shuttered, 30 mA RCD"), ("WL", 35.6, 10.45, "R39", "mirror light"),
     ("S", 40.6, 12.6, "R34", "toilet switches outside the door, beside it"), ("L", 34.0, 13.8, "R34", ""), ("S", 30.6, 12.6, "R34", "hall light, 2-way with the stair head"),
-    ("L", 55.0, 13.6, "R49", "over the top step"),
+    ("L", 60.75, 13.6, "R49", "over the top step"),
     # Upstairs living
     ("SA", 40.5, 16.5, "R44", "smoke alarm, interlinked with the dining alcove and the kitchen heat alarm"), ("SA", 31.25, 14.5, "R34", "smoke alarm, interlinked"),
     ("F", 43.5, 21.5, "R44", "over the sitting group"), ("L", 37.5, 16.0, "R44", ""), ("L", 46.0, 15.6, "R44", ""), ("S", 41.8, 12.6, "R34", "living lights, 2-way with the terrace door"),
@@ -913,10 +923,10 @@ ELECTRICAL_F1 = [
     ("F", 47.0, 7.8, "R36", ""), ("L", 44.5, 10.2, "R36", "dimmable"), ("L", 47.0, 4.6, "R36", "dimmable"), ("S", 45.8, 12.1, "R36", "at the door, dimmer for the theatre"),
     ("TV", 41.3, 7.67, "R36", "projector on the console: power, HDMI and Cat6 at console height, on a surge protector"), ("P", 41.3, 9.6, "R36", "console"),
     ("P", 52.9, 4.2, "R36", "sofa lamp, beside the sofa"),
-    ("AC", 51.3, 12.1, "R36", "high on the north wall above the window W62, 1.5 ton"), ("ODU", 59.6, 12.0, "R49", "high on brackets on the solid wall at the top of the first flight, over the laundry cabinet, on anti-vibration mounts (its warm air helps the drying)"),
+    ("AC", 51.3, 12.1, "R36", "high on the north wall above the window W62, 1.5 ton"), ("ODU", 55.5, 2.6, "R55", "the theatre AC\'s outdoor unit, on brackets on the outside of the laundry\'s south wall, under the eave"),
     # Covered terrace
     ("F", 52.5, 20.5, "R37", "wet-rated, hung from the steel truss"), ("L", 57.5, 20.0, "R37", "wet-rated"), ("P", 49.4, 22.0, "R37", "weatherproof, by the swing"),
-    ("P16", 59.6, 12.6, "R49", "washing machine, IP55, on its own 30 mA RCD circuit"), ("L", 57.6, 13.6, "R49", "wet-rated, over the laundry"), ("P", 56.4, 12.6, "R49", "weatherproof, IP55"), ("P", 49.4, 24.0, "R37", "weatherproof, for a lamp by the planters"),
+    ("P16", 58.85, 4.4, "R55", "washing machine, IP55, on its own 30 mA RCD circuit"), ("L", 56.0, 8.0, "R55", ""), ("S", 56.3, 12.0, "R55", "inside the door"), ("P", 58.85, 8.6, "R55", "iron, at the folding counter"), ("P", 49.4, 24.0, "R37", "weatherproof, for a lamp by the planters"),
 ]
 
 # Plumbing points: code, x, y, room, note
@@ -941,9 +951,9 @@ PLUMBING_F1 = [
     ("SH", 35.2, 4.6, "R33", "shower: thermostatic mixer and a hand shower on a slide rail (standing or seated), east wet wall"), ("FT", 31.7, 3.4, "R33", "linear shower drain along the south wall, down the same wall as the master bath's"), ("FT", 32.75, 7.8, "R33", "dry zone trap"),
     ("WC", 36.0, 8.25, "R39", "west wet wall, stacked over the ground common toilet WC (one soil stack)"), ("HF", 36.0, 7.3, "R39", ""), ("BS", 35.8, 10.45, "R39", "west wall, facing the door"),
     ("SH", 36.0, 4.6, "R39", "west wet wall, back to back with Bath 2's shower, stacked over the den shower"), ("FT", 38.5, 3.5, "R39", "linear shower drain along the south wall"), ("FT", 38.8, 8.2, "R39", "dry zone trap"),
-    ("FT", 60.5, 24.4, "R37", "terrace floor outlet in the north-east corner, down the north wall to the north grey line (floor-washing water never reaches the sump; only the roof gutters feed it)"), ("TAP", 49.4, 23.6, "R37", "terrace tap (plants, cleaning)"),
-    ("WM", 59.6, 12.6, "R49", "washer inlet + drain: its own 50 mm grey pipe, never the terrace or rain drain (the roof rain feeds the sump)"), ("SK", 57.5, 12.6, "R49", "laundry sink, on the same grey pipe as the washer"),
-    ("FT", 60.4, 13.4, "R49", "laundry floor trap in the terrace's south-east corner (a low fall ridge keeps the laundry floor apart from the rest of the terrace); its grey pipe goes out through the road-side jali's base and down the outside of the stair's east wall, then along the plinth to the south grey line"),
+    ("FT", 62.4, 24.4, "R37", "terrace floor outlet in the north-east corner, down the north wall to the north grey line (floor-washing water never reaches the sump; only the roof gutters feed it)"), ("TAP", 49.4, 23.6, "R37", "terrace tap (plants, cleaning)"),
+    ("WM", 58.85, 4.4, "R55", "washer inlet + drain: its own 50 mm grey pipe, never the terrace or rain drain (the roof rain feeds the sump)"), ("SK", 58.85, 6.5, "R55", "laundry sink, on the same grey pipe as the washer"),
+    ("FT", 57.2, 7.8, "R55", "laundry floor trap; its grey pipe drops down the south wall to the south grey line"),
 ]
 # Pipe runs (schematic): kind, list of points. South walkway: grey y=1.0, soil y=1.8, supply y=2.3 (on plinth face).
 PIPES = [
@@ -959,9 +969,9 @@ PIPES = [
     ("grey", [(7.6, 19.5), (7.6, 0.6), (84.0, 0.6), (85.2, 6.3)]),  # the kitchen line on its own along the south walkway to the banana circle (no mulch pit by the footings: black cotton soil)
     ("grey", [(11.3, 24.6), (10.2, 24.6), (10.2, 26.4)]), ("grey", [(9.4, 23.2), (10.2, 23.2)]),
     ("grey", [(31.7, 3.4), (31.7, 1.0)]), ("grey", [(37.1, 3.5), (37.1, 1.0)]), ("grey", [(37.05, 10.3), (37.05, 1.0)]),
-    ("grey", [(61.4, 13.4), (61.4, 1.0)]),  # the upstairs washer and laundry sink: their own grey downpipe on the outside of the stair's east wall
+    ("grey", [(58.6, 3.4), (58.6, 1.0)]),  # the upstairs washer and laundry sink: their own grey drop down the south wall
     ("grey", [(38.5, 3.5), (38.5, 1.0)]),  # the upstairs baths stack on the ground ones: their soil goes down the x 35.5 wet wall with the ground WCs, their shower drains down the south wall
-    ("grey", [(60.6, 25.4), (60.6, 26.4), (36.6, 26.4)]),  # terrace floor outlet to the north grey line
+    ("grey", [(62.6, 25.4), (62.6, 26.4), (36.6, 26.4)]),  # terrace floor outlet to the north grey line
     ("rain", [(10.0, 0.4), (68.5, 0.4), (68.5, 11.2), (82.0, 17.2), (147.5, 17.6), (150.0, 21.0)]),
     ("rain", [(10.0, 26.8), (74.5, 26.8), (74.5, 13.87)]),
 ]
@@ -1007,7 +1017,7 @@ PHASE1_LIVING = [
     "Splitting into three stages costs about Rs 2-4 lakh more overall (coming back, price rises, some repainting).",
     "Never defer: structure, anti-termite treatment, plinth, waterproofing, the roof, or pipes and conduits buried in walls and slabs.",
 ]
-PHASE2_ROOMS = ("R31", "R45", "R54", "R33", "R36", "R39", "R44", "R34")
+PHASE2_ROOMS = ("R31", "R45", "R54", "R33", "R36", "R39", "R44", "R34", "R55")
 
 HOLD_POINTS = [
     ("Before design freeze", "Soil test report, level survey of plot and road, water quality test (TDS, hardness, fluoride)", "Owner, engineer"),

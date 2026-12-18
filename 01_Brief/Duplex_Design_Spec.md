@@ -115,8 +115,10 @@ x: 12        21        30     35.5   41          49    53      61
 | Theatre | 41–53 × 3–12.33 | 12 × 9'-4" | den | cinema only: screen on the west wall, sofa-cum-bed on the east wall |
 | Upstairs hall | 30–49 × 12.33–15.35 | 19 × 3' | dining alcove | open to the living |
 | Upstairs living | 30–49 × 15.35–25 | 19 × 9'-8" | dining | bookshelf and window seat on the north wall, sitting group east, tea table west |
-| Stair head, covered terrace | 49–61 × 12.33–25 | as before | living | laundry in the stair-head corner |
+| Laundry and store | 53–59 × 3–12.33 | 6 × 9'-4" | the old stair well | washer, sink, folding counter, store shelves; from the stair head |
+| Stair head, covered terrace | 49–63 × 12.33–25 | 14 × 12'-8" | living | 2 ft wider (to x 63, over the living's front wall); drying rails over the stair head |
 
+- **Stair tower (18 Dec 2026):** the south side runs out to x 67 again; the den becomes 18 ft long, and upstairs the old stair well becomes the laundry and store room. Costs: a 4 × 3 ft corner of the verandah for the stair-foot lobby, the tall cupboard at the old stair foot, and a two-storey tower on the front elevation beside the verandah.
 - **Gave way:** the store room, the tub, and the hotel-style suite (the bath now opens off the bedroom, so Bedroom 2 keeps its full 18 ft); the theatre's work end moved into the study.
 - **Structure:** every upstairs wall stands on a ground wall except the walk-in / study wall (on beam FB13 over the kitchen). The frame stays on its lines; the walls on x 30 and x 35.5 sit on secondary beams (FB5, FB6), to be sized by the structural engineer.
 - The notes below this one, and the room table after the sketch, describe the plan before 18 Dec 2026; sheets A-102 to A-107 and the schedules show the current plan.
@@ -143,14 +145,15 @@ x: 12                30      35.5  41         53       61 63      71
 | Dining alcove | 30–41 × 11.5–15.35 | 11 × 3'-10" | open to the dining; the master door on its west side, the wash bay, toilet and the art piece off it |
 | Living | 41–63 × 12.33–25 (less the genkan, pooja, stair foot) | 22 × 12'-8" | TV on the north wall, sofa facing it; the stair foot opens off its south-east |
 | Pooja / genkan | 59–63 × 21–25 / 15.5–21 | 4 × 4 / 4 × 5'-6" | as before |
-| Stair foot | 57.5–63 × 12.33–15.5 | | first step beside the genkan |
+| Stair foot (lobby) | 63–67 × 12.33–15.5 | 4 × 3'-2" | reached from the living beside the genkan; the first step is here, under the poomukham roof |
+| Poomukham south end | 67–71 × 12.5–15.5 | 4 × 3 | the verandah's tea chairs, beside the stair tower |
 | Master bedroom | 12–30 × 3–15.35 | 18 × 12'-4" | 2 ft wider (A+, 18 Dec 2026); door D04 on its east wall, straight off the dining alcove (no entry passage) |
 | Master bath | 30–35.5 × 3–11.5 | 5'-6" × 8'-6" | 1 ft narrower; still in the south-south-west (a south-west-corner bath was rejected for vastu); walk-in shower across the south end, WC and basin on the east wet wall |
 | Common toilet | 35.5–41 × 6.5–10 | 5'-6" × 3'-6" | WC only, entered from the wash bay off the dining and living; back to back with the master WC |
 | Den shower | 35.5–41 × 3–6.5 | 5'-6" × 3'-6" | shower only, entered from the den (D61), so the den has a private shower; fold-down seat, frosted south window |
 | Wash bay | 35.5–41 × 10–11.5 | 5'-6" × 1'-6" | basin on the toilet's outer wall, facing the alcove; the toilet door |
-| Guest room / den | 41–53 × 3–12.33 | 12 × 9'-4" | daybed, TV, wardrobe; window W12 south |
-| Stair | 53–61 × 3–12.33 | 8 × 9'-4" | dog-leg, 8 + 8 risers, rising clockwise: the first flight goes south from the stair foot along x 57.5–61, a right turn on the half landing against the south wall, the second flight north along x 53–57; cupboard (DB, inverter) under the upper flight, a store under the landing |
+| Guest room / den | 41–59 × 3–12.33 | 18 × 9'-4" | 6 ft longer (stair tower, 18 Dec 2026): daybed and wardrobe at the west end, two-seat sofa and TV at the east end; windows W12 and W65 south |
+| Stair | 59–67 × 3–12.33 | 8 × 9'-4" | two-storey stair tower with its own hipped roof, 4 ft in front of the living's front wall; dog-leg, 8 + 8 risers, rising clockwise: up the east lane (x 63.5–67) heading south from the lobby, a right turn on the half landing against the south wall, north up the west lane (x 59–62.5) to the stair head |
 
 **Water counter slimmer, table north (15 Dec 2026).** The dining's water and crockery counter is a freestanding unit 1'-3" deep with glass doors below, against the full south wall (no recess); the table and chairs move 6 in north. The RO purifier hangs on the solid pier east of the window, its tap over the counter.
 
@@ -239,7 +242,7 @@ x: 14            28       34.5    42                 53  57   61      67
 
 - Stair: handrails on both sides of both flights, continuous round the landing; contrasting anti-slip nosings; 16 risers of 7.5 in (the NBC limit, built no steeper); a teak jali window over the half landing (glazed shutters behind, the jali its own guard), the landing kept its full 3'-6" clear.
 - Ground FFL +2 ft above ground. Floor-to-floor height 10 ft, so the first floor is at +12 ft above ground.
-- **Stair (18 Dec 2026):** dog-leg, 3'-6" flights, 16 risers of 7.5 in, 10 in treads, 8 + 8 risers, 8 × 9'-4" overall at x 53–61 × 3–12.33 in the south-east, rising clockwise: south from the stair foot beside the genkan, a right turn on the half landing against the south wall, north up the west flight, arriving on the covered terrace's south strip (provisional).
+- **Stair (18 Dec 2026, stair tower):** dog-leg, 3'-6" flights, 16 risers of 7.5 in, 10 in treads, 8 + 8 risers, 8 × 9'-4" overall at x 59–67 × 3–12.33: a two-storey tower in the south-east, where the old plan's kitchen stood beside the verandah. It rises clockwise: south up the east lane from the stair-foot lobby, a right turn on the half landing against the south wall, north up the west lane to the covered terrace's stair head. The cupboard under the high end of the upper flight (DB, inverter) opens to the living.
 - **Terrace:** waterproofed slab falling 1:80 to a drain at its east edge (the theatre covers the south half, the living the west). Steel posts stand on RCC stubs 6 in above the tiles.
 
 ## Roof

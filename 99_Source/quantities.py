@@ -46,7 +46,7 @@ def take_off():
             for r in ROOMS:
                 L, W = clear_dims(r)
                 finishes[FLOOR_FINISH[r[0]]] = finishes.get(FLOOR_FINISH[r[0]], 0) + L * W
-                if r[0] not in ("R08", "R07", "R53", "R40", "R33", "R39", "R13", "R17", "R37", "R49", "R06"):
+                if r[0] not in ("R08", "R07", "R53", "R40", "R33", "R39", "R13", "R17", "R57", "R37", "R49", "R06"):
                     skirting += 2 * (L + W)
     for k, v in finishes.items():
         q.append(("Floors", k, round(v * 0.0929, 1), "sq m", "Clear room areas; add 5-8% wastage"))

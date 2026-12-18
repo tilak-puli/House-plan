@@ -105,6 +105,10 @@ def _roof_long(e, u, face="N"):
 
     def gable_side():  # poomukham roof, seen side-on: its long slope, the east hip and the gablet at the top
         pd = porch_gablet_d(); pg = gr - ROOF["porch_gablet"]
+        if face == "S" and ROOF.get("tower") and gx2 - pd < 67.375:  # the stair tower stands in front of the poomukham roof: only its east hip shows beyond
+            _poly(e, [(u(67.375, 0), gz), (u(gx2, 0), gz), (u(67.375, 0), gz + (gx2 - 67.375) * TAN)], TILE, lw=0.5)
+            e.line(u(67.375, 0), gz, u(gx2, 0), gz, lw=1.0, color=BROWN)
+            return
         _poly(e, [(u(gx1, 0), gz), (u(gx2, 0), gz), (u(gx2 - pd, 0), pg), (u(gx2 - pd, 0), gr), (u(gx1, 0), gr)], TILE, lw=0.5)
         for i in range(1, 6):
             zz = gz + i * (gr - gz) / 6
@@ -122,12 +126,30 @@ def _roof_long(e, u, face="N"):
         e.line(u(wx2, 0), wz - 0.2, u(wx2, 0), wz - 0.2, lw=1.0, color=BROWN)
 
     # the nearer of the two front roofs is drawn last: the wing on the south face, the gable on the north
+    if face == "N":
+        _tower_roof(e, u, "long")
     for f in ((gable_side, wing_side) if face == "S" else (wing_side, gable_side)):
         f()
     d, zg = gablet_d(), rz - ROOF["gablet"]
     _poly(e, [(u(x1, 0), ez), (u(x2, 0), ez), (u(x2 - d, 0), zg), (u(x2 - d, 0), rz), (u(x1 + d, 0), rz), (u(x1 + d, 0), zg)], TILE)
     e.line(u(x1, 0), ez, u(x2, 0), ez, lw=1.2, color=BROWN)  # fascia + gutter
+    if face == "S":
+        _tower_roof(e, u, "long")
     _chaipu_long(e, u, face)
+
+
+def _tower_roof(e, u, view):
+    """The stair tower's own hip (ridge north-south), seen from the south or north ("long": its hip end) or from the east ("end": its long slope)."""
+    if not ROOF.get("tower"):
+        return
+    x1, x2, y1, y2 = ROOF["tower"]
+    ez = eave_z(); w = min(x2 - x1, y2 - y1) / 2; rz = ez + w * TAN
+    if view == "long":
+        _poly(e, [(u(x1, 0), ez), (u(x2, 0), ez), (u((x1 + x2) / 2, 0), rz)], TILE, lw=0.5)
+        e.line(u(x1, 0), ez, u(x2, 0), ez, lw=1.2, color=BROWN)
+    else:
+        _poly(e, [(u(0, y1), ez), (u(0, y2), ez), (u(0, y2 - w), rz), (u(0, y1 + w), rz)], TILE, lw=0.5)
+        e.line(u(0, y1), ez, u(0, y2), ez, lw=1.2, color=BROWN)
 
 
 def _chaipu_long(e, u, face):
@@ -229,7 +251,7 @@ def elevation(e, face):
     axis, c0 = f["line"]
     if face in ("S", "N"):
         _ground(e, u(8, 0) if face == "S" else u(77, 0), u(77, 0) if face == "S" else u(8, 0))
-        xe = 67 if ROOF.get("wing") else (61 if face == "S" else 63)  # east end of the plinth seen on this face
+        xe = 67 if (ROOF.get("wing") or (face == "S" and ROOF.get("tower"))) else (61 if face == "S" else 63)  # east end of the plinth seen on this face
         lo, hi = sorted((u(12 - 0.375, 0), u(xe + 0.375, 0)))
         e.rect(lo, hi, 0, F, lw=0.6, fill=PLINTH)
         g = _wall_span("G", axis, c0); up = _wall_span("F1", axis, c0)
@@ -237,7 +259,7 @@ def elevation(e, face):
         e.rect(ga, gb, F, F + H, lw=0.6, fill=WALLC)
         if face == "S" and ROOF.get("wing"):  # exposed brick kitchen front, wrapped round the corner
             e.rect(*sorted((u(61, 0), u(67.375, 0))), F, F + H, lw=0.6, fill=LAT)
-        if face == "S" and not ROOF.get("wing"):  # the living's 2 ft front strip, set back behind the stair's corner
+        if face == "S" and not ROOF.get("wing") and not ROOF.get("tower"):  # the living's 2 ft front strip, set back behind the stair's corner
             e.rect(*sorted((u(61.375, 0), u(63.375, 0))), F, F + H, lw=0.3, fill=BACKC)
         if face == "N":  # verandah and kitchen front, set back
             a, b = sorted((u(61, 0), u(67.375 if ROOF.get("wing") else 63.375, 0)))
@@ -249,7 +271,7 @@ def elevation(e, face):
         e.rect(ua, ub, U, UT, lw=0.6, fill=WALLC)
         terrace_open = up[1] < 60  # this side of the front is open terrace, not wall
         if terrace_open:  # back wall of the covered terrace, seen through the open front
-            a, b = sorted((u(up[1] + 0.375, 0), u(61, 0)))
+            a, b = sorted((u(up[1] + 0.375, 0), u(63, 0)))
             e.rect(a, b, U, UT - 0.75, lw=0.3, fill=DARK)
         e.line(min(ga, ua), F + H, max(gb, ub), F + H, lw=0.4, color=GREY)  # band at first-floor level
         with on_floor("F1"):
@@ -259,7 +281,7 @@ def elevation(e, face):
                     _rail_band(e, a, b, U, UT - 0.75, is_jali_rail(ax, cc, s_))
         _posts(e, lambda x, y: u(x, 0), [p for p in TERRACE_POSTS if abs(p[1] - c0) < 0.5])
         if terrace_open:
-            e.rect(*sorted((u(up[1] + 0.375, 0), u(61.4, 0))), UT - 0.75, UT, lw=0.5, fill=colors.HexColor("#7A7A7A"))  # steel edge beam
+            e.rect(*sorted((u(up[1] + 0.375, 0), u(63.4, 0))), UT - 0.75, UT, lw=0.5, fill=colors.HexColor("#7A7A7A"))  # steel edge beam
         _openings_on(face, u, True)
         _roof_long(e, u, face)
         _levels(e, min(u(10, 0), u(71, 0)) - 1.0)
@@ -270,7 +292,8 @@ def elevation(e, face):
         lo, hi = sorted((u(0, 3 - 0.375), u(0, 25 + 0.375)))
         e.rect(lo, hi, 0, F, lw=0.6, fill=PLINTH)
         if east:
-            ly = max(w[3] for w in WALLS_F1 if (w[0], w[1]) == ("Y", 61)) if any((w[0], w[1]) == ("Y", 61) for w in WALLS_F1) else 3 - 0.375
+            EX = 67 if ROOF.get("tower") else 61
+            ly = max(w[3] for w in WALLS_F1 if (w[0], w[1]) == ("Y", EX)) if any((w[0], w[1]) == ("Y", EX) for w in WALLS_F1) else 3 - 0.375
             ta, tb = sorted((u(0, ly), u(0, 25.375)))
             e.rect(ta, tb, U, UT, lw=0.4, fill=DARK)  # covered terrace, open to the east behind its railing
             _rail_band(e, *sorted((u(0, ly), u(0, 25.4))), U, UT - 0.75)
@@ -283,12 +306,13 @@ def elevation(e, face):
             if ly > 3:  # the theatre's east wall and window
                 e.rect(*sorted((u(0, 3 - 0.375), u(0, ly))), U, UT, lw=0.6, fill=WALLC)
                 for w in WINDOWS_F1:
-                    if (w[1], w[2]) == ("Y", 61):
+                    if (w[1], w[2]) == ("Y", EX):
                         _window(e, *sorted((u(0, w[3]), u(0, w[4]))), w, U, True)
             _posts(e, lambda x, y: u(0, y), [p for p in TERRACE_POSTS if p[0] > 60])
-            a, b = sorted((u(0, 3 - 0.375), u(0, 12.5)))
-            e.rect(a, b, F, F + H, lw=0.6, fill=LAT if ROOF.get("wing") else WALLC)  # the kitchen front (brick), or now the stair's east wall
-            a, b = sorted((u(0, 12.5), u(0, 25.375)))
+            ye = 15.5 + 0.375 if ROOF.get("tower") else 12.5
+            a, b = sorted((u(0, 3 - 0.375), u(0, ye)))
+            e.rect(a, b, F, F + H, lw=0.6, fill=LAT if ROOF.get("wing") else WALLC)  # the kitchen front (brick), or now the stair tower's and lobby's east wall
+            a, b = sorted((u(0, ye), u(0, 25.375)))
             e.rect(a, b, F, F + H, lw=0.3, fill=BACKC)
             for d in DOORS:
                 if d[0] == "D01":
@@ -329,6 +353,8 @@ def elevation(e, face):
                 e.line(u(0, yy), 0, u(0, yy), 8.5, lw=0.5, color=colors.HexColor("#6F8E4A"), dash=(2, 1))
             e.text("CREEPER PERGOLA (IN FRONT)", (a + b) / 2, 9.7, 4.2, color=colors.HexColor("#4F6E34"))
         _roof_end(e, u, east)
+        if east:
+            _tower_roof(e, u, "end")
         _levels(e, min(u(0, 0.5), u(0, 27.5)) - 1.0)
         e.hdim(lo, hi, -2.4, "22'-9\" incl. walls", 5)
 
@@ -339,7 +365,7 @@ def sheet_elev_long(c):
         e = Elev(s, 100, 22 * mm, (166 - i * 128) * mm)
         elevation(e, face)
         s.note(FACES[face]["title"].upper(), 22 * mm, (166 - i * 128 + 106) * mm, 9, INK, "Helvetica-Bold")
-    s.note("Two-tier roof: the main hipped roof over the two-storey block (on steel posts over the covered terrace), the low hipped poomukham roof over the 8 ft verandah (and the living's 2 ft front strip), with a jali gablet centred on the main door. Brown line = fascia with gutter.", 22 * mm, 20 * mm, 7, GREY)
+    s.note("Two-tier roof: the main hipped roof over the two-storey block (on steel posts over the covered terrace), the low hipped poomukham roof over the 8 ft verandah (and the living's 2 ft front strip), and the stair tower's own hip crossing the main roof on the south-east. Brown line = fascia with gutter.", 22 * mm, 20 * mm, 7, GREY)
     c.showPage()
 
 
@@ -349,7 +375,7 @@ def sheet_elev_short(c):
         e = Elev(s, 100, (60 + i * 140) * mm, 112 * mm)
         elevation(e, face)
         s.note(FACES[face]["title"].upper(), (40 + i * 140) * mm, 225 * mm, 9, INK, "Helvetica-Bold")
-    tips = ["Plain low hipped poomukham roof over the 8 ft deep verandah. South of it the stair's east wall rises two storeys, 2 ft behind the living front, with a jali window beside the first flight and a 5 ft jali window high in the stair well. The covered terrace (north-east) is open to the road behind a railing, with a jali parapet on the north side and the upstairs living behind it.",
+    tips = ["Plain low hipped poomukham roof over the 8 ft deep verandah. South of it the stair tower rises two storeys, 4 ft in front of the living's front wall, with its own hipped roof, a jali window beside the first flight and a 5 ft jali window high in the stair well; the stair-foot lobby beside it sits under the poomukham roof. The covered terrace (north-east) is open to the road behind a railing, with a jali parapet on the north side and the upstairs living behind it.",
             "Plinth face clad 2 ft in rough stone: the splash zone stays clean and does not erode.",
             "West wall: the first floor has only small high windows on the west (afternoon sun). The creeper pergola shades the ground floor.",
             "Entrance: 3 even risers of 7-1/3 in, 12 in treads, flamed granite with a nosing, handrails both sides; foot-wash tap beside the steps."]
