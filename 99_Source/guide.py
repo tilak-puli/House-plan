@@ -122,7 +122,7 @@ GUIDE = [
     ]),
     ('Wardrobes and dressing', [
         ('Clothes stored in a walk-in only one person can use.',
-         'The ground master has a 6 ft divider wardrobe between its sleeping and sitting zones; the small room a 3 ft wardrobe on its east wall; Bedroom 2 has an 8 ft sliding wardrobe on its north wall; coats and shoes go in the genkan shoe bench.', 'A-108'),
+         'The ground master has a 6 ft divider wardrobe between its sleeping and sitting zones; the small room a 3 ft wardrobe on its east wall; Bedroom 2 has a walk-in wardrobe (9 x 9 ft 8 in) off its north wall, shelves on one side and hanging on the other; coats and shoes go in the genkan shoe bench.', 'A-108'),
         ('Dressing mirror lit from behind.',
          'Mount the mirror light above or beside the mirror.', 'E-101, E-102'),
     ]),
@@ -142,15 +142,15 @@ GUIDE = [
         ("Black or glossy tiles and chrome fittings with Guntur's hard water: white scale shows everywhere.",
          'Use light matt tiles and matt / PVD fittings, plus a softener if hardness is high.', 'A-108, P-101'),
         ('Bath over a bedroom or the living: a leak shows on the ceiling below.',
-         'The upper bath sits over the den, a dry room: cast its slab sunk 9 in, waterproof it with upturns, flood-test it 48 h before tiling, and run its WC pipe straight out through the west wall to the soil line outside.', 'A-109, P-101'),
+         'Both upper baths stack straight over the ground baths (one wet wall at x 35.5), never over a room: cast their slabs sunk 4 in, waterproof them with upturns, flood-test them 48 h before tiling, and drop their WCs down the same stacks as the ground WCs.', 'A-109, P-101'),
         ('No backing for grab bars later.',
          'Fix blocking in the walls beside the WC and shower now.', 'A-502/5'),
     ]),
-    ('Theatre + work room (first floor)', [
+    ('Theatre and study (first floor)', [
         ('A TV room that is too bright to watch in the day.',
-         'Blackout blinds on the south and east windows, a dimmer at the door, and the screen on the solid west wall (the stair side); the east window behind the sofa is blacked out for films.', 'A-104'),
+         'Blackout blinds on the south and north windows, a dimmer at the door, and the screen on the solid west wall; the sofa on the east wall faces it.', 'A-104'),
         ('Window behind the desk screen (silhouette on video calls) or in front of it (glare).',
-         'The desks sit under the south window, lit from the side, so screens face the room without glare or a silhouette on calls; the deep eave keeps the sun off.', 'A-104'),
+         'The work desk moves to the study, under its north window: even north light, no sun on the screen.', 'A-104'),
         ('Not enough power or data.',
          'Fit a UPS socket, a normal socket and a Cat6 point at the desk, with the router on the inverter.', 'E-103'),
     ]),
