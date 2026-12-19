@@ -146,11 +146,11 @@ GUIDE = [
         ('No backing for grab bars later.',
          'Fix blocking in the walls beside the WC and shower now.', 'A-502/5'),
     ]),
-    ('Theatre and study (first floor)', [
+    ('Theatre and desk (first floor)', [
         ('A TV room that is too bright to watch in the day.',
          'Blackout blinds on the south and north windows, a dimmer at the door, and the screen on the solid west wall; the sofa on the east wall faces it.', 'A-104'),
         ('Window behind the desk screen (silhouette on video calls) or in front of it (glare).',
-         'The work desk moves to the study, under its north window: even north light, no sun on the screen.', 'A-104'),
+         'The work desk sits in the bedroom\'s north end, under its north window: even north light, no sun on the screen.', 'A-104'),
         ('Not enough power or data.',
          'Fit a UPS socket, a normal socket and a Cat6 point at the desk, with the router on the inverter.', 'E-103'),
     ]),

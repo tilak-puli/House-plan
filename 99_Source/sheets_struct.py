@@ -78,7 +78,7 @@ def _beams(pl, level, tags=True):
 
 BEAM_TAG_AT = {  # where a beam's tag would land on a column or another tag
     "FB1": (47.5, 3), "FB2": (45.5, 25), "FB3": (12, 20), "FB4": (61, 8), "FB5": (28, 17.5), "FB6": (34.5, 8), "FB7": (42, 6),
-    "FB8": (39, 12.33), "FB9": (57.5, 12.33), "FB11": (49, 17), "FB12": (24.5, 15), "FB13": (20.5, 20), "FB14": (31.25, 18),
+    "FB8": (39, 12.33), "FB9": (57.5, 12.33), "FB11": (49, 17), "FB12": (24.5, 15), "FB13": (35, 19), "FB14": (31.25, 18),
     "RB1": (47.5, 3), "RB2": (45.5, 25), "RB3": (12, 20), "RB4": (28, 17.5), "RB5": (34.5, 7.5), "RB6": (34.5, 22), "RB7": (42, 6),
     "RB8": (39, 12.33), "RB9": (61, 6), "RB10": (49, 17), "RB11": (24.5, 15), "RB12": (20.5, 20), "RB13": (31.25, 11.5), "RB14": (31.25, 18),
     
@@ -194,7 +194,7 @@ def sheet_structure(c):
         "<b>Stair well (south-east, 18 Dec 2026).</b> The stair sits in the 8 ft bay between C6, C7, C10 and C11; FB9 and FB16 edge the well, FB4 runs on its east wall. "
         "The old well (x 34.5-42) is floored: the theatre runs from x 34.5 to x 53 on FB6, FB8 and FB16, with C5-C9 (beam FB7) across its middle. No column stands in the dining or the dining alcove: C14 was dropped when the master entry went, and FB6 spans 13.4 ft from C8 to C17; C13 sits in the band wall just west of x 28, clear of the master door.",
         "<b>Long spans.</b> North wall C17-C18, 14.5 ft (the dining window W63 and the living window W09 leave no pier); x 28 line: one column (C13) at the band wall, in solid wall; cross beams at y 11.5 and y 18 tie it to the x 34.5 columns. The y 15 beam spans 16 ft from C12 to C13 and the north wall 16 ft from C15 to C16; the x 20.5 wall beam rests on both. "
-        "Beams FB4 and FB11-FB13 carry the upstairs walls that have no wall below; the store wall (y 11.5) stands on the slab over the master bath wall.",
+        "Beams FB4, FB11 and FB13 carry the upstairs walls that have no wall below; the store wall (y 11.5) stands on the slab over the master bath wall.",
         "<b>Terrace roof.</b> One steel post at its north-east corner, on column stub C19; the stair well's corner column C11 carries its south-east corner "
         "and the upstairs living's corner (C18) its north-west one, so the north edge beam spans 12 ft with no mid post. The living's 2 ft front strip and the verandah are single storey: "
         "9 in load-bearing brick on an RCC bond beam, and the verandah's four timber pillars on the plinth beam (the old kitchen front is gone).",

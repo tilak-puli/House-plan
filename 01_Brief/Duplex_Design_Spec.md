@@ -35,7 +35,7 @@ Current version, 18 Dec 2026: the north band ground floor (option A, see "Ground
 | Wash deck (back garden, 18 Dec 2026) | 9–11.6 × 15–22: flamed granite 6 in below the kitchen, outside the kitchen back door D57 on the west wall, under the chaipu; a low tap with a hand shower, a stool and a grab bar; the grease trap beside it and the LPG cage in the north-west corner |
 | Side walkways | 3 ft south; 2'-3" to 4'-2" north (the boundary slants) |
 | Ground floor | 1,166 sq ft |
-| First floor, enclosed | about 765 sq ft (Bedroom 2 with walk-in and bath, study, toilet, hall, living, theatre) plus the stair |
+| First floor, enclosed | about 765 sq ft (Bedroom 2 with walk-in and bath, toilet, hall, living, theatre, laundry) plus the stair |
 | First floor, living, theatre and covered terrace | living 19 × 9'-8" and theatre 12 × 9'-4" (enclosed), covered terrace and stair head 12 × 12'-8" (open) |
 
 ## Site (sheet A-101)
@@ -92,35 +92,36 @@ Current version, 18 Dec 2026: the north band ground floor (option A, see "Ground
 - **Upstairs (18 Dec 2026, owner, option U-A):** re-planned so every room stacks on the ground floor and nothing wet sits over the kitchen.
 
 ```
-x: 12        21        30     35.5   41          49    53      61
-   ┌─────────┬─────────┬─────────────────────────┬────────────┐ y 25
-   │ WALK-IN │ STUDY   │ UPSTAIRS LIVING          │ COVERED    │
-   │ 9 x 9'8"│ 9 x 9'8"│ 19 x 9'8"                │ TERRACE    │
-   │         │  chimney▪ (books, window seat, sofa)│            │
-   ├───D─────┴─────────┤                          ├────────────┤ y 15.35 / 16
-   │ BEDROOM 2         D   upstairs hall           │ stair head │
-   │ 18 x 12'4"        ├──────┬──────D┬──────D───┤ + laundry  │ y 12.33
-   │ (bed head south)  D BATH │UPPER  │ THEATRE   │ STAIR ▲    │
-   │                   │ 2    │TOILET │ 12 x 9'4" │            │
-   └───────────────────┴──────┴───────┴──────────┴────────────┘ y 3
+x: 12                        30     35.5          49    53   59     67
+   ┌─────────────────────────┬──────┬────────────┬────────────────┐ y 25
+   │ BEDROOM 2               │WALK- │ UPSTAIRS    │ COVERED        │
+   │ 18 x 22, full width     │ IN   │ LIVING      │ TERRACE        │
+   │ desk + reading (north)  │5'6"x │ 13'6" x 9'8"│                │
+   │               chimney ▪ │12'8" │ (books, seat│                │
+   │                         │      │  sofa east) │   stair head   │
+   │                         D──────D  hall       │                │ y 15.35
+   │ (bed head south)        ├─D────┼──────┬──D───┤──────┬───────┤ y 12.33
+   │                         │ BATH │UPPER │THEATRE│LAUN- │ STAIR │
+   │                         │  2   │TOILET│12x9'4"│ DRY  │ TOWER │
+   └─────────────────────────┴──────┴──────┴───────┴──────┴───────┘ y 3
 ```
 
 | Room | Extent (x × y) | Size | Over | Notes |
 |---|---|---|---|---|
-| Bedroom 2 | 12–30 × 3–15.35 | 18 × 12'-4" | master | bed head south between the two jali windows; door from the hall |
-| Bedroom 2 bath | 30–35.5 × 3–12.33 | 5'-6" × 9'-4" | master bath | from the bedroom; walk-in shower across the south end, WC and basin on the east wet wall; no tub (too narrow) |
-| Walk-in wardrobe | 12–21 × 15.35–25 | 9 × 9'-8" | kitchen | from the bedroom; shelves west, hanging east, drawers under the north window |
-| Study | 21–30 × 15.35–25 | 9 × 9'-8" | kitchen | desk under the north window, hobby counter, bookshelf; the kitchen chimney shaft boxed in its south-east corner |
+| Bedroom 2 | 12–30 × 3–25 | 18 × 22 | master + kitchen | full width (18 Dec 2026): bed head south between the two jali windows; desk under the north window, reading chair and bookshelf in the north-west corner; the kitchen chimney shaft boxed in its east wall; door from the walk-in |
+| Bedroom 2 bath | 30–35.5 × 3–12.33 | 5'-6" × 9'-4" | master bath | from the walk-in, beside the bedroom door; walk-in shower across the south end, WC and basin on the east wet wall |
+| Walk-in wardrobe | 30–35.5 × 12.33–25 | 5'-6" × 12'-8" | dining | the suite's entry from the upstairs hall (hotel-style): the bath and the bedroom open off it side by side; hanging run on the east wall, shelves on the north |
 | Upper toilet | 35.5–41 × 3–12.33 | 5'-6" × 9'-4" | common toilet + den shower | WC, basin and a shower, from the hall |
 | Theatre | 41–53 × 3–12.33 | 12 × 9'-4" | den | cinema only: screen on the west wall, sofa-cum-bed on the east wall |
-| Upstairs hall | 30–49 × 12.33–15.35 | 19 × 3' | dining alcove | open to the living |
-| Upstairs living | 30–49 × 15.35–25 | 19 × 9'-8" | dining | bookshelf and window seat on the north wall, sitting group east, tea table west |
+| Upstairs hall | 35.5–49 × 12.33–15.35 | 13'-6" × 3' | dining alcove | open to the living |
+| Upstairs living | 35.5–49 × 15.35–25 | 13'-6" × 9'-8" | dining | bookshelf on the west wall, window seat under the north window, sofa east |
 | Laundry and store | 53–59 × 3–12.33 | 6 × 9'-4" | the old stair well | washer, sink, folding counter, store shelves; from the stair head |
 | Stair head, covered terrace | 49–63 × 12.33–25 | 14 × 12'-8" | living | 2 ft wider (to x 63, over the living's front wall); drying rails over the stair head |
 
+- **Bedroom 2 full width (18 Dec 2026, owner):** no extra rooms upstairs: the study goes, and Bedroom 2 runs the full 22 ft from the south wall to the north wall over the master and the kitchen. The walk-in moves over the dining between the bedroom and the living and becomes the suite's entry from the hall, so the walk-in and the bath sit side by side, hotel-style. The bath and the upper toilet stay over the ground baths. The upstairs living is 5'-6" narrower (13'-6" × 9'-8"); the tea table goes. Beam FB13 moves to x 35.5 under the walk-in's east wall.
 - **Stair tower (18 Dec 2026):** the south side runs out to x 67 again; the den becomes 18 ft long, and upstairs the old stair well becomes the laundry and store room. Costs: a 4 × 3 ft corner of the verandah for the stair-foot lobby, the tall cupboard at the old stair foot, and a two-storey tower on the front elevation beside the verandah.
 - **Gave way:** the store room, the tub, and the hotel-style suite (the bath now opens off the bedroom, so Bedroom 2 keeps its full 18 ft); the theatre's work end moved into the study.
-- **Structure:** every upstairs wall stands on a ground wall except the walk-in / study wall (on beam FB13 over the kitchen). The frame stays on its lines; the walls on x 30 and x 35.5 sit on secondary beams (FB5, FB6), to be sized by the structural engineer.
+- **Structure:** every upstairs wall stands on a ground wall except the walk-in / living wall (on beam FB13 over the dining). The frame stays on its lines; the walls on x 30 and x 35.5 sit on secondary beams (FB5, FB6), to be sized by the structural engineer.
 - The notes below this one, and the room table after the sketch, describe the plan before 18 Dec 2026; sheets A-102 to A-107 and the schedules show the current plan.
 
 ```
@@ -275,7 +276,7 @@ Rough 2026 village rates around Guntur. Built in one go the house is about Rs 43
 |---|---|---|
 | 1. Move in | Ground floor with basic finishes (vitrified tiles, one coat of paint, granite counter with open shelves, ceilings only in baths); footings, columns, slab and stair for two floors; frame to roof level; tiled roof, front gable and covered terrace; whole first-floor slab waterproofed; upstairs an open covered deck with temporary railings and a grille gate at the stair head; site works | Rs 30-34 lakh |
 | 2. Upstairs shell and upgrades (1-2 years later) | First-floor outer walls and windows; kitchen cabinets, wardrobes, jali screens; room ceilings, final paint, floor upgrades | Rs 7-11 lakh |
-| 3. First-floor fit-out | Inner walls (Bedroom 2, walk-in, study, bath, toilet, living, theatre), doors, wet-room waterproofing and fittings, floors, plaster and paint, ceilings, wiring, ACs, wardrobes, desks | Rs 7-10 lakh |
+| 3. First-floor fit-out | Inner walls (Bedroom 2, walk-in, bath, toilet, living, theatre), doors, wet-room waterproofing and fittings, floors, plaster and paint, ceilings, wiring, ACs, wardrobes, desks | Rs 7-10 lakh |
 
 Build in stage 1 so the later stages are easy:
 - Plan approval for the full two-storey house.
