@@ -3,29 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kerala Home, Phase 1</title>
-<meta http-equiv="refresh" content="0; url=04_3D/KH-P1_3D_Model.html">
+<title>Kerala Home: all 3D designs</title>
+<meta name="description" content="Every design option for a Kerala-style home in Guntur, each with an interactive 3D model and a drawing set.">
 <style>
-:root{--bg:#F3F5F2;--fg:#1F2420;--muted:#5E665F;--accent:#2F6B4F}
-@media (prefers-color-scheme:dark){:root{--bg:#151917;--fg:#E7ECE8;--muted:#A0A9A2;--accent:#7FB89A}}
-body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-main{max-width:40rem;margin:0 auto}
-a{color:var(--accent)}
-p{color:var(--muted)}
+:root{color-scheme:light dark;--bg:light-dark(#F3F5F2,#151917);--card:light-dark(#FFFFFF,#1E2420);--ink:light-dark(#1F2420,#E7ECE8);--muted:light-dark(#5E665F,#A0A9A2);--accent:light-dark(#2F6B4F,#7FB89A);--roof:light-dark(#B5532F,#D9845F);--line:light-dark(#DCE2DC,#2C342F)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--accent);color:light-dark(#fff,#10241A);padding:40px 16px 32px}
+header div,main{max-width:1100px;margin:0 auto}
+h1{margin:0 0 8px;font-size:clamp(30px,5vw,46px);line-height:1.08}
+header p{margin:0;max-width:44rem;opacity:.9}
+main{padding:28px 16px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+article h2{margin:0;font-size:21px;line-height:1.2}
+.tag{align-self:flex-start;font-size:13px;color:var(--roof);font-weight:600}
+article p{margin:0;color:var(--muted);flex:1}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;text-decoration:none;font-weight:600}
+.links a.go{background:var(--accent);color:light-dark(#fff,#10241A)}
+.links a.pdf{border:1px solid var(--line);color:var(--ink)}
+a:focus-visible{outline:3px solid var(--roof);outline-offset:2px}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
 </style>
 </head>
 <body>
-<main>
-  <h1>Kerala Home, Phase 1</h1>
-  <p>Opening the interactive 3D model…</p>
-  <ul>
-    <li><a href="04_3D/KH-P1_3D_Model.html">Interactive 3D model</a> (walk in, lift the roof, change the look and the time of day)</li>
-    <li><a href="02_Drawings/PDF/KH-P1_Drawing_Set_RevB.pdf">Drawing set (PDF)</a></li>
-    <li><a href="duplex/">Duplex option A</a>: kitchen in the south-east (3D model and drawings)</li>
-    <li><a href="duplex-northband/">Duplex option B</a>: north band, kitchen in the north-west (3D model and drawings)</li>
-    <li><a href="duplex-optionc/">Option C</a>: a single-storey 2 BHK now, a first floor later, outside stair (3D model and drawings)</li>
-    <li><a href="https://github.com/tilak-puli/House-plan">Project files on GitHub</a></li>
-  </ul>
-</main>
+<header><div>
+  <h1>Kerala Home: all 3D designs</h1>
+  <p>Every option for the Kerala-style home in Guntur. Open a 3D model to walk in, lift the roof, change the look and the time of day; each has its drawing set.</p>
+</div></header>
+<main><div class="grid" id="grid"></div></main>
+<footer>Illustrative models and pre-construction drafts for review, not construction drawings. <a href="https://github.com/tilak-puli/House-plan">Project files on GitHub</a>.</footer>
+<script>
+{
+const designs=[
+ {name:"Option C: single storey now, first floor later",tag:"Latest",dir:"duplex-optionc/",
+  text:"A 2 BHK on one floor: master in the south-west, two 8 × 8 ft baths and a work corner on the south, bedroom 2 on the north, the south-east kitchen at the front. An RCC slab ready for a first floor, and an outside stair from the verandah to a roof terrace."},
+ {name:"Duplex option B: north band",tag:"Two storeys",dir:"duplex-northband/",
+  text:"Living, dining and the kitchen in the north-west along the north; the master, den, baths and the stair tower along the south. Upstairs living, a theatre, a study and a covered terrace."},
+ {name:"Duplex option A: kitchen in the south-east",tag:"Two storeys",dir:"duplex/",
+  text:"A 55 × 22 ft two-level house with the kitchen in the south-east, an open upstairs living, a theatre and work room and a covered terrace, on the 170 ft deep plot."},
+ {name:"Phase 1: the first single-storey plan",tag:"Earlier plan",dir:"",
+  text:"The original Rev B plan: a furnished 62 × 22 ft single-storey house with clay tiles on a steel-truss roof, drawn for a 27 × 75 ft plot."}];
+document.getElementById("grid").innerHTML=designs.map(d=>`<article>
+  <span class="tag">${d.tag}</span><h2>${d.name}</h2><p>${d.text}</p>
+  <div class="links"><a class="go" href="${d.dir}04_3D/KH-P1_3D_Model.html">Open 3D model</a><a class="pdf" href="${d.dir}02_Drawings/PDF/KH-P1_Drawing_Set_RevB.pdf">Drawings (PDF)</a></div>
+</article>`).join("");
+}
+</script>
 </body>
 </html>
