@@ -78,7 +78,7 @@ def sheet_power(c, num="E-103", title="Power, AC and data"):
         "AC indoor units never above the bed head or desk chair: cold draught on the head is the common complaint.",
         "Living: TV point with data and 2 sockets behind the TV console; Cat6 from the router to the TV and to the work corner's desk; Wi-Fi access point in the passage.",
         "Kitchen: 5-6 counter sockets at 42 in, 16 A for the fridge, chimney and microwave / OTG; none within 2 ft of the sink.",
-        "DB in a shallow cupboard at the dining's west end (central, dry) with 25% spare ways and room for a first-floor sub-board later; meter at the gate; 2 earth pits; surge protector.",
+        "DB in a ventilated section at the north end of the dining's full-height store (central, dry, clear of the way to the bedrooms) with 25% spare ways and room for a first-floor sub-board later; meter at the gate; 2 earth pits; surge protector.",
         "Empty 25 mm conduits from the roof (solar PV), gate (CCTV, bell, intercom) and sump (pump controller) to the DB.",
     ]
     s.bullets(tips, 120 * mm, 66 * mm, 205 * mm, 6.6, title="Power notes")

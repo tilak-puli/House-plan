@@ -8,6 +8,11 @@ Feet. x runs from the west (back) boundary toward the road on the east; y from t
 
 **Applied to the model, the 3D model, the drawings, the schedules and the spec on 20 Dec 2026 (owner: "update all files with this plan").** Keep editing here for the next round.
 
+Next round (20 Dec 2026, owner):
+  - Main door: one 4 ft opening with a pair of 2 ft leaves meeting in the middle. It was drawn as two separate 2 ft doors side by side, which read as two gaps with a post between them.
+  - The DB cupboard at the mouth of the passage (F57) goes: it narrowed the way from the living to the bedrooms. The DB, the router and the inverter move into a ventilated section at the north end of the dining's full-height store.
+
+
 
 - Draft started 20 Dec 2026 from the built option C (2 BHK, baths 2 ft east, bedroom 2 at 11 ft).
 - Changes since the build (20 Dec 2026):
@@ -73,8 +78,7 @@ Axis X: the wall runs along x at y = At. Axis Y: it runs along y at x = At.
 
 | ID | Wall | At | From | To | Opens | Hinge | Note |
 |---|---|---|---|---|---|---|---|
-| D01 | Y | 63 | 16.75 | 18.75 | -1 | start | Main entrance, a pair of 2 ft leaves (traditional Kerala door) |
-| D01B | Y | 63 | 18.75 | 20.75 | -1 | end | Main entrance, second leaf |
+| D01 | Y | 63 | 16.75 | 20.75 | -1 | both | Main entrance, 4 ft, one opening with a pair of 2 ft leaves meeting in the middle (traditional Kerala door) |
 | D57 | X | 3 | 53.45 | 55.95 | -1 | start | Kitchen garden door to the wash deck in the south walkway |
 | D04 | Y | 27.5 | 11.25 | 14 | -1 | start | Master bedroom |
 | D45 | Y | 12 | 10.4 | 12.9 | +1 | start | Garden door from the master onto the engawa deck, glazed with shading (west sun) |
@@ -123,7 +127,6 @@ Axis X: the wall runs along x at y = At. Axis Y: it runs along y at x = At.
 | F16 | WC | Common bath | 28.7 | 29.9 | 9.17 | 10.79 |
 | F17 | Wash basin | Common bath | 33.79 | 35.29 | 4.6 | 7.1 |
 | F117 | Wardrobe, loft over | Bedroom 2 | 39.95 | 41.79 | 14.71 | 20.2 |
-| F57 | DB cupboard | Dining (west end) | 35.8 | 38.2 | 13.3 | 14.29 |
 | F48 | WC | Master bath | 25.1 | 26.3 | 9.17 | 10.79 |
 | F49 | Vanity | Master bath | 19.71 | 21.21 | 4.2 | 6.7 |
 | F180 | Shower niche | Master bath | 27.06 | 27.21 | 3.8 | 4.8 |
@@ -182,7 +185,7 @@ Axis X: the wall runs along x at y = At. Axis Y: it runs along y at x = At.
 | F216 | Shower | Master bath | 23.7 | 27.21 | 3.375 | 6.85 |
 | F217 | Shower | Common bath | 27.79 | 31.3 | 3.375 | 6.85 |
 | F218 | Bedside shelf | Bedroom 2 | 27.75 | 28.85 | 16.8 | 17.4 |
-| F220 | Full-height store | Dining (west end) | 35.71 | 37.71 | 3.375 | 10.6 |
+| F220 | Full-height store (DB and inverter in its north end) | Dining (west end) | 35.71 | 37.71 | 3.375 | 10.6 |
 | F221 | Wardrobe | Work corner | 12.4 | 14.4 | 3.4 | 9 |
 | F222 | Fold-down seat | Master bath | 25.9 | 27.21 | 4.2 | 5.7 |
 | F223 | Fold-down seat | Common bath | 27.79 | 29.1 | 4.2 | 5.7 |

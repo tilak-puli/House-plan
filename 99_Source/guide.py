@@ -50,7 +50,7 @@ GUIDE = [
         ('Large west or south glazing: the room overheats in April-May.',
          'Glaze to the north; light from the east comes in through the main door and poomukham; south only through jalis and sunshaded windows.', 'A-201'),
         ('Main door swinging into the sofa or the DB.',
-         'Check door swings against the furniture; the DB is in a shallow cupboard at the dining\'s west end, away from the doors and the pooja.', 'A-104, E-103'),
+         'Check door swings against the furniture; the DB is in a ventilated section of the dining\'s full-height store, out of the way to the bedrooms and away from the doors and the pooja.', 'A-104, E-103'),
     ]),
     ('Outside stair, attic and roof terrace', [
         ('Uneven risers or a short landing: people trip, a tank or a panel cannot be carried up.',
@@ -150,7 +150,7 @@ GUIDE = [
         ('Nowhere to sit and work but the dining table.',
          'The master\'s work corner in the south-west: a 4 ft desk under the shaded south window and a second wardrobe, open to the bedroom, beside the master bath.', 'A-104'),
         ('Not enough power or data.',
-         'Desk sockets with data at the work corner, the router central in the DB cupboard, on the inverter.', 'E-103'),
+         'Desk sockets with data at the work corner, the router central in the store\'s DB section, on the inverter.', 'E-103'),
     ]),
     ('Doors and windows', [
         ('Solid walls and closed doors between rooms: no breeze crosses the house at night.',

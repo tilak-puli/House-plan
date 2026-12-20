@@ -200,6 +200,18 @@ class Plan:
                             self.line(cc, h, cc + sw * q, h + sg * 0.12, lw=0.5); self.line(cc + sw * q, h + sg * 0.12, cc, h + sg * 0.24, lw=0.5)
                     if tags: self.text(did, *(((s0 + e0) / 2, cc - sw * 0.9) if axis == "X" else (cc - sw * 1.1, (s0 + e0) / 2)), 5.5, color=ACC)
                     continue
+                if did in DOUBLE_LEAF:  # a pair of leaves, one from each jamb, meeting in the middle
+                    q = w / 2; r = q * self.k
+                    for h, sg in ((s0, 1), (e0, -1)):
+                        if axis == "X":
+                            hx, hy = self.p(h, cc); self.line(h, cc, h, cc + sw * q, lw=0.5)
+                            st = (0 if sw > 0 else 270) if sg > 0 else (90 if sw > 0 else 180)
+                        else:
+                            hx, hy = self.p(cc, h); self.line(cc, h, cc + sw * q, h, lw=0.5)
+                            st = (0 if sw > 0 else 90) if sg > 0 else (270 if sw > 0 else 180)
+                        c.setDash(1.5, 1); c.arc(hx - r, hy - r, hx + r, hy + r, st, 90); c.setDash()
+                    if tags: self.text(did, *(((s0 + e0) / 2, cc - sw * 1.0) if axis == "X" else (cc - sw * 1.1, (s0 + e0) / 2)), 5.5, color=ACC)  # outside the swing, clear of the room name
+                    continue
                 h = e0 if did in HINGE_AT_END else s0
                 if axis == "X":
                     hx, hy = self.p(h, cc)

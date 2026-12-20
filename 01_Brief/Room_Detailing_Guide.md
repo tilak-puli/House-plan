@@ -78,7 +78,7 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Glaze to the north; light from the east comes in through the main door and poomukham; south only through jalis and sunshaded windows.  
    *Shown on: A-201*
 22. **Avoid:** Main door swinging into the sofa or the DB.  
-   **Do:** Check door swings against the furniture; the DB is in a shallow cupboard at the dining's west end, away from the doors and the pooja.  
+   **Do:** Check door swings against the furniture; the DB is in a ventilated section of the dining's full-height store, out of the way to the bedrooms and away from the doors and the pooja.  
    *Shown on: A-104, E-103*
 
 ## Outside stair, attic and roof terrace
@@ -220,7 +220,7 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** The master's work corner in the south-west: a 4 ft desk under the shaded south window and a second wardrobe, open to the bedroom, beside the master bath.  
    *Shown on: A-104*
 64. **Avoid:** Not enough power or data.  
-   **Do:** Desk sockets with data at the work corner, the router central in the DB cupboard, on the inverter.  
+   **Do:** Desk sockets with data at the work corner, the router central in the store's DB section, on the inverter.  
    *Shown on: E-103*
 
 ## Doors and windows

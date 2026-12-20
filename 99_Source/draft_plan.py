@@ -143,18 +143,21 @@ def render():
                     p, q = P(c + off, s_), P(c + off, e_)
                 o.append(f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}" stroke="#8a5a2b" stroke-width="2"/>')
         else:
-            h = e_ if hinge_end else s_
-            f = s_ if hinge_end else e_
-            if ax == "X":
-                hp, tip, free = (h, c), (h, c + sw * w), (f, c)
-            else:
-                hp, tip, free = (c, h), (c + sw * w, h), (c, f)
-            p0, p1, p2 = P(*hp), P(*tip), P(*free)
-            o.append(f'<line x1="{p0[0]:.1f}" y1="{p0[1]:.1f}" x2="{p1[0]:.1f}" y2="{p1[1]:.1f}" stroke="#8a5a2b" stroke-width="2"/>')
-            # arc from tip to free jamb; choose sweep so the arc bulges away from the wall
-            cross = (p1[0] - p0[0]) * (p2[1] - p0[1]) - (p1[1] - p0[1]) * (p2[0] - p0[0])
-            r = w * S
-            o.append(f'<path d="M{p1[0]:.1f},{p1[1]:.1f} A{r:.1f},{r:.1f} 0 0 {1 if cross > 0 else 0} {p2[0]:.1f},{p2[1]:.1f}" fill="none" stroke="#8a5a2b" stroke-width="0.8" stroke-dasharray="3,2"/>')
+            mid = (s_ + e_) / 2
+            # a pair of leaves meets in the middle; a single leaf swings from one jamb
+            leaves = [(s_, mid), (e_, mid)] if d.get("Hinge") == "both" else [((e_, s_) if hinge_end else (s_, e_))]
+            for h, f in leaves:
+                lw = abs(f - h)
+                if ax == "X":
+                    hp, tip, free = (h, c), (h, c + sw * lw), (f, c)
+                else:
+                    hp, tip, free = (c, h), (c + sw * lw, h), (c, f)
+                p0, p1, p2 = P(*hp), P(*tip), P(*free)
+                o.append(f'<line x1="{p0[0]:.1f}" y1="{p0[1]:.1f}" x2="{p1[0]:.1f}" y2="{p1[1]:.1f}" stroke="#8a5a2b" stroke-width="2"/>')
+                # arc from tip to free edge; choose sweep so the arc bulges away from the wall
+                cross = (p1[0] - p0[0]) * (p2[1] - p0[1]) - (p1[1] - p0[1]) * (p2[0] - p0[0])
+                r = lw * S
+                o.append(f'<path d="M{p1[0]:.1f},{p1[1]:.1f} A{r:.1f},{r:.1f} 0 0 {1 if cross > 0 else 0} {p2[0]:.1f},{p2[1]:.1f}" fill="none" stroke="#8a5a2b" stroke-width="0.8" stroke-dasharray="3,2"/>')
         m = P((s_ + e_) / 2, c) if ax == "X" else P(c, (s_ + e_) / 2)
         o.append(f'<text x="{m[0] + (0 if ax == "X" else 9):.1f}" y="{m[1] + (11 if ax == "X" else 3):.1f}" font-size="7.5" fill="#8a5a2b" text-anchor="middle">{d["ID"]}</text>')
     for cc in cols:

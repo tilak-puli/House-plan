@@ -73,8 +73,6 @@
 <rect x="545.4" y="459.8" width="33.0" height="55.0" fill="#ffffff" stroke="#5b8c73" stroke-width="1"/>
 <text x="561.9" y="490.3" font-size="8.5" fill="#2f6048" text-anchor="middle">Wash</text>
 <rect x="680.9" y="171.6" width="40.5" height="120.8" fill="#ffffff" stroke="#5b8c73" stroke-width="1"/>
-<rect x="589.6" y="301.6" width="52.8" height="21.8" fill="#ffffff" stroke="#5b8c73" stroke-width="1"/>
-<text x="616.0" y="315.5" font-size="8.5" fill="#2f6048" text-anchor="middle">DB</text>
 <rect x="354.2" y="378.6" width="26.4" height="35.6" fill="#ffffff" stroke="#5b8c73" stroke-width="1"/>
 <text x="367.4" y="399.4" font-size="8.5" fill="#2f6048" text-anchor="middle">WC</text>
 <rect x="235.6" y="468.6" width="33.0" height="55.0" fill="#ffffff" stroke="#5b8c73" stroke-width="1"/>
@@ -243,14 +241,12 @@
 <text x="983.4" y="58.0" font-size="8" fill="#4a86a8" text-anchor="middle">W47</text>
 <rect x="88.0" y="57.8" width="66.0" height="16.5" fill="#d8ecf6" stroke="#4a86a8" stroke-width="1"/>
 <text x="121.0" y="58.0" font-size="8" fill="#4a86a8" text-anchor="middle">W62</text>
-<rect x="1178.1" y="203.5" width="19.8" height="44.0" fill="#fbfaf7"/>
+<rect x="1178.1" y="159.5" width="19.8" height="88.0" fill="#fbfaf7"/>
 <line x1="1188.0" y1="247.5" x2="1144.0" y2="247.5" stroke="#8a5a2b" stroke-width="2"/>
 <path d="M1144.0,247.5 A44.0,44.0 0 0 1 1188.0,203.5" fill="none" stroke="#8a5a2b" stroke-width="0.8" stroke-dasharray="3,2"/>
-<text x="1197.0" y="228.5" font-size="7.5" fill="#8a5a2b" text-anchor="middle">D01</text>
-<rect x="1178.1" y="159.5" width="19.8" height="44.0" fill="#fbfaf7"/>
 <line x1="1188.0" y1="159.5" x2="1144.0" y2="159.5" stroke="#8a5a2b" stroke-width="2"/>
 <path d="M1144.0,159.5 A44.0,44.0 0 0 0 1188.0,203.5" fill="none" stroke="#8a5a2b" stroke-width="0.8" stroke-dasharray="3,2"/>
-<text x="1197.0" y="184.5" font-size="7.5" fill="#8a5a2b" text-anchor="middle">D01B</text>
+<text x="1197.0" y="206.5" font-size="7.5" fill="#8a5a2b" text-anchor="middle">D01</text>
 <rect x="977.9" y="540.1" width="55.0" height="19.8" fill="#fbfaf7"/>
 <line x1="977.9" y1="550.0" x2="977.9" y2="605.0" stroke="#8a5a2b" stroke-width="2"/>
 <path d="M977.9,605.0 A55.0,55.0 0 0 0 1032.9,550.0" fill="none" stroke="#8a5a2b" stroke-width="0.8" stroke-dasharray="3,2"/>

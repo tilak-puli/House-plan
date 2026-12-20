@@ -125,6 +125,19 @@ def _floor(msp, rect, text, fl):
                 msp.add_line(P(e0 - w * 0.55, c + off), P(e0, c + off), dxfattribs={"layer": "A-DOOR"})
                 text(did, (s0 + e0) / 2, c - 1.0, 80, "A-DOOR")
                 continue
+            if did in DOUBLE_LEAF:  # a pair of leaves, one from each jamb
+                q = w / 2
+                for h, sg in ((s0, 1), (e0, -1)):
+                    if axis == "X":
+                        msp.add_line(P(h, c), P(h, c + sw * q), dxfattribs={"layer": "A-DOOR"})
+                        st = (0 if sw > 0 else 270) if sg > 0 else (90 if sw > 0 else 180)
+                        msp.add_arc(P(h, c), q * MM, st, st + 90, dxfattribs={"layer": "A-DOOR"})
+                    else:
+                        msp.add_line(P(c, h), P(c + sw * q, h), dxfattribs={"layer": "A-DOOR"})
+                        st = (0 if sw > 0 else 90) if sg > 0 else (270 if sw > 0 else 180)
+                        msp.add_arc(P(c, h), q * MM, st, st + 90, dxfattribs={"layer": "A-DOOR"})
+                text(did, (s0 + e0) / 2 if axis == "X" else c + sw * q * 0.6, c + sw * q * 0.6 if axis == "X" else (s0 + e0) / 2, 80, "A-DOOR")
+                continue
             h = e0 if did in HINGE_AT_END else s0
             if axis == "X":
                 hinge = (h, c)
