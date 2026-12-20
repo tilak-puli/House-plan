@@ -17,6 +17,7 @@ BROWN = colors.HexColor("#7A5230")
 WHITE = colors.white
 WALL_FILL = {"EXT": INK, "WET": colors.HexColor("#4A4A4A"), "INT": colors.HexColor("#8C8C8C")}
 DRAW_W = PW - 95 * mm  # usable width left of the title block
+PLAN_OX = 16 * mm - 6 * 304.8 / 75 * mm  # house plans at 1:75: the plot's back boundary (x 6) at the left margin, so the outside stair (to x 81) fits
 
 
 class Sheet:
@@ -34,7 +35,7 @@ class Sheet:
         c.setFillColor(INK); c.setFont("Helvetica-Bold", 13)
         c.drawString(x0 + 5 * mm, y, PROJECT["name"])
         c.setFont("Helvetica", 8.5); c.setFillColor(GREY)
-        c.drawString(x0 + 5 * mm, y - 6 * mm, "Kerala-style two-storey residence (duplex option)")
+        c.drawString(x0 + 5 * mm, y - 6 * mm, "Kerala-style house, option C: single storey now")
         c.drawString(x0 + 5 * mm, y - 11 * mm, "Guntur, Andhra Pradesh")
         c.drawString(x0 + 5 * mm, y - 16 * mm, f"Plot {PLOT_X2 - PLOT_X1:.0f}' deep, 27' to 40' wide, road on east")
         rows = [("Stage", PROJECT["stage"]), ("Drawing", self.title), ("Sheet", self.num), ("Scale", self.scale + (" at A3" if ":" in self.scale else "")),
@@ -247,35 +248,34 @@ class Plan:
                 self.line(c0 - 0.12, a, c0 - 0.12, b, lw=0.5); self.line(c0 + 0.12, a, c0 + 0.12, b, lw=0.5)
 
     def stair(self):
-        """Dog-leg stair: treads of both flights, the half landing, the core wall and an UP / DN arrow."""
+        """Outside dog-leg stair: treads of each flight, the landings, the railings and an UP / DN arrow along the walking line."""
         st = STAIR
-        d = st.get("dir", 1)
-        x1, x2, y1, y2, n1 = st["flight1"]
-        h1, e1 = (y1, y2) if d > 0 else (y2, y1)  # stair-hall end, landing end
-        for i in range(n1):
-            yy = h1 + d * i * st["tread"]
-            if min(y1, y2) - 1e-6 <= yy <= max(y1, y2) + 1e-6: self.line(x1, yy, x2, yy, lw=0.3)
-        u1, u2, v1, v2, n2 = st["flight2"]
-        h2, e2 = (v1, v2) if d > 0 else (v2, v1)
-        for i in range(n2):
-            yy = e2 - d * i * st["tread"]
-            if min(v1, v2) - 1e-6 <= yy <= max(v1, v2) + 1e-6: self.line(u1, yy, u2, yy, lw=0.3)
-        lx1, lx2, ly1, ly2 = st["landing"]
-        self.rect(lx1, lx2, ly1, ly2, lw=0.3)
-        cx1, cx2, cy1, cy2 = st["core"]
-        self.rect(cx1, cx2, cy1, cy2, stroke=None, fill=WALL_FILL["INT"])
-        ground = FLOOR[0] == "G"
-        mx = (x1 + x2) / 2
-        if ground:  # flight 1 from the lobby, cut line part way up
-            self.poly([(mx, h1 + d * 0.3), (mx, e1 - d * 0.6)], lw=0.5)
-            self.poly([(mx - 0.3, e1 - d * 1.0), (mx, e1 - d * 0.6), (mx + 0.3, e1 - d * 1.0)], lw=0.5)
-            self.text("UP", mx, h1 + d * 0.9 - (0.35 if d < 0 else 0), 4.6, "Helvetica-Bold")
-            self.line(min(u1, x1), h1 + d * 3.2, max(u2, x2), h1 + d * 4.4, lw=0.5, dash=(3, 1.5))
-        else:
-            ux = (u1 + u2) / 2
-            self.poly([(ux, h2 + d * 0.6), (ux, e2 - d * 0.3)], lw=0.5)
-            self.poly([(ux - 0.3, h2 + d * 1.0), (ux, h2 + d * 0.6), (ux + 0.3, h2 + d * 1.0)], lw=0.5)
-            self.text("DN", ux, h2 + d * 1.6 - (0.35 if d < 0 else 0), 4.6, "Helvetica-Bold")
+        for k, (x1, x2, y1, y2, dr, n, z0) in enumerate(st["flights"]):
+            self.rect(x1, x2, y1, y2, lw=0.4)
+            ax = dr in ("E", "W")
+            a, b = (x1, x2) if ax else (y1, y2)
+            for i in range(1, n - 1):
+                t = a + i * st["tread"] if dr in ("E", "N") else b - i * st["tread"]
+                if a < t < b:
+                    (self.line(t, y1, t, y2, lw=0.3) if ax else self.line(x1, t, x2, t, lw=0.3))
+            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+            sg = 1 if dr in ("E", "N") else -1
+            if ax:
+                p0, p1 = (a, my) if sg > 0 else (b, my), (b - 0.4, my) if sg > 0 else (a + 0.4, my)
+                hd = [(p1[0] - sg * 0.5, my - 0.3), p1, (p1[0] - sg * 0.5, my + 0.3)]
+            else:
+                p0, p1 = (mx, a) if sg > 0 else (mx, b), (mx, b - 0.4) if sg > 0 else (mx, a + 0.4)
+                hd = [(mx - 0.3, p1[1] - sg * 0.5), p1, (mx + 0.3, p1[1] - sg * 0.5)]
+            self.poly([p0, p1], lw=0.5); self.poly(hd, lw=0.5)
+            if k == 0 and FLOOR[0] == "G":
+                self.text("UP", p0[0] + (sg * 0.9 if ax else 0.6), p0[1] - 0.2, 4.6, "Helvetica-Bold")
+        for x1, x2, y1, y2, z in st["landings"]:
+            self.rect(x1, x2, y1, y2, lw=0.3, dash=None if z > 0 else (2, 1.5))
+        for axis, c0, a, b in st.get("rails", []):
+            (self.line(a, c0, b, c0, lw=0.6, color=GREY) if axis == "X" else self.line(c0, a, c0, b, lw=0.6, color=GREY))
+        if FLOOR[0] != "G":
+            x1, x2, y1, y2, z = st["landings"][-1]
+            self.text("DN", (x1 + x2) / 2, (y1 + y2) / 2 - 0.3, 4.6, "Helvetica-Bold")
 
     def void(self, x1, x2, y1, y2, label=None, size=5):
         """Open to below: light cross and a label."""
@@ -303,9 +303,12 @@ class Plan:
             for x, y in TERRACE_POSTS:
                 self.rect(x - 0.17, x + 0.17, y - 0.17, y + 0.17, stroke=INK, fill=INK, lw=0.3)
             for key, label in (("gable", "POOMUKHAM ROOF BELOW"), ("wing", "KITCHEN ROOF BELOW")):
+                if not ROOF.get(key):
+                    continue
                 gx1, gx2, ya, yb = ROOF[key]
+                ya = max(ya, 12.0) if key == "gable" else ya  # option C: the roof terrace covers the kitchen front
                 self.rect(61.4, gx2, ya, yb, stroke=GREY, lw=0.4, dash=(3, 2))
-                self.text(label, (61.4 + gx2) / 2, (ya + yb) / 2, 4.6, color=GREY)
+                self.text(label, (61.4 + gx2) / 2 + 2.0, (ya + yb) / 2, 4.6, color=GREY)
 
     def auto_dims(self, size=5.5):
         """Dimension chains from the wall grid: below the plan (x) and to its right (y)."""
@@ -316,7 +319,7 @@ class Plan:
         lo_x, hi_x, lo_y, hi_y = xs[0], xs[-1], ys[0], ys[-1]
         for a, b in zip(xs, xs[1:]): self.hdim(a, b, lo_y - 1.5, size=size)
         self.hdim(lo_x, hi_x, lo_y - 4.3, f"{fmt_ft(hi_x - lo_x)} OVERALL")
-        xr = max(hi_x, 67) + 4.6
+        xr = max(hi_x, 67, max(f[1] for f in STAIR["flights"] + [l[:4] for l in STAIR["landings"]]) if STAIR.get("outside") else 0) + 1.6
         for a, b in zip(ys, ys[1:]): self.vdim(a, b, xr, size=size)
         self.vdim(lo_y, hi_y, xr + 2.7, f"{fmt_ft(hi_y - lo_y)} OVERALL")
 

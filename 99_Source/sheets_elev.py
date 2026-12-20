@@ -99,7 +99,6 @@ def _posts(e, uf, posts):
 def _roof_long(e, u, face="N"):
     x1, x2, y1, y2 = ROOF["hip"]
     gx1, gx2, ya, yb = ROOF["gable"]
-    wx1, wx2, wa, wb = ROOF["wing"]
     w = (y2 - y1) / 2
     ez, rz, gz, gr = eave_z(), ridge_z(), gable_eave_z(), gable_ridge_z()
 
@@ -112,6 +111,9 @@ def _roof_long(e, u, face="N"):
         e.line(u(gx1, 0), gz, u(gx2, 0), gz, lw=1.0, color=BROWN)
 
     def wing_side():  # kitchen lean-to, seen end on: the infill over the kitchen wall and the sloping verge
+        if not ROOF.get("wing"):
+            return
+        wx1, wx2, wa, wb = ROOF["wing"]
         wz, wr = wing_eave_z(), wing_ridge_z()
         top = F + H
         xw = wx1 + (wr - top) / wing_tan()  # where the roof underside meets the wall top
@@ -170,6 +172,12 @@ def _roof_end(e, u, east):
 
 
 def _front_gable(e, u):
+    if ROOF.get("wing"):
+        _front_wing(e, u)
+    _front_porch(e, u)
+
+
+def _front_wing(e, u):
     wx1, wx2, wa, wb = ROOF["wing"]
     wz, wr = wing_eave_z(), wing_ridge_z()
     _poly(e, [(u(0, wa), wz), (u(0, wb), wz), (u(0, wing_valley_y(wx1)), wr), (u(0, wa), wr)], TILE, lw=0.6)  # kitchen lean-to, seen from the road: its slope rising to the house
@@ -177,6 +185,9 @@ def _front_gable(e, u):
         zz = wz + k * (wr - wz) / 5
         e.line(u(0, wa), zz, u(0, wb + (wing_valley_y(wx1) - wb) * k / 5), zz, lw=0.25, color=BROWN)
     e.line(u(0, wa), wz, u(0, wb), wz, lw=1.0, color=BROWN)
+
+
+def _front_porch(e, u):
     gx1, gx2, ya, yb = ROOF["gable"]
     gz, gr = gable_eave_z(), gable_ridge_z()
     yc, pd = (ya + yb) / 2, porch_gablet_d()
@@ -212,11 +223,64 @@ def _ground(e, u1, u2):
 
 
 def _levels(e, u):
-    for z, lab in ((0, "FGL +0'-0\""), (F, f"FFL {fmt_lvl(F)}"), (F + H, f"Slab / ring beam {fmt_lvl(F + H)}"), (U, f"First floor {fmt_lvl(U)}"),
-                   (UT, f"Ring beam {fmt_lvl(UT)}"), (eave_z(), f"Eaves {fmt_lvl(eave_z())}"), (ridge_z(), f"Ridge {fmt_lvl(ridge_z())}")):
+    for z, lab in ((0, "FGL +0'-0\""), (F, f"FFL {fmt_lvl(F)}"), (F + H, f"Slab / ring beam {fmt_lvl(F + H)}"), (U, f"Slab top {fmt_lvl(U)}"),
+                   (UT, f"Truss kerb {fmt_lvl(UT)}"), (eave_z(), f"Eaves {fmt_lvl(eave_z())}"), (ridge_z(), f"Ridge {fmt_lvl(ridge_z())}")):
         if abs(z - U) < 0.01 and abs(U - (F + H)) < 0.6 and lab.startswith("Slab"):
             continue
         e.lvl(u, z, lab, 4.6)
+
+
+def _outside_stair_south(e):
+    """The outside stair seen from the south: the far flight behind, the near flight and the landings in front, MS railings."""
+    rz = STAIR["rise"] / STAIR["risers"]; tr = STAIR["tread"]; conc = colors.HexColor("#D2CEC6"); far = colors.HexColor("#B9B5AD")
+    def profile(x1, x2, sg, n, z0, solid):
+        s0 = x1 if sg > 0 else x2
+        pts = [(s0, z0)]
+        for i in range(1, n):
+            a = s0 + sg * (i - 1) * tr; b = s0 + sg * i * tr
+            pts += [(a, z0 + i * rz), (b, z0 + i * rz)]
+        end = s0 + sg * (n - 1) * tr
+        if solid:
+            pts += [(end, 0), (s0, 0)]
+        else:
+            pts += [(end, z0 + (n - 1) * rz - 0.6), (s0 + sg * tr, z0 + rz - 0.6)]
+        return pts
+    fl = sorted(STAIR["flights"], key=lambda f: -f[2])  # the far (north) flight first
+    for x1, x2, y1, y2, d, n, z0 in fl:
+        if d in ("N", "S"):  # seen end-on from the south: the stack of risers as one face
+            e.rect(x1, x2, 0 if z0 < 2 else z0 - 0.6, z0 + n * rz, lw=0.4, fill=far if d == "S" else conc)
+            continue
+        sg = 1 if d == "E" else -1
+        e.poly(profile(x1, x2, sg, n, z0, z0 == 0), lw=0.4, close=True, fill=far if y1 > 5 else conc)
+    for x1, x2, y1, y2, z in STAIR["landings"]:
+        if z > 0:
+            e.rect(x1, x2, z - 0.5, z, lw=0.5, fill=conc)
+            if z < U - 0.01:
+                e.rect(x2 - 0.75, x2, 0, z - 0.5, lw=0.5, fill=conc)
+    ys = min(l[2] for l in STAIR["landings"])  # the railing along the stair's south edge
+    for ax, c, s_, e_ in STAIR["rails"]:
+        if ax != "X" or abs(c - ys) > 0.01:
+            continue
+        pts = []
+        x = s_
+        while x <= e_ + 1e-6:
+            z = None
+            for x1, x2, y1, y2, d, n, z0 in STAIR["flights"]:
+                if d in ("E", "W") and y1 <= ys + 0.25 <= y2 and x1 <= x <= x2:
+                    sg = 1 if d == "E" else -1; s0 = x1 if sg > 0 else x2
+                    z = z0 + rz * (1 + max(0, min(n - 1, (x - s0) * sg / tr)))
+            for x1, x2, y1, y2, lz in STAIR["landings"]:
+                if y1 <= ys + 0.25 <= y2 and x1 <= x <= x2:
+                    z = lz if z is None else max(z, lz)
+            if z is not None:
+                pts.append((x, z))
+            x += 0.25
+        e.poly([(px, pz + 3.0) for px, pz in pts], lw=0.7, color=INK)
+        e.poly([(px, pz + 0.3) for px, pz in pts], lw=0.3, color=INK)
+        for i in range(0, len(pts), 2):
+            px, pz = pts[i]
+            e.line(px, pz + 0.3, px, pz + 3.0, lw=0.15, color=INK)
+    e.text("OUTSIDE STAIR", 75, 14.6, 4.4, color=GREY)
 
 
 def elevation(e, face):
@@ -256,6 +320,8 @@ def elevation(e, face):
             e.rect(*sorted((u(up[1] + 0.375, 0), u(61.4, 0))), UT - 0.75, UT, lw=0.5, fill=colors.HexColor("#7A7A7A"))  # steel edge beam
         _openings_on(face, u, True)
         _roof_long(e, u, face)
+        if face == "S" and STAIR.get("outside"):
+            _outside_stair_south(e)
         _levels(e, min(u(10, 0), u(71, 0)) - 1.0)
         e.hdim(lo, hi, -2.4, f"{fmt_ft(67 - 12 + 0.75)} incl. walls", 5)
     else:
@@ -298,8 +364,7 @@ def elevation(e, face):
                     e.rect(u(0, py) - 0.33, u(0, py) + 0.33, LEVELS["poomukham"], PILLAR_TOP, lw=0.5, fill=TEAK)
             stp = next(x[3] for x in SITE_FEATURES if x[0] == "STEPS")
             sy = (stp[2] + stp[3]) / 2
-            for fid in ("CHEEK1", "CHEEK2"):  # brick cheek walls with black granite tops
-                ch = next(x[3] for x in SITE_FEATURES if x[0] == fid)
+            for ch in [x[3] for x in SITE_FEATURES if x[0] in ("CHEEK1", "CHEEK2")]:  # brick cheek walls with black granite tops
                 e.rect(*sorted((u(0, ch[2]), u(0, ch[3]))), 0, 1.35, lw=0.4, fill=LAT)
                 e.rect(*sorted((u(0, ch[2] - 0.08), u(0, ch[3] + 0.08))), 1.35, 1.55, lw=0.4, fill=colors.HexColor("#2E3236"))
             for i, hw in enumerate((3.0, 2.5, (stp[3] - stp[2]) / 2)):  # the steps flare: 6 ft at the bottom, 5 ft, then 3'-7" between the pillars
@@ -333,7 +398,7 @@ def sheet_elev_long(c):
         e = Elev(s, 100, 22 * mm, (166 - i * 128) * mm)
         elevation(e, face)
         s.note(FACES[face]["title"].upper(), 22 * mm, (166 - i * 128 + 106) * mm, 9, INK, "Helvetica-Bold")
-    s.note("Two-tier roof: the main hipped roof over the two-storey block (on steel posts over the covered terrace), the low hipped poomukham roof over the 8 ft verandah (and the living's 2 ft front strip), with a jali gablet centred on the main door and a lower hipped wing over the kitchen front. Brown line = fascia with gutter.", 22 * mm, 20 * mm, 7, GREY)
+    s.note("Two-tier roof: the main hipped roof on steel trusses over the slab (a ventilated attic), the low hipped poomukham roof over the 8 ft verandah, and the chaipu along the south and west walls. The kitchen front has a flat roof terrace, reached by the outside stair. Brown line = fascia with gutter.", 22 * mm, 20 * mm, 7, GREY)
     c.showPage()
 
 
@@ -343,9 +408,9 @@ def sheet_elev_short(c):
         e = Elev(s, 100, (60 + i * 140) * mm, 112 * mm)
         elevation(e, face)
         s.note(FACES[face]["title"].upper(), (40 + i * 140) * mm, 225 * mm, 9, INK, "Helvetica-Bold")
-    tips = ["Plain low hipped poomukham roof over the 8 ft deep verandah; a single-slope tile roof over the kitchen front, falling to the road. Upstairs, 6 ft back behind them: the theatre + work room (south, walled, the full width to the road side, with a 5 ft east window over the kitchen roof) and the covered terrace (north-east), with the upstairs living behind it, open to the road behind a railing with a jali parapet on the north side.",
+    tips = ["A single-storey house: one hipped tile roof on light steel trusses over the RCC slab, the poomukham's gable roof meeting it in valleys over the verandah. The kitchen front has a flat roof terrace with the solar panels, reached by the outside stair in front of it, plain MS railings on both.",
             "Plinth face clad 2 ft in rough stone: the splash zone stays clean and does not erode.",
-            "West wall: the first floor has only small high windows on the west (afternoon sun). The creeper pergola shades the ground floor.",
+            "West wall: only a high louvred jali vent over the master's wardrobe faces the afternoon sun; the creeper pergola and the chaipu shade the wall.",
             "Entrance: 3 even risers of 7-1/3 in, 12 in treads, flamed granite with a nosing, handrails both sides; foot-wash tap beside the steps."]
     s.bullets(tips, 40 * mm, 80 * mm, 285 * mm, 7)
     c.showPage()
@@ -355,18 +420,6 @@ def sheet_elev_short(c):
 def _cut_walls(axis_cut, c0):
     """Walls of the floor being drawn crossed by a section line. axis_cut 'X' = cut at x=c0 (walls running along X are crossed)."""
     return [(w, w[1]) for w in WALLS if w[0] == axis_cut and w[2] - 0.4 <= c0 <= w[3] + 0.4]
-
-
-def _stair_z(y, flight):
-    """Height above FFL of a flight's walking line at plan y (stepped)."""
-    st = STAIR; rz = LEVELS["upper_ffl"] / st["risers"]; d = st.get("dir", 1)
-    if flight == 1:
-        f = st["flight1"]; hall = f[2] if d > 0 else f[3]
-        k = min(f[4] - 1, max(0, int(d * (y - hall) / st["tread"])))
-        return (k + 1) * rz
-    f = st["flight2"]; land = f[3] if d > 0 else f[2]
-    k = min(f[4] - 1, max(0, int(d * (land - y) / st["tread"])))
-    return st["flight1"][4] * rz + (k + 1) * rz
 
 
 def section(e, name):
@@ -413,7 +466,7 @@ def section(e, name):
                 kind, v = CEILINGS[r[0]]
                 if kind == "flat":
                     e.line(a + 0.2, base + v, b - 0.2, base + v, lw=0.6, color=BLUE)
-                elif r[0] not in ("R06",):
+                elif r[0] not in ("R06", "R61"):
                     pts = [(a + (b - a) * i / 20, zfun(a + (b - a) * i / 20) - 0.75) for i in range(21)]
                     e.poly(pts, lw=0.6, color=BLUE, dash=(2, 1))
                 e.text(short_name(r[1]).upper(), (a + b) / 2, base + 4, 4.6, "Helvetica-Bold")
@@ -433,16 +486,25 @@ def section(e, name):
                 if ax == axis and s_ - 0.2 <= c0 <= e_ + 0.2:
                     e.rect(cc - 0.15, cc + 0.15, base, base + 3.5, lw=0.5, fill=colors.HexColor("#8E6B4E"))
     # stair (section B crosses both flights)
-    st = STAIR
+    st = STAIR  # the outside stair, cut where the section line crosses it
+    rz = st["rise"] / st["risers"]
     if axis == "Y":
-        f1, f2, ld = st["flight1"], st["flight2"], st["landing"]
-        if f1[2] <= c0 <= f1[3]:
-            z1 = F + _stair_z(c0, 1); e.rect(f1[0], f1[1], z1 - 0.6, z1, lw=0.5, fill=colors.HexColor("#CFC8BC"))
-        if f2[2] <= c0 <= f2[3]:
-            z2 = F + _stair_z(c0, 2); e.rect(f2[0], f2[1], z2 - 0.6, z2, lw=0.5, fill=colors.HexColor("#CFC8BC"))
-        lz = F + st["flight1"][4] * LEVELS["upper_ffl"] / st["risers"]
-        e.rect(ld[0], ld[1], lz - 0.5, lz, lw=0.4, dash=(2, 1))
-        e.text("STAIR (half landing beyond)", (ld[0] + ld[1]) / 2, lz + 0.8, 4.2)
+        for x1, x2, y1, y2, dr, n, z0 in st["flights"]:
+            if dr in ("E", "W") and y1 <= c0 <= y2:
+                for k in range(n):
+                    a = x1 + (k - 1) * st["tread"] if dr == "E" else x2 - k * st["tread"]
+                    a, b = (max(a, x1), min(a + st["tread"], x2)) if dr == "E" else (max(a - st["tread"], x1), min(a, x2))
+                    if b > a:
+                        e.rect(a, b, z0 + k * rz + rz - 0.5, z0 + (k + 1) * rz, lw=0.4, fill=colors.HexColor("#CFC8BC"))
+            if dr in ("N", "S") and y1 <= c0 <= y2:  # cut across a north-south flight: one step and its waist
+                s0 = y1 if dr == "N" else y2
+                k = max(0, min(n - 1, int(abs(c0 - s0) / st["tread"])))
+                e.rect(x1, x2, (0 if z0 < 2 else z0 + k * rz - 0.5), z0 + (k + 1) * rz, lw=0.4, fill=colors.HexColor("#CFC8BC"))
+        for x1, x2, y1, y2, z in st["landings"]:
+            if y1 <= c0 <= y2 and z > 0:
+                e.rect(x1, x2, z - 0.5, z, lw=0.4, fill=colors.HexColor("#CFC8BC"))
+        if any(f[2] <= c0 <= f[3] for f in st["flights"]):
+            e.text("OUTSIDE STAIR", 70.9, 3.2, 4.0)
         stp = next(x[3] for x in SITE_FEATURES if x[0] == "STEPS")
         if stp[2] <= c0 <= stp[3]:
             for i in range(3):
@@ -464,24 +526,22 @@ def section(e, name):
             if zt is not None and zt - 0.45 > zc:
                 e.line(uu, zc, uu, zt - 0.45, lw=0.3, color=BROWN)
             k += 4
-    if axis == "X":
-        e.text("steel frame over the terrace", 14, UT + 1.2, 4.2, color=GREY)
-    else:
-        e.text("steel frame over the terrace", 53, UT + 1.2, 4.2, color=GREY)
+    if axis == "Y":
+        e.text("solar panels on the terrace", 64, U + 3.2, 4.2, color=GREY)
     for edge, sgn in ((hu1 - 0.375, -1), (hu2 + 0.375, 1)):
         e.poly([(edge, 0.25), (edge + sgn * 3, 0.05), (edge + sgn * 3, -0.2), (edge, -0.2)], lw=0.4, close=True, fill=colors.HexColor("#CFCFCF"))
     _levels(e, rng[0] - 0.3)
 
 
 SECTION_NOTES = [
-    "Clay tiles on battens, membrane, 50 mm insulation, cement-fibre deck on purlins (attic over the first-floor rooms ventilated at ridge and soffit).",
-    "Main roof trusses bolted to the first-floor ring beam; poomukham and kitchen wing trusses to the ground-floor ring beam (cyclone uplift).",
-    "First-floor RCC slab over the whole two-storey block; over the front half it is the covered terrace, waterproofed, under the main roof on galvanised steel posts and steel trusses.",
-    "RCC lintel band at door-head level on both floors (seismic zone III). AAC walls in an RCC frame; mesh over every block-to-concrete joint.",
-    "Ground-floor rooms have a plastered slab soffit at about 9'-5\" (blue); first-floor rooms have insulated false ceilings; the stair and terrace are open to the roof.",
-    "Dog-leg stair, 16 risers of 7.5 in; teak handrail; timber jali to the dining and to the terrace.",
+    "Clay tiles on battens, membrane, 50 mm insulation, cement-fibre deck on purlins; the attic between the slab and the roof ventilated at the gablets and soffits.",
+    "Main roof trusses bolted to a 1'-6\" RCC kerb on the slab (re-erected on the first floor when it is built); poomukham and chaipu trusses to the ground-floor ring beam (cyclone uplift).",
+    "RCC slab over the whole ground floor, the future first floor; the frame and footings are sized for it. Over the kitchen front it is an open roof terrace, waterproofed.",
+    "RCC lintel band at door-head level (seismic zone III). AAC walls in an RCC frame; mesh over every block-to-concrete joint.",
+    "Rooms have a plastered slab soffit at about 9'-5\" (blue); baths have moisture-resistant false ceilings at 8'-6\".",
+    "Outside RCC dog-leg stair from the verandah, 17 risers of about 7.2 in, 10 in treads; MS railings with handrails both sides.",
     "Plinth beam with DPC; plinth fill of compacted moorum, never black soil; anti-termite treatment at every layer.",
-    "Footings dashed and indicative only: type and depth by the engineer after the soil test (two-storey loads).",
+    "Footings dashed and indicative only: type and depth by the engineer after the soil test (sized for two storeys).",
 ]
 
 

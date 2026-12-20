@@ -47,7 +47,7 @@ def _counts_table(s, codes, x, ytop, types, title):
 
 def sheet_lighting(c, num="E-101", title="Lighting, fans and ceilings"):
     s = Sheet(c, num, title, "1:75")
-    pl = Plan(s, 75, 16 * mm, 104 * mm)
+    pl = Plan(s, 75, PLAN_OX, 104 * mm)
     _base(pl, ceilings=True)
     for code, x, y, rid, note in ELECTRICAL:
         if code in LIGHTING: _sym(pl, code, x, y, ECOL[code])
@@ -67,7 +67,7 @@ def sheet_lighting(c, num="E-101", title="Lighting, fans and ceilings"):
 
 def sheet_power(c, num="E-103", title="Power, AC and data"):
     s = Sheet(c, num, title, "1:75")
-    pl = Plan(s, 75, 16 * mm, 104 * mm)
+    pl = Plan(s, 75, PLAN_OX, 104 * mm)
     _base(pl)
     for code, x, y, rid, note in ELECTRICAL:
         if code in POWER: _sym(pl, code, x, y, ECOL[code])
@@ -76,9 +76,9 @@ def sheet_power(c, num="E-103", title="Power, AC and data"):
         "Separate MCB circuit for each AC, geyser, kitchen power, washing machine and pump; RCCB 30 mA on all socket circuits.",
         "AC: 16 A socket at 7'-6\", 65 mm sleeve sloping out, drain pipe to a gully (not onto the wall); ODUs on shaded north / west walls on brackets.",
         "AC indoor units never above the bed head or desk chair: cold draught on the head is the common complaint.",
-        "Fun-room desk: UPS socket + data + 2 normal sockets at desk height; Cat6 from the router to the desk and the fun-room screen; Wi-Fi access point on the landing for the first floor.",
+        "Living: TV point with data and 2 sockets behind the TV console; Cat6 from the router to the TV and to the work corner's desk; Wi-Fi access point in the passage.",
         "Kitchen: 5-6 counter sockets at 42 in, 16 A for the fridge, chimney and microwave / OTG; none within 2 ft of the sink.",
-        "DB in the under-stair cupboard off the stair hall (central, dry) with 25% spare ways and a sub-board for the first floor; meter at the gate; 2 earth pits; surge protector.",
+        "DB in a shallow cupboard at the dining's west end (central, dry) with 25% spare ways and room for a first-floor sub-board later; meter at the gate; 2 earth pits; surge protector.",
         "Empty 25 mm conduits from the roof (solar PV), gate (CCTV, bell, intercom) and sump (pump controller) to the DB.",
     ]
     s.bullets(tips, 120 * mm, 66 * mm, 205 * mm, 6.6, title="Power notes")
@@ -86,7 +86,7 @@ def sheet_power(c, num="E-103", title="Power, AC and data"):
     c.showPage()
 
 
-PIPE_STYLE = {"supply": (BLUE, None, 0.8, "Water supply (CPVC): sump pump to the loft tank, then down"),
+PIPE_STYLE = {"supply": (BLUE, None, 0.8, "Water supply (CPVC): sump pump to the attic tank, then down"),
               "soil": (BROWN, None, 1.0, "Soil line (uPVC 110 mm) to septic tank"),
               "grey": (ACC, (3, 1.5), 0.9, "Grey water (uPVC 75 mm) to the soak pit"),
               "rain": (colors.HexColor("#5AA0D8"), (1, 1.2), 0.8, "Rainwater to sump filter, overflow to road")}
@@ -101,7 +101,7 @@ def sheet_plumbing(c):
     pl.room_names(4.2, GREY, corner=True)
     pl.stair()
     site_features(pl, size=4.5)
-    pl.text("First-floor fixtures shown over the rooms below", 42, 27.6, 4.4, color=GREY)
+    pl.text("Roof terrace: tap and outlet over the kitchen", 42, 27.6, 4.4, color=GREY)
     for kind, pts in PIPES:
         col, dash, lw, _ = PIPE_STYLE[kind]
         pl.poly(pts, lw=lw, color=col, dash=dash)
@@ -126,14 +126,14 @@ def sheet_plumbing(c):
     rows = [["Code", "Item", "No."]] + [[k, PLUMB_TYPES[k], cnt[k]] for k in codes]
     s.table(rows, [11, 46, 8], 120 * mm, 70 * mm, "Fixtures and points", 6)
     tips = [
-        "Sump pump fills a 1,000 L loft tank over the upstairs lobby; pressure pump for the showers; isolation valve for each bathroom and the kitchen, outside the room.",
+        "Sump pump fills a 1,000 L tank in the attic over the master (south-west); pressure pump for the showers; isolation valve for each bathroom and the kitchen, outside the room.",
         "Supply pipes run in wall chases or behind one service panel (no exposed pipes on the facades), never under the floor slab.",
         "Soil and grey water kept separate; inspection chamber at every bend and junction; 1:40 falls on 110 mm, 1:30 on 75 mm.",
         "Grease trap before the kitchen line joins anything; vent pipe from each WC stack above the eaves.",
         "Septic tank (sealed) in the front land between the forecourt and the car porch, behind a hedge, emptied by tanker from the porch; a lined soak pit on the south side about 23 ft from the house and 60 ft from the borewell (see A-101).",
-        "Upper WC stack runs down inside the 7 in wet wall between the common bath and the store, with a vent pipe above the main roof eaves.",
+        "The two baths share one soil stack in their common wet wall: out south, west along the south walkway and up the back garden to the north soil line, with a vent pipe above the main roof eaves; their showers and traps drain straight south to the grey line; stacks for upstairs baths are planned with the first floor.",
         "Rain from both gutters to the sump through a first-flush filter; overflow to the road drain.",
-        "The upstairs washer and laundry sink (south-east corner of the covered terrace) drain through their own grey pipe, dropping in a boxed shaft beside column C11 and under the kitchen floor to the south grey line: never into a terrace or rain drain, which feed the sump.",
+        "The roof terrace outlet (north-east corner) spouts to a downpipe on the kitchen's east wall, to the sump: no grey water ever goes into it.",
         "Test the bore / supply water: RO for drinking, softener for bathrooms if hardness is high; matt or PVD fittings.",
     ]
     s.bullets(tips, 205 * mm, 74 * mm, 125 * mm, 6.4, title="Plumbing notes")

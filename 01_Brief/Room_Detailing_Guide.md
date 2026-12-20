@@ -1,6 +1,6 @@
 # Room-by-room detailing guide
 
-Kerala Home, Phase 1, Guntur, Andhra Pradesh (agricultural land: conversion to be confirmed). Revision C-duplex (option study), 14 Dec 2026.
+Kerala Home, Phase 1, Guntur, Andhra Pradesh (agricultural land: conversion to be confirmed). Revision C-option C (study), 20 Dec 2026.
 
 This guide lists the mistakes people most often regret in Indian homes, room by room, and what this design does instead.
 "Shown on" points to the sheet in the drawing set (A-501/3 = detail 3 on sheet A-501).
@@ -38,7 +38,7 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Photograph every wall with a tape measure in view before plaster and keep the photos with the drawings.  
    *Shown on: A-001*
 10. **Avoid:** Designing the footings and columns for one storey and adding the first floor later.  
-   **Do:** This duplex is two storeys from day one: the engineer sizes footings, columns and the first-floor slab for both floors, with RCC column stubs at the terrace edge for the steel roof posts.  
+   **Do:** Option C is built single storey but designed for two: the engineer sizes footings, columns and the slab for a first floor now, and leaves starter bars at every column.  
    *Shown on: A-301*
 
 ## Poomukham and entrance
@@ -63,14 +63,14 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
 
 ## Living
 17. **Avoid:** TV on a wall facing a window, so glare washes it out.  
-   **Do:** TV at the west end of the living's north wall, a clerestory above it and the north window well to the side, the dining windows far behind the sofa (blinds if they glare); conduit to the router under the stair.  
+   **Do:** TV at the west end of the living's north wall, a clerestory above it and the north window well to the side, the dining windows far behind the sofa (blinds if they glare); conduit to the router in the family sitting.  
    *Shown on: A-104, E-103*
 18. **Avoid:** Too few sockets, leading to extension cords across the floor.  
    **Do:** Fit sockets at the sofa end and 2 at the TV, and the router socket on the inverter circuit.  
    *Shown on: E-103*
 19. **Avoid:** Living under a bare slab that heats up in the afternoon.  
-   **Do:** The slab over the living is the covered terrace, shaded by the main roof, so it stays cool; insulate under the terrace tiles if the terrace is ever left open to the sky.  
-   *Shown on: A-301, A-109*
+   **Do:** The slab over the living sits in the ventilated attic under the tiled roof, so the sun never reaches it.  
+   *Shown on: A-301*
 20. **Avoid:** A dark living with only one outside wall to the north.  
    **Do:** Light from the north window, the main door and the poomukham; light wall and ceiling colours.  
    *Shown on: A-102*
@@ -78,251 +78,248 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
    **Do:** Glaze to the north; light from the east comes in through the main door and poomukham; south only through jalis and sunshaded windows.  
    *Shown on: A-201*
 22. **Avoid:** Main door swinging into the sofa or the DB.  
-   **Do:** Check door swings against the furniture; the DB is in the under-stair cupboard off the stair hall, away from the door and the pooja.  
+   **Do:** Check door swings against the furniture; the DB is in a shallow cupboard at the dining's west end, away from the doors and the pooja.  
    *Shown on: A-104, E-103*
 
-## Stair and first floor
-23. **Avoid:** Uneven risers or a short landing: people trip, furniture cannot go up.  
-   **Do:** 16 equal risers of 7.5 in (the code maximum), 10 in treads, 3'-6" flights and a 3'-6" half landing; check a mattress and a wardrobe panel can turn on it before the landing is cast.  
+## Outside stair, attic and roof terrace
+23. **Avoid:** Uneven risers or a short landing: people trip, a tank or a panel cannot be carried up.  
+   **Do:** 20 equal risers of 7.2 in, 10 in treads, 3'-6" flights and a 3'-6" landing, rising clockwise; check the tank fits up the flights before the landing is cast.  
    *Shown on: A-102, A-301*
-24. **Avoid:** Low headroom where the upper flight passes over the lobby.  
-   **Do:** Keep 7 ft clear wherever people walk: under the upper flight the first 2 ft is left open as part of the lobby, and only the low part beyond is a cupboard.  
-   *Shown on: A-301*
-25. **Avoid:** Open stair edges and a terrace rail children can climb.  
-   **Do:** Railings 3'-6" high with vertical members at 4 in gaps, no horizontal rails to climb.  
+24. **Avoid:** An outside stair with open sides and rails children can climb.  
+   **Do:** Plain MS railings 3'-6" high on both sides with vertical bars at 4 in gaps, no horizontal rails to climb, and a lockable grille at the foot.  
    *Shown on: A-103*
-26. **Avoid:** West sun on the upper floor.  
-   **Do:** the first floor's west wall has only small high windows; the main roof's 1 ft 6 in eave shades the walls; chiks on the terrace's south and east sides.  
-   *Shown on: A-202*
-27. **Avoid:** Covered terrace leaking into the living below.  
-   **Do:** Waterproof the whole terrace slab with upturns at the walls and posts, fall 1:80 to the drain in the south-east corner, flood-test 48 h, then tile.  
-   *Shown on: A-109, P-101*
-28. **Avoid:** Steel roof posts rusting at the base where water sits.  
-   **Do:** Hot-dip galvanised posts on RCC stubs 6 in above the terrace tiles, base plates grouted and sealed; repaint every few years.  
+25. **Avoid:** Slippery outside treads in the monsoon.  
+   **Do:** Flamed granite (or Kota) treads with two grooved anti-slip lines at each nosing, each tread falling 1:100 outward so water runs off.  
+   *Shown on: A-103*
+26. **Avoid:** Roof terrace leaking into the kitchen below.  
+   **Do:** Waterproof the terrace slab with upturns at the kerb and the railing posts, fall 1:80 to the outlet in the north-east corner, flood-test 48 h, then tile.  
+   *Shown on: A-108, P-101*
+27. **Avoid:** An attic nobody can reach, so the tank is never cleaned.  
+   **Do:** A 2'-6" hatch in the passage ceiling with a folding ladder, a timber walkway to the tank, and a light at the hatch.  
+   *Shown on: A-103*
+28. **Avoid:** A hot attic that heats the slab.  
+   **Do:** Meshed vents at the eaves and the ridge, membrane and insulation under the tiles, and a light colour on the slab.  
    *Shown on: A-301*
-29. **Avoid:** Rain blowing onto the terrace in the monsoon.  
-   **Do:** The main roof overhangs 1 ft 6 in beyond the railings; add bamboo chiks or roll-down blinds on the south and east if needed.  
-   *Shown on: A-202*
 
 ## Kitchen
-30. **Avoid:** Counter at the Western 36 in height: tiring for Indian cooking with tall vessels.  
+29. **Avoid:** Counter at the Western 36 in height: tiring for Indian cooking with tall vessels.  
    **Do:** Make the counter 34 in, with a 30-31 in section for grinding and rolling chapatis.  
    *Shown on: A-502/6*
-31. **Avoid:** White glossy floor and counter: shows every turmeric stain and is slippery with oil.  
+30. **Avoid:** White glossy floor and counter: shows every turmeric stain and is slippery with oil.  
    **Do:** Use a mid-tone matt floor and a granite counter (local Chimakurthy / Ongole).  
    *Shown on: A-108*
-32. **Avoid:** Chimney duct with long bends: weak suction and grease build-up.  
+31. **Avoid:** Chimney duct with long bends: weak suction and grease build-up.  
    **Do:** Hob on the east run with the chimney ducted straight out through the east wall.  
    *Shown on: A-502/6, E-103*
-33. **Avoid:** Too few counter sockets.  
+32. **Avoid:** Too few counter sockets.  
    **Do:** Fit 5-6 sockets at 42 in plus 16 A for the fridge, microwave / OTG and chimney; RO point by the sink.  
    *Shown on: E-103*
-34. **Avoid:** Base cabinets standing on the floor: rot and termites.  
+33. **Avoid:** Base cabinets standing on the floor: rot and termites.  
    **Do:** Put cabinets on 4 in legs or a granite plinth.  
    *Shown on: A-502/6*
-35. **Avoid:** Gas cylinder in a closed cabinet under the hob.  
+34. **Avoid:** Gas cylinder in a closed cabinet under the hob.  
    **Do:** Keep the cylinders in a louvred, shaded, locked cage outside the kitchen's east wall, with a fixed copper line through the wall and an isolation valve at the counter.  
    *Shown on: A-104*
-36. **Avoid:** Kitchen drain without a grease trap: chokes within a year.  
+35. **Avoid:** Kitchen drain without a grease trap: chokes within a year.  
    **Do:** Put a grease trap outside, before any junction.  
    *Shown on: P-101*
-37. **Avoid:** Fridge beside the hob or in direct sun.  
+36. **Avoid:** Fridge beside the hob or in direct sun.  
    **Do:** Fridge on the kitchen's north wall, clear of the entry door and away from the hob.  
    *Shown on: A-104*
 
 ## Wash deck, laundry and kitchen entry
-38. **Avoid:** Serving from a closed kitchen through a single door: every dish crosses the doorway.  
+37. **Avoid:** Serving from a closed kitchen through a single door: every dish crosses the doorway.  
    **Do:** The kitchen opens to the dining over a granite serving hatch with glazed sliding shutters, and is entered by a 2'-6" glazed sliding door from the living; a garden door on the kitchen's south wall opens onto the wash deck.  
    *Shown on: A-102*
-39. **Avoid:** Heavy vessels washed bent over a standing sink, or carried through the house.  
+38. **Avoid:** Heavy vessels washed bent over a standing sink, or carried through the house.  
    **Do:** A granite wash deck one 6 in step outside the kitchen door, under the eave: a low tap, a stool and a grab bar to wash sitting down; a lockable steel door with a grille.  
    *Shown on: A-102, A-108*
-40. **Avoid:** Washing machine with no tap, drain or socket at the right height.  
-   **Do:** The ground-floor washer sits on a raised platform off the den's engawa, on one level from the house: a tap, a gully and a weatherproof RCD socket.  
+39. **Avoid:** Washing machine with no tap, drain or socket at the right height.  
+   **Do:** The ground-floor washer sits on a raised platform off the master's engawa, on one level from the house: a tap, a gully and a weatherproof RCD socket.  
    *Shown on: P-101, E-103*
-41. **Avoid:** No place for provisions, so they end up on the floor.  
-   **Do:** Provisions go in the under-stair cupboard and a loft over the kitchen counters; the old store became a dining nook with a south window, because a dark dining was the bigger problem.  
+40. **Avoid:** No place for provisions, so they end up on the floor.  
+   **Do:** Provisions go in the kitchen pantry and a loft over the kitchen counters; the old store became a dining nook with a south window, because a dark dining was the bigger problem.  
    *Shown on: A-104*
-42. **Avoid:** Inverter batteries in a bedroom or a closed cupboard.  
+41. **Avoid:** Inverter batteries in a bedroom or a closed cupboard.  
    **Do:** LiFePO4 inverter in a ventilated steel cabinet in the dining's west wall, out of the stair, away from water and bedrooms.  
    *Shown on: E-103*
 
 ## Pooja
-43. **Avoid:** Lamp smoke blackens the ceiling and the teak panelling.  
+42. **Avoid:** Lamp smoke blackens the ceiling and the teak panelling.  
    **Do:** Fit a heat-proof granite or brass back panel behind the diya and a small high vent; use a washable ceiling finish.  
    *Shown on: A-108*
-44. **Avoid:** Pooja sharing a wall with a toilet.  
+43. **Avoid:** Pooja sharing a wall with a toilet.  
    **Do:** Here the pooja sits in the living's south-east corner, back to back with the kitchen (no toilet on any side), opening west into the living with doors that open inward.  
    *Shown on: A-102*
-45. **Avoid:** Polished marble floor that becomes slippery with oil.  
+44. **Avoid:** Polished marble floor that becomes slippery with oil.  
    **Do:** Use honed (matt) marble or teak.  
    *Shown on: A-108*
 
 ## Bedrooms
-46. **Avoid:** AC indoor unit above the bed head: cold air blows on your head all night.  
+45. **Avoid:** AC indoor unit above the bed head: cold air blows on your head all night.  
    **Do:** Mount the AC on a side or opposite wall, throwing across the bed.  
    *Shown on: E-103*
-47. **Avoid:** Only one switchboard at the door.  
+46. **Avoid:** Only one switchboard at the door.  
    **Do:** Add 2-way switches at the bed for the light and fan, plus bedside sockets.  
    *Shown on: E-101, E-103*
-48. **Avoid:** Wardrobe shallower than 2 ft: hangers do not fit.  
-   **Do:** Make wardrobes 2 ft deep with lofts above to the false ceiling.  
-   *Shown on: A-104, A-105*
-49. **Avoid:** 2'-6" bedroom doors: a mattress or cupboard cannot go in later.  
+47. **Avoid:** Wardrobe shallower than 2 ft: hangers do not fit.  
+   **Do:** Make wardrobes 2 ft deep with lofts above to the ceiling.  
+   *Shown on: A-104*
+48. **Avoid:** 2'-6" bedroom doors: a mattress or cupboard cannot go in later.  
    **Do:** Make bedroom doors 3'-0".  
    *Shown on: A-401*
-50. **Avoid:** Curtain rods, TV brackets and fan hooks screwed into plain AAC, which pulls out.  
+49. **Avoid:** Curtain rods, TV brackets and fan hooks screwed into plain AAC, which pulls out.  
    **Do:** Fix timber grounds or use AAC-rated anchors, marked before plaster.  
    *Shown on: A-001*
-51. **Avoid:** Windows without mesh, so mosquito coils every night.  
+50. **Avoid:** Windows without mesh, so mosquito coils every night.  
    **Do:** Put insect mesh on a separate frame on every opening.  
    *Shown on: A-401*
 
 ## Wardrobes and dressing
-52. **Avoid:** Clothes stored in a walk-in only one person can use.  
-   **Do:** The ground master has a 6 ft divider wardrobe between its sleeping and sitting zones; the small room a 3 ft wardrobe on its east wall; Bedroom 2 has an 8 ft sliding wardrobe on its north wall; coats and shoes go in the genkan shoe bench.  
+51. **Avoid:** Wardrobes too small, or in the way of the bed.  
+   **Do:** The master has a 6 ft built-in wardrobe on its west wall, north of the garden door; bedroom 2 a wardrobe with a loft on its south wall; coats and shoes go in the genkan shoe bench.  
    *Shown on: A-108*
-53. **Avoid:** Dressing mirror lit from behind.  
+52. **Avoid:** Dressing mirror lit from behind.  
    **Do:** Mount the mirror light above or beside the mirror.  
-   *Shown on: E-101, E-102*
+   *Shown on: E-101*
 
 ## Bathrooms
-54. **Avoid:** Raised step at the bathroom door, which people trip on at night.  
+53. **Avoid:** Raised step at the bathroom door, which people trip on at night.  
    **Do:** Drop the bathroom 12 mm with a sloped granite threshold and no step.  
    *Shown on: A-502/5*
-55. **Avoid:** Whole floor sloped to one trap: the entire bathroom is always wet.  
+54. **Avoid:** Whole floor sloped to one trap: the entire bathroom is always wet.  
    **Do:** Separate wet and dry zones: a linear drain in the shower, the dry zone nearly flat, and a glass partition.  
    *Shown on: A-502/5*
-56. **Avoid:** No waterproofing or flood test: damp skirting in the next bedroom within a year.  
+55. **Avoid:** No waterproofing or flood test: damp skirting in the next bedroom within a year.  
    **Do:** Waterproof the floor, 12 in up the walls and 7 ft in the shower, then do a 48 h flood test before tiling.  
    *Shown on: A-502/5, A-001*
-57. **Avoid:** Wooden door frame standing in the wet floor.  
+56. **Avoid:** Wooden door frame standing in the wet floor.  
    **Do:** Use a WPC / FRP shutter with the frame on a granite or WPC block.  
    *Shown on: A-401, A-502/9*
-58. **Avoid:** Exhaust fan blowing into the false ceiling.  
+57. **Avoid:** Exhaust fan blowing into the false ceiling.  
    **Do:** Duct the exhaust fan straight out through the outer wall.  
    *Shown on: E-101*
-59. **Avoid:** Geyser hidden above the false ceiling, which can't be serviced.  
+58. **Avoid:** Geyser hidden above the false ceiling, which can't be serviced.  
    **Do:** Wall-mount it at 6'-6" with the switch outside; leave a ceiling access panel at the concealed cistern.  
    *Shown on: E-103*
-60. **Avoid:** Black or glossy tiles and chrome fittings with Guntur's hard water: white scale shows everywhere.  
+59. **Avoid:** Black or glossy tiles and chrome fittings with Guntur's hard water: white scale shows everywhere.  
    **Do:** Use light matt tiles and matt / PVD fittings, plus a softener if hardness is high.  
    *Shown on: A-108, P-101*
-61. **Avoid:** Bath over a bedroom or the living: a leak shows on the ceiling below.  
-   **Do:** The upper bath sits over the den, a dry room: cast its slab sunk 9 in, waterproof it with upturns, flood-test it 48 h before tiling, and run its WC pipe straight out through the west wall to the soil line outside.  
-   *Shown on: A-109, P-101*
-62. **Avoid:** No backing for grab bars later.  
+60. **Avoid:** Bath over a bedroom or the living: a leak shows on the ceiling below.  
+   **Do:** Option C has no bath upstairs; when a first floor is built, put its baths over the ground-floor baths and the passage, never over a bedroom or the kitchen.  
+   *Shown on: A-002*
+61. **Avoid:** No backing for grab bars later.  
    **Do:** Fix blocking in the walls beside the WC and shower now.  
    *Shown on: A-502/5*
 
-## Theatre + work room (first floor)
-63. **Avoid:** A TV room that is too bright to watch in the day.  
-   **Do:** Blackout blinds on the south and east windows, a dimmer at the door, and the screen on the solid west wall (the stair side); the east window behind the sofa is blacked out for films.  
+## Dining west end and work corner
+62. **Avoid:** Nowhere to keep crockery, provisions, linen and the mops.  
+   **Do:** A full-height store 2 ft deep along the dining's west end: crockery, the RO purifier, provisions, linen and the mop cupboard, beside the table.  
    *Shown on: A-104*
-64. **Avoid:** Window behind the desk screen (silhouette on video calls) or in front of it (glare).  
-   **Do:** The desks sit under the south window, lit from the side, so screens face the room without glare or a silhouette on calls; the deep eave keeps the sun off.  
+63. **Avoid:** Nowhere to sit and work but the dining table.  
+   **Do:** The master's work corner in the south-west: a 4 ft desk under the shaded south window and a second wardrobe, open to the bedroom, beside the master bath.  
    *Shown on: A-104*
-65. **Avoid:** Not enough power or data.  
-   **Do:** Fit a UPS socket, a normal socket and a Cat6 point at the desk, with the router on the inverter.  
+64. **Avoid:** Not enough power or data.  
+   **Do:** Desk sockets with data at the work corner, the router central in the DB cupboard, on the inverter.  
    *Shown on: E-103*
 
 ## Doors and windows
-66. **Avoid:** Solid walls and closed doors between rooms: no breeze crosses the house at night.  
+65. **Avoid:** Solid walls and closed doors between rooms: no breeze crosses the house at night.  
    **Do:** Put a vent above inner doors where privacy allows, 7'-6" to 9'-0": open jali for the pooja and the store.  
    *Shown on: A-401*
-67. **Avoid:** Open vents above bedroom and bathroom doors: conversation, TV and smells carry.  
+66. **Avoid:** Open vents above bedroom and bathroom doors: conversation, TV and smells carry.  
    **Do:** No vents at bedrooms (windows, fans and AC are enough) or bathrooms (the door's bottom louvre feeds the exhaust fan).  
    *Shown on: A-401*
-68. **Avoid:** A long corridor that wastes area.  
-   **Do:** There is no corridor: the lobby and the stair hall form one short hall, and every room opens straight off it.  
+67. **Avoid:** A long corridor that wastes area.  
+   **Do:** An 8 x 3'-6" passage off the dining's west end reaches the master, bedroom 2 and the common bath, so no bedroom is a through-route.  
    *Shown on: A-106*
-69. **Avoid:** No drip groove under sills and sunshades: black streaks down the walls.  
+68. **Avoid:** No drip groove under sills and sunshades: black streaks down the walls.  
    **Do:** Slope every external sill 1:10 with a drip groove, and give every chajja a drip groove under its edge.  
    *Shown on: A-501/3*
-70. **Avoid:** Unseasoned teak that warps and jams.  
+69. **Avoid:** Unseasoned teak that warps and jams.  
    **Do:** Use kiln-seasoned wood, or sal / pinkado frames and UPVC on the wet side.  
    *Shown on: A-401*
-71. **Avoid:** Mild-steel hinges and screws that rust with humidity and hard water.  
+70. **Avoid:** Mild-steel hinges and screws that rust with humidity and hard water.  
    **Do:** Use SS 304 hardware, with magnetic stoppers on every door.  
    *Shown on: A-401*
-72. **Avoid:** Grill with no openable section: no way out in a fire.  
+71. **Avoid:** Grill with no openable section: no way out in a fire.  
    **Do:** Give each bedroom one escape window with an openable grill.  
    *Shown on: A-401*
 
 ## Floors, walls and finishes
-73. **Avoid:** Skirting stuck on top of the plaster: a dust ledge that also chips.  
+72. **Avoid:** Skirting stuck on top of the plaster: a dust ledge that also chips.  
    **Do:** Set the skirting flush with the plaster face, with a groove above it.  
    *Shown on: A-501/2*
-74. **Avoid:** Tiles laid tight to the walls: they pop up (tenting) in 45 C summers.  
+73. **Avoid:** Tiles laid tight to the walls: they pop up (tenting) in 45 C summers.  
    **Do:** Leave 5 mm gaps at walls and movement joints every 15-20 ft, hidden by the skirting.  
    *Shown on: A-501/2, A-108*
-75. **Avoid:** Cement grout in bathrooms turns black.  
+74. **Avoid:** Cement grout in bathrooms turns black.  
    **Do:** Use epoxy grout in wet areas.  
    *Shown on: A-001*
-76. **Avoid:** Exterior paint that chalks and fades in strong sun.  
+75. **Avoid:** Exterior paint that chalks and fades in strong sun.  
    **Do:** Use a waterproof plaster additive and elastomeric or UV-stable exterior paint.  
    *Shown on: A-601*
 
 ## Roof and rainwater
-77. **Avoid:** Clay tiles just resting on battens: a cyclone strips the edges first.  
+76. **Avoid:** Clay tiles just resting on battens: a cyclone strips the edges first.  
    **Do:** Clip or screw every eave, verge, hip and ridge tile, plus every third row elsewhere.  
    *Shown on: A-110, A-501/4*
-78. **Avoid:** Water creeping back under the eave tiles and into the soffit.  
+77. **Avoid:** Water creeping back under the eave tiles and into the soffit.  
    **Do:** Use a fascia with drip-edge flashing turned down into the gutter, and raise the first tile row on a tilting fillet.  
    *Shown on: A-501/4*
-79. **Avoid:** No gutters: roof water splashes the plinth and soaks the foundation.  
+78. **Avoid:** No gutters: roof water splashes the plinth and soaks the foundation.  
    **Do:** Gutters on both long eaves, downpipes into the sump filter; overflow to the road drain (no recharge pit near the walls on this narrow plot).  
    *Shown on: A-110, P-101*
-80. **Avoid:** Where the low front roof meets the two-storey wall: the joint sealed only with mortar.  
+79. **Avoid:** Where the low front roof meets the two-storey wall: the joint sealed only with mortar.  
    **Do:** Use a metal apron flashing chased into the wall with a counter-flashing.  
    *Shown on: A-110*
-81. **Avoid:** No insulation under Mangalore tiles: rooms radiate heat until midnight.  
+80. **Avoid:** No insulation under Mangalore tiles: rooms radiate heat until midnight.  
    **Do:** Add 50 mm insulation on the deck, ventilate the attic at ridge and soffits, and fit insulated false ceilings in bedrooms.  
    *Shown on: A-301, A-501/4*
-82. **Avoid:** Birds, bats and rats nesting in the roof.  
+81. **Avoid:** Birds, bats and rats nesting in the roof.  
    **Do:** Bird stops at the eaves and mesh at ridge vents and soffits.  
    *Shown on: A-501/4*
 
 ## Electrical
-83. **Avoid:** One circuit for everything; cheap wire.  
+82. **Avoid:** One circuit for everything; cheap wire.  
    **Do:** Separate MCBs for each AC, geyser, kitchen and pump; RCCB 30 mA; FR-LSH copper wire sized per load.  
    *Shown on: E-103*
-84. **Avoid:** No inverter wiring planned, so it gets rewired later.  
+83. **Avoid:** No inverter wiring planned, so it gets rewired later.  
    **Do:** Put lights, fans, office sockets and the router on a separate inverter circuit from day one.  
    *Shown on: E-101, E-103*
-85. **Avoid:** AC drain pipe dripping down the wall and sleeves forgotten.  
+84. **Avoid:** AC drain pipe dripping down the wall and sleeves forgotten.  
    **Do:** Fit a 65 mm sleeve sloping out, a drain to a gully, and ODU brackets on shaded walls.  
    *Shown on: E-103*
-86. **Avoid:** No spare conduits for solar PV, CCTV, the sump pump and gate.  
+85. **Avoid:** No spare conduits for solar PV, CCTV, the sump pump and gate.  
    **Do:** Run empty 25 mm conduits to the DB now; it costs little at this stage.  
    *Shown on: E-103, A-110*
 
 ## Plumbing and water
-87. **Avoid:** Pipes buried under the floor slab: leaks can't be found without breaking tiles.  
+86. **Avoid:** Pipes buried under the floor slab: leaks can't be found without breaking tiles.  
    **Do:** Run supply lines along the outside walls in clamps or shallow chases, with a valve per room.  
    *Shown on: P-101*
-88. **Avoid:** Water tank too low over a first-floor shower: no pressure.  
-   **Do:** A 1,000 L loft tank in the roof space over the upstairs lobby, filled from the sump, plus a small pressure pump for the showers.  
+87. **Avoid:** Water tank too low over the showers: no pressure.  
+   **Do:** A 1,000 L tank in the attic over the master (south-west), filled from the sump, plus a small pressure pump for the showers.  
    *Shown on: P-101, A-110*
-89. **Avoid:** All waste going into the septic tank, which overloads it.  
+88. **Avoid:** All waste going into the septic tank, which overloads it.  
    **Do:** Keep soil and grey water separate: soil to the septic, grey to the soak pit or a road drain, with inspection chambers at every bend.  
    *Shown on: P-101*
-90. **Avoid:** Drinking borewell water without testing it (fluoride is common around Guntur).  
+89. **Avoid:** Drinking borewell water without testing it (fluoride is common around Guntur).  
    **Do:** Test the water; RO at the kitchen for drinking, and a softener if hardness exceeds 300 mg/l.  
    *Shown on: P-101*
-91. **Avoid:** Sump lid at ground level: surface water and insects get in.  
+90. **Avoid:** Sump lid at ground level: surface water and insects get in.  
    **Do:** Raise the sump cover 6 in above the paving with a locked, sealed lid, and keep it 20 ft+ from the septic.  
    *Shown on: A-101*
 
 ## Outside: yard, gate and garden
-92. **Avoid:** Gate swinging out onto the road, or too narrow for two-wheelers.  
+91. **Avoid:** Gate swinging out onto the road, or too narrow for two-wheelers.  
    **Do:** Use a 7 ft gate swinging inward or sliding, with the meter and bell in the pillar.  
    *Shown on: A-101*
-93. **Avoid:** Two-wheeler bay with no slope: puddles.  
+92. **Avoid:** Two-wheeler bay with no slope: puddles.  
    **Do:** Pave it sloping 1:50 toward the road drain.  
    *Shown on: A-101*
-94. **Avoid:** No outdoor drying space.  
-   **Do:** A fold-away clothesline in the south walkway behind the master, and more room in the spare rear land; the covered terrace also dries clothes in the monsoon.  
+93. **Avoid:** No outdoor drying space.  
+   **Do:** A fold-away clothesline in the south walkway behind the master, and more room in the spare rear land; the verandah dries clothes in the monsoon.  
    *Shown on: A-104*
 
 ## Hold points: stop and inspect before work is covered up
@@ -334,5 +331,5 @@ expansive black cotton soil, hard and often fluoride-rich groundwater, seismic z
 | Plinth | Anti-termite treatment (certificate), fill compaction, DPC laid and cured | Supervisor |
 | Before plaster | Conduits, pipes, AC sleeves, mesh over AAC joints; photos with a tape measure in view | Owner, supervisor |
 | Wet rooms | Waterproofing coats, upturns, 48 h flood test passed before any tile is laid | Owner, plumber |
-| Roof | Truss holding-down bolts, membrane and insulation, edge tiles clipped, flashing where the front gable and the kitchen wing meet the two-storey wall, valley gutter between them | Engineer, owner |
+| Roof | Truss holding-down bolts, membrane and insulation, edge tiles clipped, valley gutters where the poomukham roof runs into the main roof | Engineer, owner |
 | Before handover | Water test on every floor slope and sill, plumbing pressure test, electrical insulation and earth test | Owner, MEP |

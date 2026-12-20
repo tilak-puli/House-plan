@@ -40,7 +40,8 @@ def make(path):
     msp.add_lwpolyline([P(x, y) for x, y in PLOT], close=True, dxfattribs={"layer": "C-PROP"})
     rect(*ROOF["hip"], "A-ROOF-OTLN")
     rect(*ROOF["gable"], "A-ROOF-OTLN")
-    rect(*ROOF["wing"], "A-ROOF-OTLN")
+    if ROOF.get("wing"):
+        rect(*ROOF["wing"], "A-ROOF-OTLN")
     for c in ROOF["chaipu"]:
         rect(*c[:4], "A-ROOF-OTLN")
     text(f"PLOT {PLOT_X2 - PLOT_X1:.0f}' DEEP, 27' TO 40' WIDE", 90, 1.2, 150, "A-ANNO-TEXT")
@@ -94,15 +95,15 @@ def _floor(msp, rect, text, fl):
     for axis, c, s, e in RAILS:
         rect(*seg_rect(axis, c, s, e, 0.25), "A-WALL-INT")
     st = STAIR
-    d = st.get("dir", 1)
-    for key in ("flight1", "flight2"):
-        x1, x2, y1, y2, n = st[key]
+    for x1, x2, y1, y2, dr, n, z0 in st["flights"]:
         rect(x1, x2, y1, y2, "A-FLOR-FIXT")
-        hall, land = (y1, y2) if d > 0 else (y2, y1)
+        ax = dr in ("E", "W")
+        a, b = (x1, x2) if ax else (y1, y2)
         for i in range(1, n - 1):
-            yy = hall + d * i * st["tread"] if key == "flight1" else land - d * i * st["tread"]
-            msp.add_line(P(x1, yy), P(x2, yy), dxfattribs={"layer": "A-FLOR-FIXT"})
-    rect(*st["landing"], "A-FLOR-FIXT")
+            t = a + i * st["tread"] if dr in ("E", "N") else b - i * st["tread"]
+            msp.add_line(P(t, y1), P(t, y2), dxfattribs={"layer": "A-FLOR-FIXT"}) if ax else msp.add_line(P(x1, t), P(x2, t), dxfattribs={"layer": "A-FLOR-FIXT"})
+    for x1, x2, y1, y2, z in st["landings"]:
+        rect(x1, x2, y1, y2, "A-FLOR-FIXT")
 
     # openings
     for (x1, x2, y1, y2), kind, rec, axis, c, a, b in opening_rects():

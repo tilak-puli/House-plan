@@ -19,9 +19,9 @@ def sheet_cover(c, index):
             carpet += sum(clear_dims(r)[0] * clear_dims(r)[1] for r in ROOMS)
     data = [("Site", "Guntur, Andhra Pradesh; agricultural land (conversion to confirm)"),
             ("Plot", f"{PLOT_X2 - PLOT_X1:.0f}' deep (west to the east road), 27' wide at the back, 30' half-way, 40' at the road: about {plot_area():,.0f} sq ft; 8' kept behind the house, 109' of front land (forecourt, car porch, drive, vegetable garden, carpentry workshop)"),
-            ("Built footprint", "55' x 22' = 1,210 sq ft ground floor; about 615 sq ft enclosed + 420 sq ft covered terrace on the first floor"),
-            ("Carpet area", f"{carpet:,.0f} sq ft clear, both floors, incl. poomukham and terrace"),
-            ("Construction", "Two-storey RCC frame, AAC walls, first-floor slab over the back half, steel-truss roofs with clay tiles"),
+            ("Built footprint", "55' x 22' = 1,210 sq ft ground floor, single storey; a 54 sq ft roof terrace over the kitchen front"),
+            ("Carpet area", f"{carpet:,.0f} sq ft clear, incl. the poomukham, the attic and the roof terrace"),
+            ("Construction", "RCC frame and footings sized for a future first floor, AAC walls, an RCC slab over the whole ground floor, clay tiles on light steel trusses over it; an outside RCC stair"),
             ("Plinth", f"FFL {fmt_lvl(LEVELS['FFL'])} above finished ground")]
     for k, v in data:
         s.note(k, 20 * mm, y, 8.5, GREY); s.note(v, 52 * mm, y, 8.5); y -= 5.4 * mm
@@ -53,16 +53,16 @@ def sheet_basis(c):
               ["Door head / lintel band", fmt_lvl(LEVELS["FFL"] + LEVELS["door_head"])],
               ["False ceilings (rooms)", fmt_lvl(LEVELS["FFL"] + LEVELS["false_ceiling"])],
               ["False ceilings (baths)", fmt_lvl(LEVELS["FFL"] + LEVELS["bath_ceiling"])],
-              ["Ground ring beam / first-floor slab", fmt_lvl(LEVELS["FFL"] + LEVELS["wall_top"])],
-              ["First floor (finished)", fmt_lvl(floor_base("F1"))],
-              ["First-floor ring beam", fmt_lvl(upper_wall_top_z())],
+              ["Ground ring beam / RCC slab", fmt_lvl(LEVELS["FFL"] + LEVELS["wall_top"])],
+              ["Slab top (attic, roof terrace)", fmt_lvl(floor_base("F1"))],
+              ["Truss kerb top", fmt_lvl(upper_wall_top_z())],
               ["Poomukham roof eaves / ridge", fmt_lvl(gable_eave_z()) + " / " + fmt_lvl(gable_ridge_z())],
               ["Main roof eaves (tile edge)", fmt_lvl(eave_z())], ["Main ridge", fmt_lvl(ridge_z())]]
     h = s.table(levels, [50, 45], x2, top - 4 * mm, "Levels and heights")
     walls = [["Type", "Build-up", "Where"]] + [[k, v[1], {"EXT": "Outer walls, kitchen north wall", "WET": "Walls with concealed plumbing", "INT": "Other inner walls"}[k]] for k, v in WALL_TYPES.items()]
     s.table(walls, [12, 50, 33], x2, top - h - 16 * mm, "Wall types")
     gen = [
-        "Dimensions are to wall centrelines unless marked 'clear'. Clear room sizes are on A-106 (ground) and A-107 (first floor).",
+        "Dimensions are to wall centrelines unless marked 'clear'. Clear room sizes are on A-106.",
         "Concrete, steel, foundations and member sizes are by the structural engineer. Column positions are not shown and must be coordinated with the furniture layout.",
         "AAC: 150 mm galvanised mesh over every block-concrete joint; chases cut by machine; no hammering.",
         "All external sills, sunshades and copings get drip grooves; every external opening gets mosquito mesh.",
@@ -70,7 +70,7 @@ def sheet_basis(c):
         "Skirting is flush with the plaster (no dust ledge). Grout in wet areas is epoxy.",
         "Pipes and conduits are laid before plaster and photographed with a tape measure in view, for future drilling.",
         "Pave a 3 ft apron sloped away on the east and west; on the north and south the side passages (about 2 ft) are paved wall to boundary, sloped away from the house. No gardens, soak pits or big trees within 6-8 ft of walls.",
-        "Two storeys: columns, footings, the first-floor slab and the stair are designed by the engineer for two floors; RCC column stubs at the terrace edge take the steel roof posts.",
+        "Future first floor: columns, footings and the slab are designed by the engineer for two floors now, with starter bars left at every column; the outside stair on its own small footings.",
     ]
     s.bullets(gen, x3, top, w, title="General notes")
     rows = [["Stage", "Check before it is covered up", "Who"]] + [list(h) for h in HOLD_POINTS]
@@ -79,7 +79,7 @@ def sheet_basis(c):
 
 
 def sheet_phasing(c):
-    s = Sheet(c, "A-002", "Construction phasing (roof first, three stages)", "1:100")
+    s = Sheet(c, "A-002", "Construction stages and the future first floor", "1:100")
     pale = colors.HexColor("#E3EFE8"); mid = colors.HexColor("#9A9A9A")
     with on_floor("F1"):
         pl = Plan(s, 100, 20 * mm - 11 * 0.3048 * 1000 / 100 * mm, 172 * mm)
@@ -87,33 +87,27 @@ def sheet_phasing(c):
             if r[0] in PHASE2_ROOMS:
                 pl.rect(r[2], r[3], r[4], r[5], stroke=None, fill=pale)
         for (x1, x2, y1, y2), wt in wall_rects(with_type=True):
-            if (x1 < 34.6 < x2 and x2 - x1 < 1 and y2 < 11) or (x1 > 34.3 and x2 < 38.3 and y2 - y1 < 1 and abs((y1 + y2) / 2 - 12.33) < 0.1):  # stair walls (and the stair door's frame)
-                pl.rect(x1, x2, y1, y2, stroke=None, fill=INK)
-            elif wt == "EXT":
+            if wt == "EXT":
                 pl.rect(x1, x2, y1, y2, stroke=INK, fill=mid, lw=0.3)
             else:
                 pl.rect(x1, x2, y1, y2, stroke=ACC, fill=WHITE, lw=0.6, dash=(1.5, 1))
         pl.openings(tags=False)
         pl.floor_extras()
         pl.room_names(5.2, INK)
-        pl.text("STAGE 3 FIT-OUT (shaded)", 24, 9.0, 5, "Helvetica-Bold", ACC)
-        pl.line(34.6, 12.45, 38.0, 12.45, lw=1.2, color=RED)
-        pl.text("TEAK JALI DOOR", 36.3, 13.0, 4.2, "Helvetica-Bold", RED)
-        pl.north(218 * mm, 180 * mm)
-    s.note("First floor through the stages: stair, frame, slab, roof and terrace in stage 1; outer walls (grey) in stage 2; inner walls and fit-out (green) in stage 3.", 20 * mm, 160 * mm, 7, GREY)
+        pl.stair()
+        pl.north(300 * mm, 255 * mm)
+    s.note("Slab level now: the attic under the tiled roof (trusses on a 1'-6\" kerb, grey) and the roof terrace, reached by the outside stair. A first floor later goes on this slab.", 20 * mm, 160 * mm, 7, GREY)
     def sw(fill, stroke=None, dash=None):
         def f(x, y):
             s.c.setFillColor(fill or WHITE); s.c.setStrokeColor(stroke or INK); s.c.setLineWidth(0.6)
             if dash: s.c.setDash(*dash)
             s.c.rect(x, y, 6 * mm, 2 * mm, stroke=1 if stroke else 0, fill=1); s.c.setDash()
         return f
-    s.legend([(sw(INK), "Stage 1: stair walls (frame, slab, roof, terrace also stage 1)"), (sw(mid, INK), "Stage 2: outer walls and windows"),
-              (sw(WHITE, ACC, (1.5, 1)), "Stage 3: inner walls and baths"), (sw(pale), "Stage 3 fit-out area"),
-              (sw(RED), "Stage 1: teak jali door at the top of the stair (permanent); temporary railings on open edges")], 20 * mm, 152 * mm)
+    s.legend([(sw(mid, INK), "Truss kerb on the slab (1'-6\"), taken down when the first floor is built")], 20 * mm, 152 * mm)
     rows = [["Stage", "Scope", "Rough cost"]] + [[name, "<br/>".join("&bull; " + i for i in items), cost] for name, items, cost in PHASES]
-    s.table(rows, [28, 72, 20], 205 * mm, 262 * mm, "Three stages, roof first")
-    s.bullets(PHASE1_PROVISIONS, 20 * mm, 120 * mm, 150 * mm, 7, title="Build in stage 1 so the later stages are easy")
-    s.bullets(PHASE1_LIVING, 180 * mm, 120 * mm, 145 * mm, 7, title="Living with stage 1")
+    s.table(rows, [24, 76, 20], 205 * mm, 172 * mm, "The house now, a first floor later")
+    s.bullets(PHASE1_PROVISIONS, 20 * mm, 130 * mm, 170 * mm, 7, title="Build in stage 1 so the later stages are easy")
+    s.bullets(PHASE1_LIVING, 20 * mm, 90 * mm, 170 * mm, 7, title="Living with stage 1")
     s.note("Rates are rough 2026 village rates around Guntur; get contractor quotes on the Quantities sheet. Structure, beams and sleeves by the structural engineer.", 20 * mm, 18 * mm, 7, GREY)
     c.showPage()
 
@@ -151,7 +145,7 @@ def sheet_site(c):
 
 def sheet_plan(c, num="A-102", title="Ground floor plan"):
     s = Sheet(c, num, title, "1:75")
-    pl = Plan(s, 75, 16 * mm, 75 * mm)
+    pl = Plan(s, 75, PLAN_OX, 75 * mm)
     site_context(pl)
     pl.walls()
     pl.openings()
@@ -169,13 +163,13 @@ def sheet_plan(c, num="A-102", title="Ground floor plan"):
     s.legend([(sw(WALL_FILL[k]), f"{k}: {v[1]}") for k, v in WALL_TYPES.items()], 150 * mm, 44 * mm)
     s.note("Door swings dashed. D = door, W = window (A-401).", 32 * mm, 20 * mm, 7, GREY)
     s.note(("Section lines and clear sizes on A-106; levels on A-108." if ground else
-            f"First floor at {fmt_lvl(floor_base('F1'))}. Railings 4'-0\" high, vertical bars at 100 mm or less (double lines). The north-east is a covered terrace under the main roof, on steel posts."), 32 * mm, 16 * mm, 7, GREY)
+            f"Slab top at {fmt_lvl(floor_base('F1'))}. Railings 3'-6\" high, MS, vertical bars at 100 mm or less (double lines). The attic is a ventilated roof space for the tank; the roof terrace is open to the sky."), 32 * mm, 16 * mm, 7, GREY)
     c.showPage()
 
 
 def sheet_furniture(c, num="A-103", title="Furniture layout, ground floor"):
     s = Sheet(c, num, title, "1:75")
-    pl = Plan(s, 75, 16 * mm, 75 * mm)
+    pl = Plan(s, 75, PLAN_OX, 75 * mm)
     site_context(pl)
     pl.walls(fill=colors.HexColor("#6B6B6B"))
     pl.openings(tags=False)
@@ -201,33 +195,33 @@ def sheet_furniture(c, num="A-103", title="Furniture layout, ground floor"):
         draw(fid, x1, x2, y1, y2, False)
     pl.room_names(5, GREY, corner=True)
     short = lambda t: re.split(r" \(|: |; ", t)[0]  # key shows the item only; full specs are in the schedules
-    n = 3
-    for fs in (5.6, 5.3, 5.0, 4.8, 4.6, 4.4, 4.2):  # shrink the key until all three columns fit above the sheet border
+    for n, fs in [(3, f) for f in (5.6, 5.3, 5.0, 4.8)] + [(4, f) for f in (5.0, 4.8, 4.6, 4.4, 4.2)]:  # shrink the key, then go to four columns, until it fits above the sheet border
+        cw, gap = ((9.5, 56.5), 70) if n == 3 else ((8.5, 45.5), 54.5)
         st = ParagraphStyle("l", fontName="Helvetica", fontSize=fs, leading=fs + 0.9)
         rows = [[Paragraph(f"<b>{f[0]}</b>", st), Paragraph(short(f[2]) + (f" (x{f[7]})" if f[7] > 1 else ""), st)] for f in FURNITURE]
         per = (len(rows) + n - 1) // n
         tables = []
         for i in range(n):
-            t = Table(rows[i * per:(i + 1) * per], colWidths=[9.5 * mm, 56.5 * mm])
+            t = Table(rows[i * per:(i + 1) * per], colWidths=[cw[0] * mm, cw[1] * mm])
             t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.4), ("TOPPADDING", (0, 0), (-1, -1), 0.4)]))
             tables.append((t, t.wrap(0, 0)[1]))
         if max(h for _, h in tables) <= 52 * mm:
             break
     for i, (t, h) in enumerate(tables):
-        t.drawOn(c, (118 + i * 70) * mm, 66 * mm - h)
+        t.drawOn(c, (118 + i * gap) * mm, 66 * mm - h)
     s.note("Furniture key (full specs in schedules)", 118 * mm, 68 * mm, 7, INK, "Helvetica-Bold")
     pl.north(PW - 105 * mm, PH - 40 * mm)
     pl.scalebar(20 * mm, 30 * mm)
     c.showPage()
 
 
-SECTIONS = {"A": ("X", 44.5, "Cross section through the dining nook, dining, living and the covered terrace above"),
-            "B": ("Y", 9.5, "Long section through the master suites and baths on both floors, the stair, the dining with the covered terrace above, and the kitchen")}
+SECTIONS = {"A": ("X", 44.5, "Cross section through the dining and the living, the slab and the attic under the tiled roof"),
+            "B": ("Y", 9.5, "Long section through the work corner, the two baths, the dining's west end and the dining, the kitchen with the roof terrace over its front, and the outside stair")}
 
 
 def sheet_working(c, num="A-104", title="Working plan, ground floor: clear sizes and sections"):
     s = Sheet(c, num, title, "1:75")
-    pl = Plan(s, 75, 16 * mm, 104 * mm)
+    pl = Plan(s, 75, PLAN_OX, 104 * mm)
     plot_outline(pl, SITE["l"] + 3, color=LIGHT, lw=0.5)
     pl.walls()
     pl.openings()
@@ -265,7 +259,7 @@ FLOOR_GROUPS = [(k, colors.HexColor(v), [r for r, f in FLOOR_FINISH.items() if f
 
 def sheet_finishes(c, num="A-105", title="Floor finishes and levels, ground floor"):
     s = Sheet(c, num, title, "1:75")
-    pl = Plan(s, 75, 16 * mm, 104 * mm)
+    pl = Plan(s, 75, PLAN_OX, 104 * mm)
     plot_outline(pl, SITE["l"] + 3, color=LIGHT, lw=0.5)
     ids = {r[0] for r in ROOMS}
     for _, col, rooms in FLOOR_GROUPS:
@@ -290,7 +284,7 @@ def sheet_finishes(c, num="A-105", title="Floor finishes and levels, ground floo
     tips = [
         "Skirting 4 in high, set flush with the plaster face (plaster stops in a groove above it), so no ledge collects dust.",
         "Bathrooms 12 mm below the bedroom floor with a sloped granite threshold: no raised step to trip on, water stays in.",
-        "First floor: the upper bath and the covered terrace sit on the slab over ground-floor rooms: waterproof, flood-test 48 h, then tile.",
+        "Roof terrace: it sits on the slab over the kitchen: waterproof, flood-test 48 h, then tile; the attic slab gets a waterproof coat.",
         "Shower zone: linear drain at the far end, floor falls 1:60 only inside the wet zone; dry zone floor nearly flat.",
         "Poomukham and steps: flamed or leather-finish stone. Polished granite is slippery when wet.",
         "Kitchen: mid-tone matt floor; white glossy tile shows every stain and is slippery with oil.",
@@ -303,7 +297,7 @@ def sheet_finishes(c, num="A-105", title="Floor finishes and levels, ground floo
 
 def sheet_roof(c):
     s = Sheet(c, "A-110", "Roof plan", "1:75")
-    pl = Plan(s, 75, 16 * mm, 104 * mm)
+    pl = Plan(s, 75, PLAN_OX, 104 * mm)
     plot_outline(pl, SITE["l"] + 3, color=LIGHT, lw=0.5)
     pl.rect(12, 67, 3, 25, stroke=GREY, lw=0.4, dash=(2, 2))
     x1, x2, y1, y2 = ROOF["hip"]
@@ -317,16 +311,16 @@ def sheet_roof(c):
     if ROOF["porch_gablet"] > 0:
         pl.line(gx2 - pd, ya + pd, gx2 - pd, yb - pd, lw=1.2, color=ACC)
         pl.text("GABLET (JALI)", gx2 - pd + 1.9, gc + 1.2, 4.4, color=ACC)
-    wx1, wx2, wa, wb = ROOF["wing"]
-    wc, vy = (wa + wb) / 2, wing_valley_y(wx1)
-    pl.poly([(wx1, wa), (wx2, wa), (wx2, wb), (wx1, vy)], lw=0.8, close=True, fill=colors.HexColor("#F6EFE6"))  # kitchen lean-to, running on under the poomukham roof to the valley
-    pl.line(wx2, wb, wx1, vy, lw=1.0, color=BLUE, dash=(3, 1.5))
-    pl.text("valley gutter", (wx1 + wx2) / 2 + 0.8, (wb + vy) / 2 + 0.2, 4.2, color=BLUE)
-    pl.line(wx1 + 1.5, wc - 1.2, wx2 - 1.5, wc - 1.2, lw=0.6)  # fall arrow
-    pl.line(wx2 - 1.5, wc - 1.2, wx2 - 2.2, wc - 0.8, lw=0.6); pl.line(wx2 - 1.5, wc - 1.2, wx2 - 2.2, wc - 1.6, lw=0.6)
-    pl.text(f"falls east, {ROOF.get('wing_pitch', ROOF['pitch'])} deg", (wx1 + wx2) / 2, wc - 2.0, 4.2)
-    for i, t_ in enumerate(("KITCHEN LEAN-TO", f"top {fmt_lvl(wing_ridge_z())}")):
-        pl.text(t_, (x2 + wx2) / 2 + 0.6, wc + 1.8 - i * 1.0, 5 if i < 1 else 4.4, "Helvetica-Bold" if i < 1 else "Helvetica")
+    if ROOF.get("wing"):
+        wx1, wx2, wa, wb = ROOF["wing"]
+        wc, vy = (wa + wb) / 2, wing_valley_y(wx1)
+        pl.poly([(wx1, wa), (wx2, wa), (wx2, wb), (wx1, vy)], lw=0.8, close=True, fill=colors.HexColor("#F6EFE6"))
+    else:  # option C: a flat RCC roof terrace over the kitchen front, the outside stair beside it
+        pl.rect(61, 67, 3, 12, lw=0.8, fill=colors.HexColor("#EFE9E0"))
+        pl.text("ROOF TERRACE", 64.0, 9.4, 4.6, "Helvetica-Bold")
+        pl.text(f"slab {fmt_lvl(floor_base('F1'))}", 64.0, 8.4, 4.2)
+        pl.text("solar PV over it", 64.0, 7.5, 4.2)
+        pl.stair()
     for i, t_ in enumerate(("POOMUKHAM ROOF", "(HIP + GABLET)" if ROOF["porch_gablet"] > 0 else "(LOW HIP)", f"ridge {fmt_lvl(gable_ridge_z())}", f"eaves {fmt_lvl(gable_eave_z())}")):
         pl.text(t_, (x2 + gx2) / 2, (ya + yb) / 2 + 4.6 - i * 1.0, 5 if i < 2 else 4.4, "Helvetica-Bold" if i < 2 else "Helvetica")
     pl.rect(x1, x2, y1, y2, lw=0.9, fill=WHITE)
@@ -354,17 +348,17 @@ def sheet_roof(c):
     pl.rect(31, 52, 1.6, 8.6, stroke=ACC, lw=0.4, dash=(2, 2))
     pl.text(f"RIDGE {fmt_lvl(ridge_z())}", 40, yc - 1.0, 5.5, "Helvetica-Bold")
     pl.text(f"EAVES {fmt_lvl(eave_z())}", 26, y1 + 1.5, 5)
-    pl.text("LOFT TANK BELOW (OVER THE LOBBY)", 31.25, 15.6, 4.4, color=GREY)
+    pl.text("TANK BELOW, IN THE ATTIC (OVER THE MASTER)", 22.8, 15.6, 4.4, color=GREY)
     pl.hdim(x1, x2, -1.5, f"{fmt_ft(x2 - x1)} main roof incl. eaves", size=5); pl.hdim(gx1, gx2, -1.5, size=5); pl.vdim(y1, y2, 71.8, size=5)
     pl.hdim(x1, 12, 28.5, "1'-6\"", 4.6)
     tips = [
-        "Every tile along eaves, verges, hips and ridges clipped or screwed; every third row elsewhere. Cyclone winds lift loose tiles first at the edges, and the main roof is now 20 ft up.",
-        "Main roof trusses bolted to the first-floor ring beam; poomukham and kitchen wing trusses to the ground-floor ring beam; purlins cleated, not just welded tacks.",
-        "Where the poomukham roof meets the east wall of the two-storey block: GI / aluminium apron flashing chased into the wall, with a counter-flashing; the main roof's east eave overhangs it by 1'-6\". The valley between the gable and the kitchen wing gets an 18 in stainless-steel valley gutter (heavy gauge) with an overflow spout at its low end, draining east to its own downpipe; check and clear it from the covered terrace's east railing (its top end is just outside it) before each monsoon (neem and jasmine leaves).",
-        "Main roof eaves 1'-6\" beyond the wall centreline, so on the north side, where the plot is only 27 ft wide, the eave and its gutter stay inside the boundary; the poomukham roof, kitchen wing and chaipu keep 2'-0\". Drip edges and gutters on every roof; downpipes into the sump filter, overflow to the road drain.",
-        "Over the covered terrace the main roof sits on galvanised steel posts and steel trusses instead of walls; same tiles and fixings. No ridge ventilator: hot air under the roof escapes at the terrace's open sides. A sealed bulkhead (AAC or cement board, full height to the roof deck) separates the attic over the rooms from the open roof over the terrace, so cyclone wind blowing in at the terrace cannot pressurise the attic and lift the roof; hold-down straps at every truss over the terrace.",
-        "Attic over the first-floor rooms vented at the ridge and soffits with insect mesh; the jali gablets backed by angled rain baffles so driving rain cannot soak the insulation; 50 mm insulation on the deck. Loft water tank on a steel platform over the upstairs lobby, near the ridge.",
-        "Leave a 25 mm conduit from roof to DB now for future solar PV on the south slope.",
+        "Every tile along eaves, verges, hips and ridges clipped or screwed; every third row elsewhere. Cyclone winds lift loose tiles first at the edges.",
+        "Main roof: light galvanised steel trusses bolted to a 1'-6\" RCC kerb on the slab edge (holding-down bolts at every truss), so they can be taken down and re-erected on a first floor later; poomukham and chaipu trusses to the ground-floor ring beam; purlins cleated, not just welded tacks.",
+        "Where the poomukham roof runs into the main roof's east end: valley gutters, 18 in stainless steel, with apron flashing on the kerb; cleared from the roof terrace before each monsoon.",
+        "Main roof eaves 1'-6\" beyond the wall centreline, so on the north side, where the plot is only 27 ft wide, the eave and its gutter stay inside the boundary; the poomukham roof and chaipu keep 2'-0\". Drip edges and gutters on every roof; downpipes into the sump filter, overflow to the road drain.",
+        "Roof terrace over the kitchen front: a flat RCC slab at the main slab's level, waterproofed with a 12 in upturn, falls to an outlet in its north-east corner; 3'-6\" MS railing; the outside stair lands on its south-east corner. The main roof's east eave overhangs its west edge.",
+        "Attic between the slab and the tiles vented by the jali gablets (with rain baffles) and the soffits, insect mesh everywhere; 50 mm insulation on the deck. The 1,000 L water tank stands on the slab near the ridge over the master (south-west); a hatch in the passage ceiling with a fold-down loft ladder reaches it.",
+        "Solar PV on a galvanised frame over the roof terrace; a 25 mm conduit from the terrace to the DB at the dining's west end.",
     ]
     s.bullets(tips, 24 * mm, 66 * mm, 285 * mm, 6.8, title="Roof detailing (Guntur: heat, cyclone wind, short heavy rain)")
     pl.north(PW - 105 * mm, PH - 40 * mm)

@@ -70,9 +70,10 @@ def make(path):
 
     ws = sheet(wb, "Rooms", ["ID", "Room", "Zone", "E-W (ft)", "N-S (ft)", "Area (sq ft)", "Area (sq m)", "Clear E-W (ft)", "Clear N-S (ft)", "Clear area (sq ft)", "Floor level", "Ceiling", "Notes"],
                [7, 24, 14, 9, 9, 11, 11, 10, 10, 11, 11, 16, 34])
-    notes = {"R10": "Open to the living; daylight from the alcove window and its own south window", "R16": "Slab above is the covered terrace", "R17": "Open verandah", "R37": "Under the main roof on steel posts; jali parapets north and south, railing on the road side",
-             "R06": "Dog-leg stair in the middle of the south side, rising clockwise, jali to the dining", "R01": "Master suite: entered from the hall, its bath beside it", "R42": "Parents' sitting room / guest room with its own bath (shut the connecting door)",
-             "R31": "Door from the lobby; hotel-style suite: the walk-in off the bedroom, the bath through the walk-in", "R33": "Over the den; reached through the walk-in", "R40": "On the south stack, under Bedroom 2's bath", "R18": "One step below the living, shoes off"}
+    notes = {"R10": "Open to the living; daylight from the alcove window and its own south window", "R16": "Slab above, under the ventilated attic", "R17": "Open verandah",
+             "R01": "Master in the south-west, bed head east on the bedroom 2 wall; entered from the passage; built-in wardrobe on the west wall", "R51": "South-west corner of the master, open to it: a desk under the south window and a second wardrobe", "R40": "On the south wall, entered from the bedroom (door facing the bed)",
+             "R42": "On the north, off the passage", "R08": "On the south wall beside the master bath (one wet wall), off the passage; serves bedroom 2 and visitors", "R43": "Open to the dining and the passage: the full-height store, the DB cupboard",
+             "R09": "8 x 3'-6\", off the dining's west end: the master, bedroom 2 and the common bath open off it", "R60": "Ventilated roof space on the slab; the water tank; a hatch from the passage", "R61": "Over the kitchen front, reached by the outside stair; solar panels", "R18": "One step below the living, shoes off"}
     upper = {r[0] for r in ROOMS_F1}
     for i, r in enumerate(both("ROOMS"), start=2):
         L, W = room_dims(r)
@@ -82,7 +83,7 @@ def make(path):
         ws.append([r[0], r[1] + (" (1st floor)" if r[0] in upper else ""), r[6], L, W, f"=D{i}*E{i}", f"=F{i}*0.092903", round(cl, 2), round(cw, 2), f"=H{i}*I{i}",
                    fmt_lvl(floor_level(r[0])), f"Flat {fmt_ft(cv)}" if ck == "flat" else f"Sloped ({cv})", notes.get(r[0], "")])
     n = ws.max_row
-    ws.append(["", "Total", "", "", "", f"=SUM(F2:F{n})", f"=SUM(G2:G{n})", "", "", f"=SUM(J2:J{n})", "", "", "Footprint 53' x 22' = 1,166 sq ft (ground); first floor about 525 sq ft enclosed + 420 sq ft covered terrace"])
+    ws.append(["", "Total", "", "", "", f"=SUM(F2:F{n})", f"=SUM(G2:G{n})", "", "", f"=SUM(J2:J{n})", "", "", "Footprint 55' x 22' = 1,210 sq ft, single storey; attic on the slab and a 54 sq ft roof terrace"])
     style_rows(ws, 13)
     for c in ws[ws.max_row]: c.font = Font(name=F, bold=True); c.fill = TOTAL
     for row in ws.iter_rows(min_row=2, min_col=6, max_col=10):

@@ -2,8 +2,8 @@
 from sheetlib import *
 
 BEAM_COL = {"first floor": BLUE, "roof": RED}
-GRID_X = [12, 20.5, 28, 34.5, 42, 49, 53, 61]
-GRID_Y = [3, 12.33, 15, 25]
+GRID_X = [12, 20.5, 27.5, 34.5, 42, 49, 53, 61]
+GRID_Y = [3, 12.33, 14.5, 25]
 LABEL_AT = {  # column label offsets (dx, dy, anchor) where the default (up and right) would clash
     "C1": (0.7, 0.9, "l"), "C8": (-0.6, -0.5, "r"), "C9": (0.6, -0.8, "l"),
     "C10": (0.75, -0.8, "l"), "C11": (-0.6, -0.1, "r"), "C12": (0.6, -0.55, "l"), "C13": (-0.6, 0.35, "r"),
@@ -77,8 +77,8 @@ def _beams(pl, level, tags=True):
 
 
 BEAM_TAG_AT = {  # where a beam's tag would land on a column or another tag
-    "FB1": (47.5, 3), "FB2": (45.5, 25), "FB3": (12, 20), "FB4": (61, 8), "FB5": (28, 17.5), "FB6": (34.5, 8), "FB7": (42, 6),
-    "FB8": (39, 12.33), "FB9": (57.5, 12.33), "FB11": (49, 17), "FB12": (24.5, 15), "FB13": (20.5, 20), "FB14": (31.25, 18),
+    "FB1": (47.5, 3), "FB2": (45.5, 25), "FB3": (12, 20), "FB4": (61, 8), "FB5": (27.5, 19.5), "FB6": (34.5, 8), "FB7": (42, 6),
+    "FB8": (39, 12.33), "FB9": (57.5, 12.33), "FB11": (49, 17), "FB12": (20.0, 14.5), "FB13": (20.5, 20), "FB14": (31.25, 18),
     "RB1": (47.5, 3), "RB2": (45.5, 25), "RB3": (12, 20), "RB4": (28, 17.5), "RB5": (34.5, 7.5), "RB6": (34.5, 22), "RB7": (42, 6),
     "RB8": (39, 12.33), "RB9": (61, 6), "RB10": (49, 17), "RB11": (24.5, 15), "RB12": (20.5, 20), "RB13": (31.25, 11.5), "RB14": (31.25, 18),
     "RB15": (64, 3), "RB16": (67, 7.5), "RB17": (64, 12.5),
@@ -93,10 +93,6 @@ def sheet_structure(c):
     with on_floor("F1"):
         for x1, x2, y1, y2 in SLAB_F1:
             pf.rect(x1, x2, y1, y2, stroke=None, fill=colors.HexColor("#F4F4F4"))
-        sx1, sx2, sy1, sy2 = 34.5, 42, 3, 12.33
-        pf.rect(sx1, sx2, sy1, sy2, stroke=None, fill=WHITE)
-        pf.void(sx1, sx2, sy1, sy2)
-        pf.text("STAIR WELL", (sx1 + sx2) / 2, 5.0, 4.4, "Helvetica-Bold", GREY)
         _grid(pf, 27.6, x_left)
         _walls_light(pf)
         _beams(pf, "roof")
@@ -111,12 +107,10 @@ def sheet_structure(c):
                 _column(pf, col)
         for x, y in TERRACE_POSTS:
             _post(pf, x, y)
-        pf.text("COVERED TERRACE", 55.5, 19.5, 4.6, "Helvetica-Bold", GREY)
-        pf.text("THEATRE", 48.5, 8.0, 4.6, "Helvetica-Bold", GREY)
-        pf.text("KITCHEN FRONT", 64.0, 8.6, 4.0, color=GREY)
-        pf.text("ROOF BELOW", 64.0, 7.8, 4.0, color=GREY)
-    s.note("FIRST FLOOR: columns, roof ring beams (dashed red) at " + fmt_lvl(floor_base("F1") + LEVELS["upper_wall_top"])
-           + ", steel posts for the terrace roof", 30 * mm, 176 * mm, 8, INK, "Helvetica-Bold")
+        pf.text("ATTIC UNDER THE TILED ROOF (FUTURE FIRST FLOOR)", 36.0, 19.5, 4.6, "Helvetica-Bold", GREY)
+        pf.text("ROOF TERRACE", 64.0, 8.6, 4.0, color=GREY)
+    s.note("SLAB LEVEL: columns (starter bars left for a first floor), truss kerb beams (dashed red) at " + fmt_lvl(floor_base("F1") + LEVELS["upper_wall_top"]),
+           30 * mm, 176 * mm, 8, INK, "Helvetica-Bold")
 
     # ---------- ground floor: columns, first-floor beams above, verandah pillars ----------
     pg = Plan(s, 100, 30 * mm - 12 * 304.8 / 100 * mm, 82 * mm)
@@ -135,12 +129,13 @@ def sheet_structure(c):
         pg.text("KITCHEN", 63.8, 7.5, 4.6, "Helvetica-Bold", GREY)
         pg.text("LIVING", 52.0, 19.5, 4.6, "Helvetica-Bold", GREY)
         pg.text("DINING", 47.5, 8.0, 4.6, "Helvetica-Bold", GREY)
-        pg.text("STAIR", 38.25, 8.0, 4.6, "Helvetica-Bold", GREY)
-        pg.text("MASTER", 20.5, 9.0, 4.6, "Helvetica-Bold", GREY)
-        pg.text("DEN", 17.0, 21.0, 4.6, "Helvetica-Bold", GREY)
+        pg.text("DINING W", 38.7, 7.5, 4.6, "Helvetica-Bold", GREY)
+        pg.text("MASTER", 19.5, 19.5, 4.6, "Helvetica-Bold", GREY)
+        pg.text("BATHS", 27.5, 6.5, 4.6, "Helvetica-Bold", GREY)
+        pg.text("BEDROOM 2", 34.5, 21.0, 4.6, "Helvetica-Bold", GREY)
     for a, b in zip(GRID_X, GRID_X[1:]):
         pg.hdim(a, b, -0.4, size=4.6)
-    s.note("GROUND FLOOR: columns, first-floor beams above (dashed blue) at " + fmt_lvl(floor_base("F1")) + ", cast with the slab",
+    s.note("GROUND FLOOR: columns, first-floor beams above (dashed blue) at " + fmt_lvl(floor_base("F1")) + ", cast with the slab and sized for a future first floor",
            30 * mm, 70 * mm, 8, INK, "Helvetica-Bold")
 
     # ---------- column schedule ----------
@@ -177,7 +172,7 @@ def sheet_structure(c):
                 cv.setFillColor(LIGHT); cv.rect(x, y - 0.4 * mm, 6 * mm, 1.6 * mm, stroke=0, fill=1)
         return fn
     ly = s.legend([(swatch("col"), "RCC column, solid (230 x 300 mm unless scheduled)"),
-                   (swatch("below"), "RCC column below only (first floor plan): stops at the slab"),
+                   (swatch("below"), "RCC column below only (slab plan): stops at the slab"),
                    (swatch("first floor"), "First-floor beam (FB), cast with the slab"),
                    (swatch("roof"), "Roof ring beam (RB) on top of the walls"),
                    (swatch("post"), "Galvanised steel terrace post on an RCC stub"),
@@ -193,13 +188,12 @@ def sheet_structure(c):
         "The structural engineer analyses the frame and sizes and details every member (IS 456, IS 1893 zone III, IS 13920 ductile detailing).",
         "<b>Footings follow the soil test.</b> Black cotton soil is likely: isolated footings taken below the active zone (often 1.5-2.5 m) "
         "on a sand / moorum cushion, or under-reamed piles, as the engineer decides; no footing left on black soil; plinth beams tie every column.",
-        "<b>Theatre columns.</b> C5 at (42, 3) as the stage-1 note; C9 sits 0.3 ft east of (42, 12.33) to clear the stair-well jali W58. "
-        "The theatre runs the full width to x 61 (the east balcony was dropped), so its east wall stands on columns C7 and C11 at the corners and on edge beam FB4 between them; C6 and C10 on the kitchen-dining wall break its long walls into 11 and 8 ft spans.",
-        "<b>Long spans.</b> North wall C17-C18, 14.5 ft (the windows W51, W55 and W47 leave no pier); x 28 line: one column (C13) at the master / den wall, in solid wall; cross beams at y 11.5 and y 18 tie it to the x 34.5 columns. The y 15 beam spans 16 ft from C12 to C13 and the north wall 16 ft from C15 to C16; the x 20.5 wall beam rests on both. "
-        "Beams FB4 and FB11-FB13 carry the upstairs walls that have no wall below; the store wall (y 11.5) stands on the slab over the master bath wall.",
-        "<b>Terrace roof.</b> One steel post at its north-east corner, on column stub C19; the theatre corner column C11 carries its south-east corner "
-        "and the upstairs living's corner (C18) its north-west one, so the north edge beam spans 12 ft with no mid post. Kitchen front and verandah are single storey: the kitchen front has no columns, its 9 in load-bearing brick walls carry an RCC bond beam "
-        "and the light lean-to roof; the verandah has its four timber pillars on the plinth beam.",
+        "<b>Columns for a first floor.</b> Every column runs from its footing to the truss kerb on the slab, with starter bars left for the first floor; "
+        "C13 stands at the corner of the master, bedroom 2 and the passage, C14 in bedroom 2's south wall, and C8 at the common bath's north-east corner, where the passage opens to the dining's west end.",
+        "<b>Long spans.</b> North wall C17-C18, 14.5 ft (the windows leave no pier); beam FB12 runs across the master's ceiling from C12 to C13 and on along bedroom 2's south wall to C14; FB7 and FB8 are downstands over the dining's west end, where the den's walls were. "
+        "The slab beams on every column line are sized for the future first floor's walls, which the engineer places when that floor is designed.",
+        "<b>Kitchen front and roof terrace.</b> The terrace slab over the kitchen front stands on new corner columns C20 and C21 and the kitchen's load-bearing east wall (FB16), which also takes the outside stair's top landing (cantilevered 3'-6\" off it; the engineer to confirm); "
+        "the stair's half landing (over the south walkway) and its foot at the verandah stand on small RCC posts on their own footings; the verandah has its four timber pillars on the plinth beam.",
     ]
     s.bullets(notes, 20 * mm, 63 * mm, 200 * mm, 6.3)
     pg.scalebar(tx, 20 * mm)
